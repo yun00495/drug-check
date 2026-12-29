@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>처방약 부작용 판단 앱 · 다중 진료과 상호작용 점검기</title>
-  <meta name="description" content="여러 진료과의 기존 처방약 상호작용을 먼저 확인하고, 새로 추가할 약의 위험도와 부작용 가능성을 이어서 판단하는 앱" />
+  <title>처방약 부작용 판단 앱 · 24개 다중 진료과 상호작용 점검기</title>
+  <meta name="description" content="24개 진료과 중 여러 과를 동시에 선택해 기존 처방약 상호작용을 먼저 점검하고, 새로 추가할 약의 위험도와 부작용 가능성을 이어서 판단하는 앱" />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="처방약 부작용, 다중 진료과, 약물 상호작용, 추가 약 위험도, 복약 부작용, 이상반응 확인" />
+  <meta name="keywords" content="처방약 부작용, 24개 진료과, 다중 진료과, 약물 상호작용, 추가 약 위험도, 복약 부작용, 이상반응 확인" />
   <meta name="theme-color" content="#0f766e" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yun00495.github.io/drug-check/" />
-  <meta property="og:title" content="처방약 부작용 판단 앱 · 다중 진료과 상호작용 점검기" />
-  <meta property="og:description" content="여러 과의 기존 처방약 상호작용을 먼저 점검한 뒤 추가할 약의 위험도와 부작용을 확인하세요." />
+  <meta property="og:title" content="처방약 부작용 판단 앱 · 24개 다중 진료과 상호작용 점검기" />
+  <meta property="og:description" content="여러 진료과의 기존 처방약 상호작용을 먼저 점검한 뒤 추가할 약의 위험도와 부작용을 확인하세요." />
   <style>
     :root {
       --bg: #f3f7f6;
@@ -44,7 +44,7 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 12px 12px 48px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 12px 12px 48px; }
     .hero {
       background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
       color: #fff;
@@ -106,7 +106,7 @@
       color: var(--muted);
       margin: 10px 0 6px;
     }
-    input[type="text"], textarea {
+    textarea {
       width: 100%;
       border: 1.5px solid var(--border);
       border-radius: 10px;
@@ -116,14 +116,14 @@
       color: var(--text);
       background: #fff;
     }
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .pill-btn {
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12.5px;
+      padding: 6px 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -192,7 +192,6 @@
     .meter-fill { height: 100%; background: var(--teal); border-radius: 999px; }
     .meter-fill.danger { background: var(--danger); }
     .meter-fill.warn { background: var(--warn); }
-    .meter-fill.blue { background: var(--blue); }
     .note { font-size: 11.5px; color: var(--muted); background: #f1f5f9; padding: 10px 12px; border-radius: 10px; }
     .summary-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
@@ -208,18 +207,18 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <h1>처방약 부작용 판단 앱 (다중 진료과)</h1>
-      <p>여러 진료과의 기존 처방약 상호작용을 먼저 확인하고, 새로 추가될 약의 위험도와 부작용 가능성을 이어서 판단합니다.</p>
+      <h1>처방약 부작용 판단 앱 (24개 다중 진료과)</h1>
+      <p>24개 진료과 중 다니는 과를 모두 선택해 기존 처방약 상호작용을 먼저 점검하고, 새로 추가할 약의 위험도와 부작용을 이어서 판단합니다.</p>
     </div>
 
     <div class="nav-link-bar">
       <a class="nav-pill" href="https://yun00495.github.io/drug-med-check/">처방약 위험도 산출기(진단앱) 보기 →</a>
     </div>
 
-    <!-- 1단계: 다중 진료과 및 기존 처방약 -->
+    <!-- 1단계: 24개 다중 진료과 및 기존 처방약 -->
     <div class="card">
-      <div class="title"><span class="step-badge">1단계</span>다니는 진료과(복수 선택 가능) 및 기존 처방약 점검</div>
-      <div class="sub-label">진료과를 여러 개 눌러주세요 (누른 과의 대표 처방약 목록이 아래에 펼쳐집니다)</div>
+      <div class="title"><span class="step-badge">1단계</span>다니는 진료과(24개 · 복수 선택) 및 기존 처방약 점검</div>
+      <div class="sub-label">해당되는 진료과를 여러 개 눌러주세요 (누른 과의 대표 처방약이 아래에 펼쳐집니다)</div>
       <div class="pill-wrap" id="deptPills"></div>
 
       <div id="deptDrugAreas"></div>
@@ -271,15 +270,32 @@
   </div>
 
   <script>
-    // 진료과별 대표 처방약 목록
+    // 24개 진료과 및 과별 대표 처방약
     const DEPTS = [
-      { id: "cardio", name: "순환기·심장내과", meds: ["아스피린", "클로피도그렐", "리바록사반", "로사르탄", "암로디핀", "아토르바스타틴", "푸로세미드"] },
-      { id: "endo", name: "내분비(당뇨·갑상선)", meds: ["메트포르민", "글리메피리드", "엠파글리플로진", "레보티록신"] },
-      { id: "gi", name: "소화기내과", meds: ["에소메프라졸", "오메프라졸", "판토프라졸", "파모티딘", "레바미피드"] },
-      { id: "ortho", name: "정형외과·통증의학과", meds: ["이부프로펜", "나프록센", "세레콕시브", "록소프로펜", "아세트아미노펜", "트라마돌", "프레가발린"] },
-      { id: "psych", name: "정신건강의학과·신경과", meds: ["졸피뎀", "알프라졸람", "에스시탈로프람", "둘록세틴", "프레가발린"] },
-      { id: "ent", name: "이비인후과·호흡기", meds: ["아목시실린", "레보플록사신", "세티리진", "펙소페나딘", "몬테루카스트", "프레드니솔론"] },
-      { id: "derm", name: "피부과·비뇨기과", meds: ["이소트레티노인", "독시사이클린", "세티리진", "탐술로신", "피나스테리드"] }
+      { id: "cardio", name: "1. 순환기내과", meds: ["아스피린", "클로피도그렐", "리바록사반", "아픽사반", "와파린", "로사르탄", "암로디핀", "아토르바스타틴", "푸로세미드"] },
+      { id: "endo", name: "2. 내분비내과", meds: ["메트포르민", "글리메피리드", "엠파글리플로진", "시타글립틴", "레보티록신", "메티마졸"] },
+      { id: "gi", name: "3. 소화기내과", meds: ["에소메프라졸", "오메프라졸", "판토프라졸", "파모티딘", "레바미피드", "모사프리드"] },
+      { id: "pulmo", name: "4. 호흡기내과", meds: ["몬테루카스트", "부데소니드", "테오필린", "아세틸시스테인", "레보플록사신", "프레드니솔론"] },
+      { id: "nephro", name: "5. 신장내과", meds: ["로사르탄", "발사르탄", "푸로세미드", "스피로놀락톤", "탄산칼슘", "세벨라머"] },
+      { id: "hema", name: "6. 혈액종양내과", meds: ["아픽사반", "와파린", "아스피린", "하이드록시우레아", "덱사메타손", "온단세트론"] },
+      { id: "rheum", name: "7. 류마티스내과", meds: ["메토트렉세이트", "하이드록시클로로퀸", "세레콕시브", "프레드니솔론", "설파살라진", "엽산"] },
+      { id: "infec", name: "8. 감염내과", meds: ["아목시실린", "레보플록사신", "독시사이클린", "아지스로마이신", "오셀타미비르", "플루코나졸"] },
+      { id: "allergy", name: "9. 알레르기내과", meds: ["세티리진", "펙소페나딘", "몬테루카스트", "프레드니솔론", "에피네프린"] },
+      { id: "fm", name: "10. 가정의학과", meds: ["아세트아미노펜", "이부프로펜", "오메프라졸", "암로디핀", "아토르바스타틴", "비타민D"] },
+      { id: "ortho", name: "11. 정형외과", meds: ["이부프로펜", "나프록센", "세레콕시브", "록소프로펜", "아세트아미노펜", "트라마돌", "에페리손"] },
+      { id: "ns", name: "12. 신경외과", meds: ["프레가발린", "가바펜틴", "트라마돌", "아세클로페낙", "에페리손", "덱사메타손"] },
+      { id: "neuro", name: "13. 신경과", meds: ["레베티라세탐", "카르바마제핀", "수마트립탄", "프로프라놀롤", "도네페질", "레보도파"] },
+      { id: "psych", name: "14. 정신건강의학과", meds: ["졸피뎀", "알프라졸람", "로라제팜", "에스시탈로프람", "둘록세틴", "쿠에티아핀"] },
+      { id: "pain", name: "15. 마취통증의학과", meds: ["프레가발린", "둘록세틴", "트라마돌", "나프록센", "세레콕시브", "옥시코돈"] },
+      { id: "rehab", name: "16. 재활의학과", meds: ["에페리손", "바클로펜", "아세클로페낙", "프레가발린", "아세트아미노펜"] },
+      { id: "ent", name: "17. 이비인후과", meds: ["아목시실린", "세티리진", "슈도에페드린", "모메타손", "프레드니솔론", "덱스트로메토르판"] },
+      { id: "opht", name: "18. 안과", meds: ["레보플록사신", "토브라마이신", "라타노프로스트", "티몰롤", "플루오로메톨론"] },
+      { id: "derm", name: "19. 피부과", meds: ["이소트레티노인", "독시사이클린", "세티리진", "테르비나핀", "프레드니솔론", "타크로리무스"] },
+      { id: "uro", name: "20. 비뇨의학과", meds: ["탐술로신", "피나스테리드", "솔리페나신", "미라베그론", "시프로플록사신", "실데나필"] },
+      { id: "obgyn", name: "21. 산부인과", meds: ["에스트라디올", "디드로게스테론", "이부프로펜", "플루코나졸", "철분제", "엽산"] },
+      { id: "ped", name: "22. 소아청소년과", meds: ["아세트아미노펜", "이부프로펜", "아목시실린", "세티리진", "몬테루카스트"] },
+      { id: "dent", name: "23. 치과", meds: ["아목시실린", "이부프로펜", "나프록센", "록소프로펜", "아세트아미노펜", "메트로니다졸"] },
+      { id: "gs", name: "24. 외과", meds: ["아세트아미노펜", "트라마돌", "세파졸린", "아목시실린", "판토프라졸", "아스피린"] }
     ];
 
     // 약리 계열 매칭 (상호작용 판별용)
@@ -290,15 +306,18 @@
       steroid: { name: "스테로이드", keys: ["프레드니솔론", "메틸프레드니솔론", "덱사메타손"] },
       arb: { name: "혈압약(ARB/ACEi)", keys: ["로사르탄", "발사르탄", "텔미사르탄", "라미프릴"] },
       diuretic: { name: "이뇨제", keys: ["푸로세미드", "히드로클로로티아지드", "스피로놀락톤"] },
-      cns: { name: "중추신경·수면·진정제", keys: ["졸피뎀", "알프라졸람", "로라제팜", "트라마돌", "프레가발린"] },
+      cns: { name: "중추신경·수면·진정제", keys: ["졸피뎀", "알프라졸람", "로라제팜", "트라마돌", "프레가발린", "가바펜틴", "옥시코돈", "쿠에티아핀", "바클로펜"] },
       antihist: { name: "항히스타민제", keys: ["세티리진", "레보세티리진", "클로르페니라민"] },
       ppi_2c19: { name: "위산억제제(CYP2C19억제)", keys: ["오메프라졸", "에소메프라졸"] },
       retinoid: { name: "레티노이드", keys: ["이소트레티노인", "아시트레틴"] },
       tetra: { name: "테트라사이클린 항생제", keys: ["독시사이클린", "미노사이클린"] },
       statin: { name: "고지혈증약(스타틴)", keys: ["아토르바스타틴", "로수바스타틴", "심바스타틴"] },
-      dm: { name: "당뇨병약", keys: ["메트포르민", "글리메피리드", "엠파글리플로진", "다파글리플로진"] },
-      thyroid: { name: "갑상선호르몬제", keys: ["레보티록신"] },
-      antibiotic: { name: "항생제", keys: ["아목시실린", "레보플록사신", "시프로플록사신", "독시사이클린"] }
+      dm: { name: "당뇨병약", keys: ["메트포르민", "글리메피리드", "엠파글리플로진", "다파글리플로진", "시타글립틴"] },
+      antibiotic: { name: "항생제", keys: ["아목시실린", "레보플록사신", "시프로플록사신", "독시사이클린", "아지스로마이신", "메트로니다졸"] },
+      ssri_snri: { name: "항우울제(SSRI/SNRI)", keys: ["에스시탈로프람", "둘록세틴"] },
+      pde5: { name: "발기부전치료제(PDE5)", keys: ["실데나필", "타다라필"] },
+      alpha: { name: "전립선·혈관확장제(α차단제)", keys: ["탐술로신"] },
+      mtx: { name: "메토트렉세이트", keys: ["메토트렉세이트"] }
     };
 
     // 상호작용 규칙
@@ -306,10 +325,13 @@
       { a: "nsaid", b: "antiplatelet", level: "danger", score: 78, title: "위장관 출혈·궤양 위험 급증", desc: "소염진통제(NSAIDs)와 항혈소판제를 함께 복용하면 위장관 출혈 및 지혈 지연 위험이 크게 높아집니다." },
       { a: "nsaid", b: "anticoag", level: "danger", score: 85, title: "중증 출혈 위험(항응고제 + 소염진통제)", desc: "항응고제 복용 중 소염진통제 추가는 출혈 위험이 매우 크므로 아세트아미노펜 등 대체 진통제를 우선 상의하세요." },
       { a: "nsaid", b: "steroid", level: "danger", score: 75, title: "위장관 궤양·천공 위험 상승", desc: "소염진통제와 스테로이드를 동시에 쓰면 위점막 손상 위험이 중첩됩니다." },
+      { a: "nsaid", b: "mtx", level: "danger", score: 82, title: "메토트렉세이트 독성 증가 위험", desc: "소염진통제가 메토트렉세이트의 신장 배설을 방해해 혈중 농도와 부작용 위험을 높일 수 있습니다." },
       { a: "nsaid", b: "arb", level: "warn", score: 58, title: "신장 혈류 감소·혈압 상승 주의", desc: "소염진통제가 혈압약(ARB)의 효과를 떨어뜨리고 신장 부담을 높일 수 있습니다." },
       { a: "nsaid", b: "diuretic", level: "warn", score: 62, title: "신기능 저하·체액 저류 주의", desc: "이뇨제와 소염진통제 병용 시 급성 신손상 부담이 커질 수 있습니다." },
+      { a: "ssri_snri", b: "nsaid", level: "warn", score: 64, title: "위장관 출혈 위험 상승(항우울제 + 소염진통제)", desc: "SSRI/SNRI 계열과 소염진통제 병용 시 혈소판 응집이 억제되어 출혈 위험이 커집니다." },
       { a: "antiplatelet", b: "ppi_2c19", level: "warn", score: 54, title: "항혈소판제(클로피도그렐) 약효 저하 가능", desc: "오메프라졸·에소메프라졸은 클로피도그렐 활성을 방해할 수 있어 판토프라졸 등 다른 위산억제제로 조정을 상담하세요." },
       { a: "cns", b: "antihist", level: "warn", score: 60, title: "과도한 졸음·어지럼·낙상 위험 중첩", desc: "수면제·안정제·신경통약과 항히스타민제가 겹치면 진정 작용이 강해집니다." },
+      { a: "alpha", b: "pde5", level: "warn", score: 66, title: "기립성 저혈압·어지럼 위험", desc: "탐술로신과 PDE5 억제제 병용 시 혈압이 크게 떨어질 수 있습니다." },
       { a: "retinoid", b: "tetra", level: "danger", score: 88, title: "두개내압 상승(가성뇌종양) 금기 조합", desc: "이소트레티노인과 독시사이클린 등 테트라사이클린계 항생제는 동시 병용을 피해야 합니다." }
     ];
 
@@ -320,8 +342,8 @@
 
     const SYMPTOMS = [
       { id: "stomach", label: "속쓰림·메스꺼움·복통", urgent: false, cls: ["nsaid", "antiplatelet", "steroid", "antibiotic"], guide: "식후 복용 여부를 확인하고, 심한 복통이나 검은 변이 나오면 진료를 받으세요." },
-      { id: "bleed", label: "멍·코피·잇몸출혈", urgent: true, cls: ["antiplatelet", "anticoag", "nsaid"], guide: "지혈이 늦어지거나 출혈이 반복되면 임의 조절하지 마시고 즉시 진료받으세요." },
-      { id: "dizzy", label: "어지럼·기립성 현기증", urgent: false, cls: ["arb", "diuretic", "dm", "cns"], guide: "천천히 일어나시고 혈압·혈당 상태를 확인하세요." },
+      { id: "bleed", label: "멍·코피·잇몸출혈", urgent: true, cls: ["antiplatelet", "anticoag", "nsaid", "ssri_snri"], guide: "지혈이 늦어지거나 출혈이 반복되면 임의 조절하지 마시고 즉시 진료받으세요." },
+      { id: "dizzy", label: "어지럼·기립성 현기증", urgent: false, cls: ["arb", "diuretic", "dm", "cns", "alpha", "pde5"], guide: "천천히 일어나시고 혈압·혈당 상태를 확인하세요." },
       { id: "drowsy", label: "과도한 졸음·멍함", urgent: false, cls: ["cns", "antihist"], guide: "운전·기계 조작을 피하고 복용 시간이나 용량 조정을 상의하세요." },
       { id: "rash", label: "두드러기·발진·가려움", urgent: true, cls: ["antibiotic", "nsaid"], guide: "열감, 숨참, 입술·눈가 부종이 동반되면 즉시 병원 진료를 받으세요." }
     ];
@@ -478,14 +500,12 @@
       const condBonus = state.conds.size * 6;
       let html = "";
 
-      // 동일 계열 중복 체크
       cids.forEach(cid => {
         if (clsMap[cid].length >= 2) {
           html += `<div class="box box-danger"><strong>동일 계열 중복 주의 · ${CLASSES[cid].name}</strong><br/>선택된 약: ${clsMap[cid].join(", ")} — 같은 계열이 겹쳐 부작용이 커질 수 있습니다.</div>`;
         }
       });
 
-      // 상호작용 규칙 체크
       let hitCount = 0;
       INTERACTION_RULES.forEach(r => {
         if (cids.includes(r.a) && cids.includes(r.b)) {
@@ -517,7 +537,6 @@
     }
 
     function runAddCheck() {
-      // 1단계가 안 눌려 있어도 기존 약 기준이 먼저 반영되도록 실행
       runBaseCheck();
 
       const baseMeds = getBaseMeds();
@@ -551,7 +570,6 @@
       let html = `<div class="box box-blue"><strong>검토 조합:</strong> 기존(${baseMeds.join(", ") || "없음"}) + <strong>추가(${addMeds.join(", ")})</strong></div>`;
       let conflictFound = 0;
 
-      // 추가 약이 기존 약과 같은 계열인지 확인
       Object.keys(addCls).forEach(cid => {
         if (baseCls[cid]) {
           conflictFound++;
@@ -559,7 +577,6 @@
         }
       });
 
-      // 기존 약 ↔ 추가 약 교차 충돌 확인
       INTERACTION_RULES.forEach(r => {
         const hit1 = baseCls[r.a] && addCls[r.b];
         const hit2 = baseCls[r.b] && addCls[r.a];
@@ -581,7 +598,6 @@
         }
       });
 
-      // 선택된 증상 기반 부작용 판단
       const allClsSet = new Set([...Object.keys(baseCls), ...Object.keys(addCls)]);
       const chosenSyms = SYMPTOMS.filter(s => state.syms.has(s.id));
       chosenSyms.forEach(s => {
