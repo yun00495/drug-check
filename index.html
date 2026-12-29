@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>진료과·질병 맞춤 처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기</title>
+  <meta name="description" content="처방약과 지병·영양제·검사수치를 결합해 주의 질병 부담(%)과 금지·주의 약물을 확인하는 산출기" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="처방약 확인, 금지약 조회, 병용금기, 약물 부작용, 처방약 역추적, 주의 질병, 복약 상담" />
+  <meta name="naver-site-verification" content="a73e11fa6d8ed2cba9e7a43da663725e21333d5d" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="처방약 위험도 산출기" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drug-safety-check.netlify.app/" />
+  <meta property="og:title" content="처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기" />
+  <meta property="og:description" content="여러 과의 기존 처방약 1차 평가 후 추가 진료과 처방약의 교차 충돌과 부작용을 단계별로 확인합니다." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 12px 12px 56px 12px; }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .header h1 { margin: 0 0 4px 0; font-size: 18px; font-weight: 800; }
+    .header p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .step-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .step-tab.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+    }
+    .step-tab.done {
+      border-color: #99f6e4;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .step-num.teal { background: var(--teal); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    label.field-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    select, textarea, input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .selected-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; min-height: 28px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .existing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip span.x, .existing-chip span.x {
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .index-bar { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 8px 0; }
+    .idx-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 30px;
+    }
+    .idx-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+    .drug-pool, .existing-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+    .drug-btn, .existing-drug-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .drug-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); font-weight: 800; }
+    .existing-drug-btn.selected { background: #0f172a; border-color: #0f172a; color: #fff; font-weight: 700; }
+
+    .dept-multi-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .dept-pill {
+      border: 1px solid #99f6e4;
+      background: #fff;
+      color: var(--teal);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dept-pill.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .dept-preview-card { border: 1px solid #cbd5e1; background: #fff; border-radius: 9px; padding: 8px 10px; margin-top: 8px; }
+    .dept-preview-title { font-size: 12px; font-weight: 800; color: var(--teal); margin-bottom: 5px; }
+
+    .cat-box { border: 1px solid var(--border-light); background: var(--surface-alt); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+    .cat-title { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 7px; }
+    .ctx-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ctx-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctx-btn.active { background: #1e3a8a; border-color: #1e3a8a; color: #fff; font-weight: 700; }
+
+    details.opt-panel { border: 1.5px solid #c7d2fe; background: #f8faff; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+    details.opt-panel summary { font-size: 13px; font-weight: 800; color: #1e3a8a; cursor: pointer; list-style: none; }
+
+    .nav-bar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .nav-bar > button { flex: 1 1 160px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #fff; border: none; border-radius: 10px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff; border: none; border-radius: 10px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-secondary {
+      background: #fff; color: var(--text); border: 1.5px solid var(--border); border-radius: 10px; padding: 13px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .mini-clean-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .clean-hint { font-size: 11.5px; color: #0369a1; margin-top: 5px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    .phase-box { border: 1.5px solid #99f6e4; background: var(--teal-soft); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+    .phase-box h4 { margin: 0 0 6px 0; font-size: 13.5px; color: var(--teal); }
+    .alert-box { border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .alert-danger { background: var(--danger-soft); border: 1.5px solid var(--danger-border); color: #991b1b; }
+    .alert-warning { background: var(--warning-soft); border: 1.5px solid var(--warning-border); color: #92400e; }
+    .class-card { border: 1px solid #bfdbfe; background: var(--primary-soft); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; }
+    .class-card h4 { margin: 0 0 4px 0; font-size: 14px; color: var(--primary-dark); }
+    .class-card p { margin: 2px 0; font-size: 12.5px; }
+    .risk-item { border: 1px solid var(--border-light); border-radius: 10px; padding: 11px 12px; margin-bottom: 9px; background: #fff; }
+    .risk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .risk-name { font-size: 14px; font-weight: 800; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .badge-high { background: #fee2e2; color: #b91c1c; }
+    .badge-mid { background: #fef3c7; color: #b45309; }
+    .badge-low { background: #e0f2fe; color: #0369a1; }
+    .badge-inactive { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .gauge-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+    .gauge-fill { height: 100%; border-radius: 999px; }
+    .meta-text { font-size: 12px; color: var(--text-muted); margin: 3px 0 0 0; }
+    .contra-card { border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; background: #fff; }
+    .contra-card.inactive { background: #f8fafc; opacity: 0.85; }
+    .drug-highlight { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 5px 8px; border-radius: 7px; font-size: 12.5px; font-weight: 700; margin: 6px 0; }
+
+    .timeline-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 680px) { .timeline-grid { grid-template-columns: 1fr 1fr; } }
+    .time-slot { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
+    .time-slot-head { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .time-slot-tag { font-size: 11px; background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .sym-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .sym-btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .sym-btn.active { background: #b91c1c; border-color: #b91c1c; color: #fff; font-weight: 700; }
+
+    .share-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-share { background: #0f172a; color: #fff; border: none; border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-share-sub { background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; border-radius: 10px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .help-tip { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 800; cursor: pointer; margin-left: 5px; border: 1px solid #cbd5e1; }
+    .tip-banner { display: none; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .disclaimer { font-size: 11.5px; color: var(--text-muted); background: #f1f5f9; padding: 10px 12px; border-radius: 10px; margin-top: 12px; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 9999; display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-badge">단계전환형 · 1차(기존 복수 과) → 2차(추가 과·약) 교차 점검</div>
+      <h1>처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기</h1>
+      <p>한 화면에 한 단계씩만 진행합니다. 여러 과의 기존 처방약을 1차로 평가한 뒤, 추가 진료과 처방약을 넣어 최종 교차 충돌을 확인하세요.</p>
+    </div>
+
+    <div class="stepper" id="stepperBar">
+      <button type="button" class="step-tab active" data-step="1">STEP 1<br/>기존 약(다중 과)</button>
+      <button type="button" class="step-tab" data-step="2">STEP 2<br/>1차 평가</button>
+      <button type="button" class="step-tab" data-step="3">STEP 3<br/>추가 약·조건</button>
+      <button type="button" class="step-tab" data-step="4">STEP 4<br/>최종 평가</button>
+    </div>
+
+    <!-- STEP 1: 기존 복수 진료과 및 기존 복용약 입력 -->
+    <section id="stepPanel1" class="card">
+      <div class="step-title">
+        <div><span class="step-num teal">STEP 1</span>다니는 여러 진료과 선택 및 기존 복용약 입력</div>
+        <span id="multiDeptBadge" style="font-size:11.5px; font-weight:800; color:#0f766e;">0개과 선택</span>
+      </div>
+
+      <div class="cat-box" style="background:#f0fdfa; border-color:#99f6e4;">
+        <div class="cat-title" style="color:#0f766e;">24개 진료과 복수 선택 (대표약 발췌본 — 과별 전체 목록이 아니며 누락 약물은 아래 직접 입력)</div>
+        <div class="dept-multi-wrap" id="multiDeptPills"></div>
+        <div id="multiDeptPreview"></div>
+      </div>
+
+      <div class="row-between">
+        <label class="field-label" for="existingDrugInput" style="margin:0;">기존 복용약 직접 입력 (쉼표·슬래시·줄바꿈 구분)</label>
+        <button type="button" id="clearExistingDrugsBtn" class="idx-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;">기존 약 비우기</button>
+      </div>
+      <input type="text" id="existingDrugInput" placeholder="예: 와파린, 메트포르민, 씬지로이드, 아토르바스타틴" />
+      <div id="selectedExistingChips" class="selected-chips"></div>
+      <div class="index-bar" id="existingIndexBar"></div>
+      <div class="existing-pool" id="existingDrugPool"></div>
+
+      <div class="nav-bar">
+        <button type="button" class="btn-teal" id="goStep2Btn">1차 평가 실행 및 다음 단계 →</button>
+        <button type="button" class="btn-secondary" id="skipToStep3Btn">기존 약 없이 2차로 이동</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: 1차 기존 복용약 평가 결과 -->
+    <section id="stepPanel2" class="card" style="display:none;">
+      <div class="step-title">
+        <div><span class="step-num teal">STEP 2</span>1차 평가 결과 (기존 복수 과 처방약 기준선)</div>
+        <button type="button" class="idx-btn" id="reRunFirstPassBtn">1차 재계산</button>
+      </div>
+      <div id="firstPassDetailBox"></div>
+      <div class="nav-bar">
+        <button type="button" class="btn-secondary" id="backToStep1Btn">← STEP 1 수정</button>
+        <button type="button" class="btn-primary" id="goStep3Btn">다음: 추가 진료과·약 선택 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: 추가 진료과·추가 처방약 및 조건 입력 -->
+    <section id="stepPanel3" class="card" style="display:none;">
+      <div class="step-title">
+        <div><span class="step-num">STEP 3</span>추가 진료과·추가 처방약 및 지병·검사·신체조건</div>
+        <span id="ctxCountBadge" style="font-size:11.5px; color:#1d4ed8; font-weight:800;">0개 선택</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label class="field-label" for="deptSelect">추가 방문 진료과 (24개과 + 전체 통합)</label>
+          <select id="deptSelect"></select>
+        </div>
+        <div>
+          <label class="field-label" for="diseaseSelect">진단 대상 질병</label>
+          <select id="diseaseSelect"></select>
+        </div>
+      </div>
+
+      <div class="row-between">
+        <label class="field-label" for="drugInput" style="margin:0;">추가 처방약 직접 입력</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <label class="toggle-pill">
+            <input type="checkbox" id="showAllDrugsToggle" />
+            <span>전체 약물 사전 보기</span>
+          </label>
+          <button type="button" id="clearDrugsBtn" class="idx-btn" style="color:#dc2626; border-color:#fecaca;">비우기</button>
+        </div>
+      </div>
+      <textarea id="drugInput" rows="2" placeholder="예: 아스피린프로텍트정100mg, 나프록센, 로사르탄"></textarea>
+      <div class="clean-hint">
+        <span>💡 용량·제형 포함 약 봉투 이름도 자동 인식됩니다.</span>
+        <button type="button" id="cleanNamesBtn" class="mini-clean-btn">용량·제형 정리</button>
+      </div>
+      <div id="selectedDrugChips" class="selected-chips"></div>
+      <div class="index-bar" id="indexBar"></div>
+      <div class="drug-pool" id="drugPool"></div>
+
+      <div style="margin-top:12px;" id="contextContainer"></div>
+
+      <details class="opt-panel" id="extraPanel">
+        <summary>➕ [선택 입력] 혈액검사 이상 지표 및 기본 신체 조건 펼치기 / 접기</summary>
+        <div style="margin-top:10px;">
+          <div class="cat-title">혈액검사 이상 지표</div>
+          <div class="ctx-grid" id="labGrid"></div>
+          <div class="cat-title" style="margin-top:10px;">기본 신체 조건</div>
+          <div class="ctx-grid" id="physGrid"></div>
+        </div>
+      </details>
+
+      <div class="nav-bar">
+        <button type="button" class="btn-secondary" id="backToStep2Btn">← STEP 2 보기</button>
+        <button type="button" class="btn-primary" id="analyzeBtn">최종 교차 평가 실행 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: 최종 교차 평가 결과 -->
+    <section id="stepPanel4" style="display:none;">
+      <div id="crossDeltaBox"></div>
+      <div id="topAlerts"></div>
+
+      <div class="card">
+        <div class="step-title">
+          <div><span class="step-num">판별</span>역추적 판별된 약리 계열 및 작용 기전 <span class="help-tip" onclick="toggleTip('tipClass')">?</span></div>
+        </div>
+        <div id="tipClass" class="tip-banner">💡 입력하신 기존·추가 약물명이 속한 약리 계열과 작용 기전입니다.</div>
+        <div id="detectedClassesBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-title">
+          <div><span class="step-num">위험도</span>추가 주의 질병별 부담 지수(%) 및 예방·관찰 포인트 <span class="help-tip" onclick="toggleTip('tipBurden')">?</span></div>
+        </div>
+        <div id="tipBurden" class="tip-banner">💡 확정 진단이 아닌 약물·조건 결합 기준의 상대적 부담 표시입니다.</div>
+        <div id="diseaseBurdenBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-title">
+          <div><span class="step-num">금기·주의</span>피해야 할 금지·주의 약물 목록 및 충돌 지수(%)</div>
+          <button type="button" id="copySummaryBtn" class="idx-btn" style="background:#eff6ff; color:#1e3a8a; border-color:#93c5fd;">상담용 요약 복사</button>
+        </div>
+        <div id="contraBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-title">
+          <div><span class="step-num">시간차</span>1일 권장 복용 타임테이블</div>
+        </div>
+        <div id="scheduleBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-title">
+          <div><span class="step-num">증상</span>복용 후 이상 증상 기반 원인 후보 역산기</div>
+        </div>
+        <div class="sym-grid" id="symptomGrid"></div>
+        <div id="symptomResultBox"></div>
+      </div>
+
+      <div class="share-bar">
+        <button type="button" class="btn-share" id="shareResultBtn">📤 결과 공유하기</button>
+        <button type="button" class="btn-share-sub" id="copySiteLinkBtn">🔗 사이트 주소 복사</button>
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="btn-secondary" id="backToStep3Btn">← STEP 3 추가 약 수정</button>
+        <button type="button" class="btn-secondary" id="resetAllBtn">전체 초기화</button>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>안내 및 주의사항:</strong> 모든 연산은 단말기 로컬 메모리에서만 수행되며 외부 서버에 전송·저장되지 않습니다. 참고용 보조 지표이므로 반드시 의사·약사와 상의하세요.
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEPARTMENTS = [
+      { id: "cardio", name: "1. 내과 - 순환기(심장·혈압)", diseases: [
+        { name: "본태성 고혈압", fallback: "arb_ace", drugs: ["로사르탄(코자)", "발사르탄(디오반)", "텔미사르탄(미카르디스)", "암로디핀(노바스크)", "히드로클로로티아지드"] },
+        { name: "협심증·관상동맥질환", fallback: "antiplatelet", drugs: ["아스피린프로텍트", "클로피도그렐(플라빅스)", "니트로글리세린", "비스프로롤롤(콩코르)", "아토르바스타틴(리피토)"] },
+        { name: "심방세동·부정맥", fallback: "anticoagulant", drugs: ["아픽사반(엘리퀴스)", "리바록사반(자렐토)", "에독사반(릭시아나)", "와파린"] },
+        { name: "만성 심부전", fallback: "diuretic", drugs: ["푸로세미드(라식스)", "스피로놀락톤(알닥톤)", "사쿠비트릴·발사르탄(엔트레스토)", "엠파글리플로진(자디앙)"] },
+        { name: "고지혈증·이상지질혈증", fallback: "lipid", drugs: ["아토르바스타틴(리피토)", "로수바스타틴(크레스토)", "에제티미브(이지트롤)", "페노피브레이트(리판틸)"] }
+      ]},
+      { id: "endo", name: "2. 내과 - 내분비대사(당뇨·갑상선)", diseases: [
+        { name: "제2형 당뇨병", fallback: "antidiabetic", drugs: ["메트포르민(글루코파지)", "시타글립틴(자누비아)", "글리메피리드(아마릴)", "엠파글리플로진(자디앙)", "다파글리플로진(포시가)"] },
+        { name: "갑상선기능저하증", fallback: "thyroid", drugs: ["레보티록신(씬지로이드)", "레보티록신(씬지록신)"] },
+        { name: "골다공증·골감소증", fallback: "osteo", drugs: ["알렌드로네이트(포사맥스)", "리세드로네이트(악토넬)", "데노수맙(프롤리아)", "콜레칼시페롤(비타민D)"] },
+        { name: "통풍·고요산혈증", fallback: "gout", drugs: ["알로푸리놀(자이로릭)", "페북소스타트(페브릭)", "콜히친", "나프록센(낙센)"] },
+        { name: "비만·대사증후군", fallback: "glp1", drugs: ["세마글루티드(위고비)", "리라글루티드(삭센다)", "메트포르민"] }
+      ]},
+      { id: "gi", name: "3. 내과 - 소화기(위·간·장)", diseases: [
+        { name: "위식도역류질환(GERD)", fallback: "gi_acid", drugs: ["에소메프라졸(넥시움)", "라베프라졸(파리에트)", "테고프라잔(케이캡)", "모사프리드(가스모틴)"] },
+        { name: "급·만성 위염", fallback: "gi_acid", drugs: ["레바미피드(무코스타)", "파모티딘(가스터)", "이토프리드(가나톤)"] },
+        { name: "지방간·간질환", fallback: "lipid", drugs: ["우르소데옥시콜산(우루사)", "실리마린(레가론)", "엔테카비르(바라크루드)"] }
+      ]},
+      { id: "resp", name: "4. 내과 - 호흡기·알레르기", diseases: [
+        { name: "기관지 천식·COPD", fallback: "resp_allergy", drugs: ["몬테루카스트(싱귤레어)", "부데소니드·포르모테롤(심비코트)", "티오트로피움(스피리바)"] },
+        { name: "알레르기 비염·기침", fallback: "resp_allergy", drugs: ["세티리진(지르텍)", "펙소페나딘(알레그라)", "레보드로프로피진(레보투스)"] },
+        { name: "급성 기관지염·폐렴", fallback: "antibiotic_broad", drugs: ["아목시실린·클라불란산(오구멘틴)", "레보플록사신(크라비트)", "아지트로마이신(지스로맥스)"] }
+      ]},
+      { id: "nephro", name: "5. 내과 - 신장·투석", diseases: [
+        { name: "만성 콩팥병(CKD)", fallback: "arb_ace", drugs: ["로사르탄", "텔미사르탄", "다파글리플로진(포시가)", "세벨라머(렌벨라)"] },
+        { name: "급성 신우신염·요로감염", fallback: "antibiotic_broad", drugs: ["시프로플록사신", "세픽심(슈프락스)", "아세트아미노펜(타이레놀)"] }
+      ]},
+      { id: "hemonc", name: "6. 내과 - 혈액·종양", diseases: [
+        { name: "빈혈 관리", fallback: "gi_acid", drugs: ["황산제일철(훼로바)", "엽산", "메코발라민"] },
+        { name: "항암·통증 보조", fallback: "neuro_psych", drugs: ["온단세트론(조프란)", "트라마돌(울트라셋)", "프레가발린"] }
+      ]},
+      { id: "rheum", name: "7. 내과 - 류마티스·면역", diseases: [
+        { name: "류마티스 관절염", fallback: "nsaid", drugs: ["메토트렉세이트(MTX)", "세레콕시브(세레브렉스)", "프레드니솔론", "엽산"] },
+        { name: "섬유근통증후군", fallback: "neuro_psych", drugs: ["프레가발린(리리카)", "둘록세틴(심발타)", "아미트리프틸린"] }
+      ]},
+      { id: "infect", name: "8. 내과 - 감염·발열", diseases: [
+        { name: "독감·코로나19·대상포진", fallback: "antiviral_imm", drugs: ["오셀타미비르(타미플루)", "팍스로비드", "발라시클로버(발트렉스)", "아세트아미노펜"] },
+        { name: "세균성 장염·봉와직염", fallback: "antibiotic_broad", drugs: ["시프로플록사신", "세파클러", "메트로니다졸"] }
+      ]},
+      { id: "family", name: "9. 가정의학과", diseases: [
+        { name: "만성 복합관리·검진 조정", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "메트포르민", "오메프라졸"] },
+        { name: "금연·발열", fallback: "analgesic", drugs: ["바레니클린(챔픽스)", "아세트아미노펜", "이부프로펜"] }
+      ]},
+      { id: "neuro", name: "10. 신경과", diseases: [
+        { name: "편두통·뇌졸중 예방", fallback: "antiplatelet", drugs: ["클로피도그렐(플라빅스)", "아스피린", "나프록센", "프로프라놀롤"] },
+        { name: "파킨슨·뇌전증·치매", fallback: "neuro_psych", drugs: ["레보도파·카르비도파(시네메트)", "레비티라세탐(케프라)", "도네페질(아리셉트)"] }
+      ]},
+      { id: "psych", name: "11. 정신건강의학과", diseases: [
+        { name: "우울·불안·공황", fallback: "neuro_psych", drugs: ["에스시탈로프람(렉사프로)", "설트랄린(졸로푸트)", "알프라졸람(자낙스)"] },
+        { name: "불면·ADHD", fallback: "neuro_psych", drugs: ["졸피뎀(스틸녹스)", "트라조돈(트리티코)", "메틸페니데이트(콘서타)"] }
+      ]},
+      { id: "surgery", name: "12. 외과", diseases: [
+        { name: "항문·정맥·수술 후 관리", fallback: "gi_acid", drugs: ["디오스민(치센)", "세파클러", "아세트아미노펜"] }
+      ]},
+      { id: "ortho", name: "13. 정형외과", diseases: [
+        { name: "관절염·요통·근육통", fallback: "nsaid", drugs: ["세레콕시브(세레브렉스)", "멜록시캄(모빅)", "록소프로펜(록소닌)", "에페리손(뮤렉스)"] },
+        { name: "골다공증 골절 예방", fallback: "osteo", drugs: ["알렌드로네이트(포사맥스)", "데노수맙(프롤리아)", "칼슘·비타민D"] }
+      ]},
+      { id: "nsurg", name: "14. 신경외과", diseases: [
+        { name: "디스크·신경통", fallback: "neuro_psych", drugs: ["프레가발린(리리카)", "가바펜틴(뉴론틴)", "카르바마제핀(테그레톨)"] }
+      ]},
+      { id: "rehab", name: "15. 재활의학과·통증", diseases: [
+        { name: "근막통증·경직·신경병증", fallback: "neuro_psych", drugs: ["티자니딘(실다루드)", "바클로펜(리오레살)", "프레가발린"] }
+      ]},
+      { id: "derm", name: "16. 피부과", diseases: [
+        { name: "여드름·아토피·두드러기·무좀", fallback: "resp_allergy", drugs: ["이소트레티노인(로아큐탄)", "독시사이클린", "세티리진(지르텍)", "테르비나핀(라미실)"] }
+      ]},
+      { id: "aesthetic", name: "17. 피부미용·탈모", diseases: [
+        { name: "탈모·색소 관리", fallback: "uro_hair", drugs: ["피나스테리드(프로페시아)", "두타스테리드(아보다트)", "미녹시딜(로게인)", "트라넥삼산(도란사민)"] }
+      ]},
+      { id: "ent", name: "18. 이비인후과", diseases: [
+        { name: "비염·부비동염·중이염", fallback: "antibiotic_broad", drugs: ["펙소페나딘(알레그라)", "아목시실린·클라불란산(오구멘틴)", "몬테루카스트"] }
+      ]},
+      { id: "oph", name: "19. 안과", diseases: [
+        { name: "녹내장·안구건조·결막염", fallback: "arb_ace", drugs: ["라타노프로스트(잘라탄)", "티몰롤(티모프틱)", "목시플록사신점안액(비가목스)"] }
+      ]},
+      { id: "uro", name: "20. 비뇨의학과", diseases: [
+        { name: "전립선비대·과민성방광·방광염", fallback: "uro_hair", drugs: ["탐술로신(하루날디)", "솔리페나신(베시케어)", "미라베그론(베타미가)", "포스포마이신(모누롤)"] }
+      ]},
+      { id: "obgyn", name: "21. 산부인과", diseases: [
+        { name: "생리통·자궁내막증·피임·갱년기", fallback: "retinoid_hormone", drugs: ["나프록센(낙센)", "디에노게스트(비잔)", "야즈", "에스트라디올·디드로게스테론(페모스톤)"] }
+      ]},
+      { id: "peds", name: "22. 소아청소년과", diseases: [
+        { name: "소아 발열·감염·알레르기", fallback: "analgesic", drugs: ["아세트아미노펜(챔프빨강)", "이부프로펜(챔프파랑)", "아목시실린·클라불란산(아모크라시럽)"] }
+      ]},
+      { id: "dental", name: "23. 치과", diseases: [
+        { name: "발치·치주염·턱관절", fallback: "antibiotic_broad", drugs: ["아목시실린", "록소프로펜", "메트로니다졸", "에페리손(뮤렉스)"] }
+      ]},
+      { id: "er", name: "24. 응급의학과", diseases: [
+        { name: "응급 흉통·출혈·외상", fallback: "thrombolytic", drugs: ["알테플라제(액티라제)", "아스피린", "케토롤락(타라신)", "판토프라졸"] }
+      ]}
+    ];
+
+    const DRUG_CLASSES = {
+      thrombolytic: { id: "thrombolytic", name: "혈전용해제 계열", mechanism: "혈전 섬유소 분해", keywords: ["알테플라제", "액티라제"], isTeratogenic: false,
+        diseases: [{ name: "두개내·위장관 출혈", base: 34, ctx: { htn: 16, anticoag_med: 20 }, lab: { lab_plt: 20 }, phys: { phys_elder75: 14 }, advice: "출혈·의식 변화 집중 관찰" }],
+        contras: [{ title: "항혈전제·NSAIDs 병용 출혈", drugs: "와파린, 아스피린, 이부프로펜", base: 58, ctx: ["anticoag_med"], conflictClasses: ["anticoagulant", "antiplatelet", "nsaid"], lab: ["lab_plt"], pregOnly: false, note: "중복 항혈전 병용 주의" }]
+      },
+      antiplatelet: { id: "antiplatelet", name: "항혈소판제 계열", mechanism: "혈소판 응집 억제", keywords: ["아스피린", "아스피린프로텍트", "클로피도그렐", "플라빅스"], isTeratogenic: false,
+        diseases: [{ name: "위장관 미란·출혈", base: 28, ctx: { gi_bleed: 18, anticoag_med: 18, nsaid_steroid_med: 18 }, lab: { lab_plt: 16 }, phys: { phys_elder65: 8, phys_elder75: 12 }, advice: "흑색변·속쓰림 확인" }],
+        contras: [{ title: "NSAIDs·항응고제 동시 충돌", drugs: "이부프로펜, 나프록센, 와파린", base: 46, ctx: ["gi_bleed", "anticoag_med"], conflictClasses: ["nsaid", "anticoagulant", "steroid"], lab: ["lab_plt"], pregOnly: false, note: "출혈 위험 중첩" }]
+      },
+      anticoagulant: { id: "anticoagulant", name: "항응고제 계열", mechanism: "응고인자 억제", keywords: ["아픽사반", "엘리퀴스", "리바록사반", "자렐토", "에독사반", "와파린"], isTeratogenic: true,
+        diseases: [{ name: "주요 장기·위장관 출혈", base: 30, ctx: { ckd: 14, gi_bleed: 18 }, lab: { lab_plt: 18, lab_renal: 14 }, phys: { phys_elder75: 12 }, advice: "임의 중단 금지·신기능 추적" }],
+        contras: [
+          { title: "항혈소판·NSAIDs 병용 출혈", drugs: "아스피린, 클로피도그렐, 이부프로펜", base: 50, ctx: ["gi_bleed", "ckd"], conflictClasses: ["antiplatelet", "nsaid"], lab: ["lab_plt", "lab_renal"], pregOnly: false, note: "출혈 위험 급상승" },
+          { title: "임신·가임기 항응고제 금기", drugs: "와파린, 리바록사반, 아픽사반", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "태아 기형·출혈 위험" }
+        ]
+      },
+      nsaid: { id: "nsaid", name: "NSAIDs 소염진통제 계열", mechanism: "COX 억제로 염증·통증 완화", keywords: ["이부프로펜", "나프록센", "낙센", "세레콕시브", "세레브렉스", "록소프로펜", "록소닌", "멜록시캄", "모빅", "케토롤락"], isTeratogenic: false,
+        diseases: [
+          { name: "위장관 궤양·출혈", base: 26, ctx: { gi_bleed: 18, nsaid_steroid_med: 18 }, lab: { lab_plt: 14 }, phys: { phys_elder75: 12 }, advice: "식후 복용·위장보호 확인" },
+          { name: "급성 신손상·혈압 상승", base: 24, ctx: { ckd: 18, htn: 14 }, lab: { lab_renal: 18 }, phys: { phys_elder65: 8 }, advice: "부종·소변량 감소 확인" }
+        ],
+        contras: [{ title: "항혈전·스테로이드·혈압약 병용 충돌", drugs: "아스피린, 프레드니솔론, ARB+이뇨제", base: 44, ctx: ["gi_bleed", "ckd", "htn"], conflictClasses: ["antiplatelet", "steroid", "arb_ace", "diuretic"], lab: ["lab_renal"], pregOnly: false, note: "위장출혈·급성 신손상 주의" }]
+      },
+      analgesic: { id: "analgesic", name: "해열진통제 계열", mechanism: "중추 진통·해열", keywords: ["아세트아미노펜", "타이레놀", "챔프빨강", "울트라셋"], isTeratogenic: false,
+        diseases: [{ name: "급성 간손상", base: 18, ctx: { liver: 18, elder_smoke_alc: 15 }, lab: { lab_liver: 18 }, phys: { phys_lowwt: 10 }, advice: "중복 감기약·음주 주의" }],
+        contras: [{ title: "간질환·음주 병용 간독성", drugs: "알코올, 복합감기약", base: 36, ctx: ["liver", "elder_smoke_alc"], conflictClasses: [], lab: ["lab_liver"], pregOnly: false, note: "간부전 위험" }]
+      },
+      steroid: { id: "steroid", name: "스테로이드·면역조절제 계열", mechanism: "항염·면역억제", keywords: ["프레드니솔론", "메토트렉세이트", "MTX", "판토프라졸"], isTeratogenic: true,
+        diseases: [{ name: "고혈당·골다공증·위장 부담", base: 24, ctx: { dm: 18, osteoporosis: 18 }, lab: { lab_glucose: 18 }, phys: { phys_elder65: 8 }, advice: "임의 감량·중단 금지" }],
+        contras: [{ title: "NSAIDs 병용 궤양 위험", drugs: "이부프로펜, 나프록센", base: 42, ctx: ["gi_bleed", "dm"], conflictClasses: ["nsaid"], lab: ["lab_glucose"], pregOnly: false, note: "위장관 천공·출혈 주의" }]
+      },
+      gi_acid: { id: "gi_acid", name: "위산억제·위장운동조절제 계열", mechanism: "위산 분비 억제·점막 보호", keywords: ["에소메프라졸", "넥시움", "라베프라졸", "테고프라잔", "케이캡", "파모티딘", "레바미피드", "모사프리드", "이토프리드", "우르소데옥시콜산", "우루사", "실리마린", "디오스민", "황산제일철", "엽산", "메코발라민", "오메프라졸"], isTeratogenic: false,
+        diseases: [{ name: "장기 복용 시 전해질·흡수 저하", base: 14, ctx: { osteoporosis: 14, ckd: 12 }, lab: { lab_elec: 14 }, phys: { phys_elder65: 8 }, advice: "미네랄·철분 복용 간격 확인" }],
+        contras: [{ title: "철분·항진균제 흡수 간섭", drugs: "철분제, 이트라코나졸", base: 30, ctx: ["osteoporosis"], conflictClasses: ["antibiotic_broad"], lab: ["lab_elec"], pregOnly: false, note: "위산도 변화에 따른 흡수 저하" }]
+      },
+      antidiabetic: { id: "antidiabetic", name: "경구 혈당강하제 계열", mechanism: "혈당 강하·인슐린 조절", keywords: ["메트포르민", "글루코파지", "시타글립틴", "자누비아", "글리메피리드", "아마릴"], isTeratogenic: false,
+        diseases: [{ name: "저혈당·신기능 저하 시 산증", base: 22, ctx: { dm: 14, ckd: 20 }, lab: { lab_renal: 20 }, phys: { phys_elder75: 14 }, advice: "조영제 검사 전 중단 확인" }],
+        contras: [{ title: "조영제·과음·이뇨제 병용", drugs: "요오드 조영제, 알코올", base: 42, ctx: ["ckd", "dm"], conflictClasses: ["diuretic"], lab: ["lab_renal"], pregOnly: false, note: "유산산증·저혈당 주의" }]
+      },
+      sglt2: { id: "sglt2", name: "SGLT2 억제제 계열", mechanism: "신장 당·나트륨 배출", keywords: ["엠파글리플로진", "자디앙", "다파글리플로진", "포시가"], isTeratogenic: false,
+        diseases: [{ name: "탈수·비뇨생식기 감염", base: 22, ctx: { dm: 14, ckd: 14 }, lab: { lab_renal: 12 }, phys: { phys_elder75: 14 }, advice: "수분 섭취·배뇨 증상 확인" }],
+        contras: [{ title: "루프 이뇨제 병용 탈수", drugs: "푸로세미드", base: 36, ctx: ["ckd"], conflictClasses: ["diuretic"], lab: ["lab_renal"], pregOnly: false, note: "체액 고갈 주의" }]
+      },
+      glp1: { id: "glp1", name: "GLP-1 계열", mechanism: "위 배출 지연·식욕 조절", keywords: ["세마글루티드", "위고비", "리라글루티드", "삭센다"], isTeratogenic: true,
+        diseases: [{ name: "오심·췌장/담낭 자극", base: 22, ctx: { liver: 12 }, lab: { lab_liver: 10 }, phys: { phys_obese: 8 }, advice: "상복부 통증 시 중단 상담" }],
+        contras: [{ title: "임신·가임기 사용 금기", drugs: "세마글루티드, 리라글루티드", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 중 금기" }]
+      },
+      lipid: { id: "lipid", name: "지질조절제 계열", mechanism: "콜레스테롤 합성 억제", keywords: ["아토르바스타틴", "리피토", "로수바스타틴", "크레스토", "에제티미브", "페노피브레이트", "엔테카비르"], isTeratogenic: true,
+        diseases: [{ name: "간효소 상승·근육병증", base: 20, ctx: { liver: 18, ckd: 14 }, lab: { lab_liver: 18 }, phys: { phys_elder75: 12 }, advice: "근육통·갈색뇨 시 검사" }],
+        contras: [{ title: "항생제·항진균제 병용 근육독성", drugs: "클래리트로마이신, 이트라코나졸", base: 44, ctx: ["liver", "ckd"], conflictClasses: ["antibiotic_broad"], lab: ["lab_liver"], pregOnly: false, note: "횡문근융해증 주의" }]
+      },
+      arb_ace: { id: "arb_ace", name: "ARB / ACE 억제제 계열", mechanism: "혈관 확장·사구체압 감소", keywords: ["로사르탄", "발사르탄", "텔미사르탄", "사쿠비트릴·발사르탄", "라타노프로스트"], isTeratogenic: true,
+        diseases: [{ name: "고칼륨혈증·기립성 저혈압", base: 22, ctx: { ckd: 18, htn: 12 }, lab: { lab_elec: 20, lab_renal: 16 }, phys: { phys_lowbp: 14 }, advice: "칼륨제·저염소금 주의" }],
+        contras: [{ title: "임신·가임기 ARB/ACE 금기", drugs: "로사르탄, 발사르탄, 텔미사르탄", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "태아 신독성 금기" }]
+      },
+      ccb_bb: { id: "ccb_bb", name: "CCB · 베타차단제 계열", mechanism: "혈관·심박수 조절", keywords: ["암로디핀", "노바스크", "비스프로롤롤", "프로프라놀롤", "티몰롤"], isTeratogenic: false,
+        diseases: [{ name: "말초 부종·서맥·기관지 주의", base: 20, ctx: { arr_hf: 16, resp_copd: 20 }, lab: { lab_elec: 10 }, phys: { phys_lowbp: 16 }, advice: "맥박·부종 확인" }],
+        contras: [{ title: "서맥 유발 약물 중첩", drugs: "베라파밀, 비스프로롤롤", base: 46, ctx: ["arr_hf"], conflictClasses: [], lab: [], pregOnly: false, note: "전도차단 주의" }]
+      },
+      diuretic: { id: "diuretic", name: "이뇨제 계열", mechanism: "나트륨·수분 배출", keywords: ["푸로세미드", "라식스", "히드로클로로티아지드", "스피로놀락톤"], isTeratogenic: false,
+        diseases: [{ name: "전해질 불균형·탈수·요산 상승", base: 24, ctx: { ckd: 16, gout: 18 }, lab: { lab_elec: 20 }, phys: { phys_elder75: 14 }, advice: "어지럼·통풍 재발 확인" }],
+        contras: [{ title: "NSAIDs 병용 신기능·전해질 충돌", drugs: "이부프로펜, 나프록센", base: 42, ctx: ["ckd", "gout"], conflictClasses: ["nsaid"], lab: ["lab_elec"], pregOnly: false, note: "급성 신부전 주의" }]
+      },
+      thyroid: { id: "thyroid", name: "갑상선호르몬 계열", mechanism: "T4 보충", keywords: ["레보티록신", "씬지로이드", "씬지록신"], isTeratogenic: false,
+        diseases: [{ name: "심계항진·흡수 저하", base: 20, ctx: { arr_hf: 16, osteoporosis: 12 }, lab: { lab_liver: 16 }, phys: { phys_elder65: 8 }, advice: "공복 단독 복용·칼슘/철분 4시간 분리" }],
+        contras: [{ title: "철분·칼슘 동시 복용 흡수 저하", drugs: "황산제일철, 탄산칼슘", base: 34, ctx: ["thyroid"], conflictClasses: ["osteo"], lab: [], pregOnly: false, note: "시간 간격 필수" }]
+      },
+      uro_hair: { id: "uro_hair", name: "전립선·방광·탈모 계열", mechanism: "알파차단·5알파환원효소 억제", keywords: ["탐술로신", "솔리페나신", "미라베그론", "피나스테리드", "두타스테리드", "미녹시딜"], isTeratogenic: true,
+        diseases: [{ name: "기립성 저혈압·요폐", base: 20, ctx: { bph: 14, glaucoma: 18 }, lab: {}, phys: { phys_lowbp: 16 }, advice: "소변 막힘·어지럼 확인" }],
+        contras: [{ title: "임신·가임기 5ARi 금기", drugs: "피나스테리드, 두타스테리드", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "남아 태아 생식기 주의" }]
+      },
+      retinoid_hormone: { id: "retinoid_hormone", name: "레티노이드·호르몬 계열", mechanism: "각화·호르몬 조절", keywords: ["이소트레티노인", "로아큐탄", "트라넥삼산", "디에노게스트", "야즈", "페모스톤"], isTeratogenic: true,
+        diseases: [{ name: "중성지방·간수치·혈전 주의", base: 24, ctx: { liver: 18, dyslip: 16 }, lab: { lab_liver: 18, lab_uric_tg: 18 }, phys: { phys_obese: 10 }, advice: "간·지질 검사 및 임신 확인" }],
+        contras: [{ title: "임신·가임기 레티노이드 금기", drugs: "이소트레티노인", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "최기형성 금기" }]
+      },
+      antibiotic_broad: { id: "antibiotic_broad", name: "항생제·항균제 계열", mechanism: "세균·진균 증식 억제", keywords: ["아목시실린", "오구멘틴", "아모크라시럽", "세파클러", "세픽심", "시프로플록사신", "레보플록사신", "아지트로마이신", "독시사이클린", "메트로니다졸", "포스포마이신", "테르비나핀", "목시플록사신점안액"], isTeratogenic: true,
+        diseases: [{ name: "항생제 연관 설사·간/신장 부담", base: 20, ctx: { liver: 16, ckd: 16 }, lab: { lab_liver: 16, lab_renal: 16 }, phys: { phys_elder65: 8 }, advice: "처방 일수 준수·발진 시 상담" }],
+        contras: [{ title: "와파린·스타틴 병용 상호작용", drugs: "와파린, 아토르바스타틴, 알코올", base: 42, ctx: ["liver", "anticoag_med"], conflictClasses: ["anticoagulant", "lipid"], lab: ["lab_liver"], pregOnly: false, note: "혈중 농도·디설피람 반응 주의" }]
+      },
+      resp_allergy: { id: "resp_allergy", name: "항히스타민·호흡기 계열", mechanism: "H1 차단·기관지 확장", keywords: ["세티리진", "펙소페나딘", "레보드로프로피진", "몬테루카스트", "심비코트", "스피리바"], isTeratogenic: false,
+        diseases: [{ name: "졸음·구강건조·요폐 주의", base: 18, ctx: { bph: 16, glaucoma: 16 }, lab: {}, phys: { phys_elder75: 14 }, advice: "운전·낙상 주의" }],
+        contras: [{ title: "중추신경억제제 병용 진정", drugs: "졸피뎀, 알프라졸람, 알코올", base: 36, ctx: ["elder_smoke_alc"], conflictClasses: ["neuro_psych"], lab: [], pregOnly: false, note: "과진정 주의" }]
+      },
+      neuro_psych: { id: "neuro_psych", name: "신경·정신·근이완 계열", mechanism: "신경전달·근긴장 조절", keywords: ["에스시탈로프람", "설트랄린", "알프라졸람", "졸피뎀", "트라조돈", "메틸페니데이트", "프레가발린", "가바펜틴", "카르바마제핀", "레비티라세탐", "도네페질", "에페리손", "티자니딘", "바클로펜", "둘록세틴", "아미트리프틸린", "트라마돌", "온단세트론", "바레니클린"], isTeratogenic: true,
+        diseases: [{ name: "졸음·기립성 저혈압·낙상", base: 24, ctx: { ckd: 14, elder_smoke_alc: 16 }, lab: { lab_elec: 14 }, phys: { phys_elder75: 16, phys_lowbp: 12 }, advice: "야간 낙상·임의 단약 주의" }],
+        contras: [{ title: "진정제·알코올 중첩 호흡억제", drugs: "졸피뎀, 알프라졸람, 알코올", base: 48, ctx: ["elder_smoke_alc", "ckd"], conflictClasses: ["resp_allergy"], lab: ["lab_elec"], pregOnly: false, note: "중추억제 중첩" }]
+      },
+      osteo: { id: "osteo", name: "골다공증 치료제 계열", mechanism: "골흡수 억제·골밀도 유지", keywords: ["알렌드로네이트", "리세드로네이트", "데노수맙", "칼슘·비타민D", "콜레칼시페롤"], isTeratogenic: false,
+        diseases: [{ name: "식도 자극·저칼슘·턱뼈 주의", base: 20, ctx: { gi_bleed: 16, ckd: 14 }, lab: { lab_renal: 14 }, phys: { phys_elder65: 8 }, advice: "공복 물 복용·발치 전 고지" }],
+        contras: [{ title: "NSAIDs 병용 위장 자극", drugs: "이부프로펜, 나프록센", base: 36, ctx: ["gi_bleed"], conflictClasses: ["nsaid"], lab: ["lab_renal"], pregOnly: false, note: "점막 손상 주의" }]
+      },
+      gout: { id: "gout", name: "통풍 치료제 계열", mechanism: "요산 생성 억제·염증 완화", keywords: ["알로푸리놀", "페북소스타트", "콜히친"], isTeratogenic: false,
+        diseases: [{ name: "피부과민반응·위장/근육 독성", base: 22, ctx: { ckd: 18, liver: 16 }, lab: { lab_renal: 18 }, phys: { phys_elder65: 8 }, advice: "발진·발열 시 즉시 중단 상담" }],
+        contras: [{ title: "면역억제·마크로라이드 병용", drugs: "아자티오프린, 클래리트로마이신", base: 46, ctx: ["ckd", "liver"], conflictClasses: ["steroid", "antibiotic_broad"], lab: ["lab_renal"], pregOnly: false, note: "독성 상승 주의" }]
+      },
+      antiviral_imm: { id: "antiviral_imm", name: "항바이러스제 계열", mechanism: "바이러스 복제 억제", keywords: ["오셀타미비르", "팍스로비드", "발라시클로버"], isTeratogenic: false,
+        diseases: [{ name: "신기능 저하 시 축적·상호작용", base: 22, ctx: { ckd: 18, cvd: 14 }, lab: { lab_renal: 18 }, phys: { phys_elder75: 14 }, advice: "기존약 교차 확인 필수" }],
+        contras: [{ title: "팍스로비드 CYP3A4 충돌", drugs: "스타틴, 항응고제, 수면제", base: 54, ctx: ["ckd", "cvd"], conflictClasses: ["lipid", "anticoagulant", "neuro_psych"], lab: ["lab_renal"], pregOnly: false, note: "병용 약물 혈중농도 급상승" }]
+      }
+    };
+
+    const CONTEXT_CATEGORIES = [
+      { title: "① 심장·혈관", items: [{ id: "htn", label: "고혈압" }, { id: "arr_hf", label: "부정맥·심부전" }] },
+      { title: "② 대사·내분비", items: [{ id: "dm", label: "당뇨병" }, { id: "dyslip", label: "고지혈증" }, { id: "thyroid", label: "갑상선 질환" }, { id: "gout", label: "통풍" }] },
+      { title: "③ 신장·간·위장", items: [{ id: "ckd", label: "신장 기능 저하" }, { id: "liver", label: "간 질환" }, { id: "gi_bleed", label: "위염·위궤양·출혈" }] },
+      { title: "④ 호흡·눈·비뇨·뼈", items: [{ id: "resp_copd", label: "천식·COPD" }, { id: "glaucoma", label: "녹내장" }, { id: "bph", label: "전립선비대·배뇨" }, { id: "osteoporosis", label: "골다공증" }] },
+      { title: "⑤ 복용·특수 상태", items: [{ id: "anticoag_med", label: "혈전예방약 복용 중" }, { id: "nsaid_steroid_med", label: "진통소염·스테로이드 중" }, { id: "pregnancy", label: "임신·가임기" }, { id: "elder_smoke_alc", label: "60대↑·음주/흡연" }] },
+      { title: "⑥ 영양제", items: [{ id: "supp_bleed", label: "오메가3·은행엽·비타민E" }, { id: "supp_mineral", label: "칼슘·철분·마그네슘" }, { id: "supp_liver_lipid", label: "홍국·밀크씨슬" }, { id: "supp_potassium_herb", label: "칼륨·세인트존스워트" }] }
+    ];
+
+    const LAB_INDICATORS = [
+      { id: "lab_renal", label: "신기능 저하" }, { id: "lab_liver", label: "간기능 이상" }, { id: "lab_elec", label: "전해질 이상" },
+      { id: "lab_glucose", label: "혈당·HbA1c 상승" }, { id: "lab_plt", label: "혈소판 감소" }, { id: "lab_uric_tg", label: "요산·중성지방 상승" }
+    ];
+    const PHYS_CONDITIONS = [
+      { id: "phys_lowwt", label: "저체중" }, { id: "phys_obese", label: "비만" }, { id: "phys_elder65", label: "고령(65~74세)" },
+      { id: "phys_elder75", label: "초고령(75세↑)" }, { id: "phys_lactating", label: "수유 중" }, { id: "phys_lowbp", label: "저혈압·서맥 경향" }
+    ];
+    const SYMPTOM_RULES = [
+      { id: "sym_bleed", label: "멍·코피·출혈", classes: { thrombolytic: 92, anticoagulant: 85, antiplatelet: 78 }, advice: "지혈 지연 신호 확인 및 시술 전 고지" },
+      { id: "sym_gi", label: "속쓰림·메스꺼움", classes: { nsaid: 82, antiplatelet: 68, steroid: 64 }, advice: "식후 복용 확인·흑색변 시 진료" },
+      { id: "sym_dizzy", label: "어지럼·식은땀", classes: { antidiabetic: 78, arb_ace: 72, ccb_bb: 74, diuretic: 70, neuro_psych: 66 }, advice: "혈당·혈압 측정 후 천천히 기상" },
+      { id: "sym_drowsy", label: "졸음·입마름", classes: { neuro_psych: 86, resp_allergy: 76, uro_hair: 54 }, advice: "운전 금지·복용 시간 상담" },
+      { id: "sym_muscle", label: "근육통·피로", classes: { lipid: 84, gout: 58, diuretic: 48 }, advice: "CK·간수치·칼륨 확인" }
+    ];
+
+    const state = {
+      step: 1,
+      deptId: "all",
+      multiDeptIds: new Set(),
+      diseaseIdx: 0,
+      selectedDrugs: [],
+      existingDrugs: [],
+      activeIndex: "ALL",
+      existingIndex: "ALL",
+      showAllDrugs: false,
+      selectedCtx: new Set(),
+      selectedLab: new Set(),
+      selectedPhys: new Set(),
+      selectedSymptom: null,
+      firstPassSnapshot: null,
+      lastReport: null
+    };
+
+    const CHOSUNG = ["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const ALL_DRUGS = Array.from(new Set(DEPARTMENTS.flatMap(d => d.diseases.flatMap(dis => dis.drugs)))).sort((a,b)=>a.localeCompare(b,"ko"));
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function toggleTip(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function setStep(stepNum) {
+      state.step = stepNum;
+      [1,2,3,4].forEach(n => {
+        document.getElementById("stepPanel" + n).style.display = (n === stepNum) ? "block" : "none";
+      });
+      document.querySelectorAll(".step-tab").forEach(btn => {
+        const n = Number(btn.dataset.step);
+        btn.classList.remove("active", "done");
+        if (n === stepNum) btn.classList.add("active");
+        else if (n === 2 && state.firstPassSnapshot) btn.classList.add("done");
+        else if (n === 4 && state.lastReport) btn.classList.add("done");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cleanSingleDrugName(raw) {
+      return raw.trim()
+        .replace(/\d+(\.\d+)?\s*(mg|g|ml|mcg|iu|%)/gi, "")
+        .replace(/(서방정|장용정|정|캡슐|액|시럽|점안액)$/g, "")
+        .trim();
+    }
+
+    function normalizeForMatch(token) {
+      return cleanSingleDrugName(token).replace(/\([^)]*\)/g, "").toLowerCase().replace(/\s+/g, "");
+    }
+
+    function getInitialGroup(str) {
+      const ch = (str || "").trim().charAt(0);
+      const code = ch.charCodeAt(0);
+      if (code >= 0xAC00 && code <= 0xD7A3) {
+        const map = ["ㄱ","ㄱ","ㄴ","ㄷ","ㄷ","ㄹ","ㅁ","ㅂ","ㅂ","ㅅ","ㅅ","ㅇ","ㅈ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+        return map[Math.floor((code - 0xAC00) / 588)] || "";
+      }
+      return /[a-zA-Z]/.test(ch) ? ch.toUpperCase() : "";
+    }
+
+    function getDeptRepDrugs(deptId) {
+      const dept = DEPARTMENTS.find(d => d.id === deptId);
+      if (!dept) return [];
+      return Array.from(new Set(dept.diseases.flatMap(dis => dis.drugs))).slice(0, 5);
+    }
+
+    function renderMultiDeptPanel() {
+      document.getElementById("multiDeptBadge").textContent = `${state.multiDeptIds.size}개과 선택`;
+      const wrap = document.getElementById("multiDeptPills");
+      wrap.innerHTML = "";
+      DEPARTMENTS.forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.multiDeptIds.has(d.id);
+        btn.className = "dept-pill" + (active ? " active" : "");
+        btn.textContent = d.name.replace(/^(\d+\.\s*내과\s*-\s*|\d+\.\s*)/, "");
+        btn.onclick = () => {
+          active ? state.multiDeptIds.delete(d.id) : state.multiDeptIds.add(d.id);
+          renderMultiDeptPanel();
+        };
+        wrap.appendChild(btn);
+      });
+
+      const prev = document.getElementById("multiDeptPreview");
+      if (state.multiDeptIds.size === 0) {
+        prev.innerHTML = `<p class="meta-text">진료과를 2개 이상 선택하면 각 과 대표약(발췌본)이 아래에 나타납니다.</p>`;
+        return;
+      }
+      prev.innerHTML = Array.from(state.multiDeptIds).map(did => {
+        const dept = DEPARTMENTS.find(d => d.id === did);
+        const rep = getDeptRepDrugs(did);
+        return `
+          <div class="dept-preview-card">
+            <div class="row-between" style="margin-bottom:4px;">
+              <div class="dept-preview-title" style="margin:0;">${dept.name} (대표약 발췌)</div>
+              <button type="button" class="mini-clean-btn" data-add-dept="${did}">대표약 1차에 추가</button>
+            </div>
+            <div class="ctx-grid">
+              ${rep.map(dr => {
+                const sel = state.existingDrugs.includes(dr);
+                return `<button type="button" class="existing-drug-btn ${sel ? "selected" : ""}" data-toggle-ex="${dr}">${sel ? "✓ " : "+ "}${dr}</button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+
+      prev.querySelectorAll("[data-add-dept]").forEach(btn => {
+        btn.onclick = () => {
+          state.existingDrugs = Array.from(new Set([...state.existingDrugs, ...getDeptRepDrugs(btn.dataset.addDept)]));
+          syncExistingStateToInput();
+          renderMultiDeptPanel();
+          showToast("대표약을 1차 기존 약에 추가했습니다.");
+        };
+      });
+      prev.querySelectorAll("[data-toggle-ex]").forEach(btn => {
+        btn.onclick = () => { toggleExistingDrug(btn.dataset.toggleEx); renderMultiDeptPanel(); };
+      });
+    }
+
+    function syncExistingInputToState() {
+      const tokens = document.getElementById("existingDrugInput").value.split(/[\n,\/]+/).map(s=>s.trim()).filter(Boolean);
+      state.existingDrugs = Array.from(new Set(tokens));
+      renderExistingChips();
+      renderExistingPool();
+    }
+    function syncExistingStateToInput() {
+      document.getElementById("existingDrugInput").value = state.existingDrugs.join(", ");
+      renderExistingChips();
+      renderExistingPool();
+    }
+    function toggleExistingDrug(name) {
+      const i = state.existingDrugs.indexOf(name);
+      if (i >= 0) state.existingDrugs.splice(i, 1); else state.existingDrugs.push(name);
+      syncExistingStateToInput();
+      renderMultiDeptPanel();
+    }
+    function renderExistingChips() {
+      const box = document.getElementById("selectedExistingChips");
+      box.innerHTML = state.existingDrugs.map(d => `<div class="existing-chip" onclick="toggleExistingDrug('${d.replace(/'/g,"\\'")}')"><span>기존: ${d}</span><span class="x">×</span></div>`).join("");
+    }
+    function renderExistingIndexBar() {
+      const bar = document.getElementById("existingIndexBar");
+      bar.innerHTML = "";
+      ["ALL", ...CHOSUNG, ...ALPHABET].forEach(key => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "idx-btn" + (state.existingIndex === key ? " active" : "");
+        b.textContent = key === "ALL" ? "전체" : key;
+        b.onclick = () => { state.existingIndex = key; renderExistingIndexBar(); renderExistingPool(); };
+        bar.appendChild(b);
+      });
+    }
+    function renderExistingPool() {
+      const pool = document.getElementById("existingDrugPool");
+      const list = ALL_DRUGS.filter(d => state.existingIndex === "ALL" || getInitialGroup(d) === state.existingIndex);
+      pool.innerHTML = "";
+      list.forEach(d => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const sel = state.existingDrugs.includes(d);
+        b.className = "existing-drug-btn" + (sel ? " selected" : "");
+        b.textContent = (sel ? "✓ " : "+ ") + d;
+        b.onclick = () => toggleExistingDrug(d);
+        pool.appendChild(b);
+      });
+    }
+
+    function initSelectors() {
+      const sel = document.getElementById("deptSelect");
+      sel.innerHTML = `<option value="all">0. 전체 진료과 통합 보기</option>` + DEPARTMENTS.map(d => `<option value="${d.id}">${d.name}</option>`).join("");
+      sel.onchange = () => { state.deptId = sel.value; state.diseaseIdx = 0; renderDiseaseOptions(); renderDrugPool(); };
+      document.getElementById("diseaseSelect").onchange = e => { state.diseaseIdx = Number(e.target.value); renderDrugPool(); };
+      renderDiseaseOptions();
+    }
+    function getCurrentDiseasesList() {
+      if (state.deptId === "all") return DEPARTMENTS.flatMap(d => d.diseases.map(dis => ({ ...dis, deptName: d.name })));
+      const dept = DEPARTMENTS.find(d => d.id === state.deptId) || DEPARTMENTS[0];
+      return dept.diseases.map(dis => ({ ...dis, deptName: dept.name }));
+    }
+    function renderDiseaseOptions() {
+      const list = getCurrentDiseasesList();
+      document.getElementById("diseaseSelect").innerHTML = list.map((dis, i) => `<option value="${i}">${dis.name}</option>`).join("");
+      document.getElementById("diseaseSelect").value = state.diseaseIdx;
+    }
+
+    function syncTextareaToState() {
+      state.selectedDrugs = Array.from(new Set(document.getElementById("drugInput").value.split(/[\n,\/]+/).map(s=>s.trim()).filter(Boolean)));
+      renderSelectedChips(); renderDrugPool();
+    }
+    function syncStateToTextarea() {
+      document.getElementById("drugInput").value = state.selectedDrugs.join(", ");
+      renderSelectedChips(); renderDrugPool();
+    }
+    function toggleDrug(name) {
+      const i = state.selectedDrugs.indexOf(name);
+      if (i >= 0) state.selectedDrugs.splice(i, 1); else state.selectedDrugs.push(name);
+      syncStateToTextarea();
+    }
+    function renderSelectedChips() {
+      document.getElementById("selectedDrugChips").innerHTML = state.selectedDrugs.map(d => `<div class="chip" onclick="toggleDrug('${d.replace(/'/g,"\\'")}')"><span>추가: ${d}</span><span class="x">×</span></div>`).join("");
+    }
+    function renderIndexBar() {
+      const bar = document.getElementById("indexBar");
+      bar.innerHTML = "";
+      ["ALL", ...CHOSUNG, ...ALPHABET].forEach(key => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "idx-btn" + (state.activeIndex === key ? " active" : "");
+        b.textContent = key === "ALL" ? "전체" : key;
+        b.onclick = () => { state.activeIndex = key; renderIndexBar(); renderDrugPool(); };
+        bar.appendChild(b);
+      });
+    }
+    function renderDrugPool() {
+      const pool = document.getElementById("drugPool");
+      const disList = getCurrentDiseasesList();
+      const source = state.showAllDrugs ? ALL_DRUGS : ((disList[state.diseaseIdx] || disList[0] || {}).drugs || ALL_DRUGS);
+      const list = source.filter(d => state.activeIndex === "ALL" || getInitialGroup(d) === state.activeIndex);
+      pool.innerHTML = "";
+      list.forEach(d => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const sel = state.selectedDrugs.includes(d);
+        b.className = "drug-btn" + (sel ? " selected" : "");
+        b.textContent = (sel ? "✓ " : "+ ") + d;
+        b.onclick = () => toggleDrug(d);
+        pool.appendChild(b);
+      });
+    }
+
+    function renderContextUI() {
+      const c = document.getElementById("contextContainer");
+      c.innerHTML = CONTEXT_CATEGORIES.map(cat => `
+        <div class="cat-box">
+          <div class="cat-title">${cat.title}</div>
+          <div class="ctx-grid">
+            ${cat.items.map(it => `<button type="button" class="ctx-btn ${state.selectedCtx.has(it.id) ? "active" : ""}" data-ctx="${it.id}">${it.label}</button>`).join("")}
+          </div>
+        </div>`).join("");
+      c.querySelectorAll("[data-ctx]").forEach(b => b.onclick = () => {
+        const id = b.dataset.ctx;
+        state.selectedCtx.has(id) ? state.selectedCtx.delete(id) : state.selectedCtx.add(id);
+        updateCtxCounter(); renderContextUI();
+      });
+
+      const lg = document.getElementById("labGrid");
+      lg.innerHTML = LAB_INDICATORS.map(it => `<button type="button" class="ctx-btn ${state.selectedLab.has(it.id) ? "active" : ""}" data-lab="${it.id}">${it.label}</button>`).join("");
+      lg.querySelectorAll("[data-lab]").forEach(b => b.onclick = () => {
+        const id = b.dataset.lab;
+        state.selectedLab.has(id) ? state.selectedLab.delete(id) : state.selectedLab.add(id);
+        updateCtxCounter(); renderContextUI();
+      });
+
+      const pg = document.getElementById("physGrid");
+      pg.innerHTML = PHYS_CONDITIONS.map(it => `<button type="button" class="ctx-btn ${state.selectedPhys.has(it.id) ? "active" : ""}" data-phys="${it.id}">${it.label}</button>`).join("");
+      pg.querySelectorAll("[data-phys]").forEach(b => b.onclick = () => {
+        const id = b.dataset.phys;
+        state.selectedPhys.has(id) ? state.selectedPhys.delete(id) : state.selectedPhys.add(id);
+        updateCtxCounter(); renderContextUI();
+      });
+    }
+    function updateCtxCounter() {
+      document.getElementById("ctxCountBadge").textContent = `${state.selectedCtx.size + state.selectedLab.size + state.selectedPhys.size}개 선택`;
+    }
+
+    function computeEngine(addedTokens, existingTokens) {
+      const classHits = {};
+      const existingClassSet = new Set();
+      const addedClassSet = new Set();
+      const isPregnant = state.selectedCtx.has("pregnancy");
+
+      function match(token, isEx) {
+        const raw = token.toLowerCase().replace(/\s+/g, "");
+        const clean = normalizeForMatch(token);
+        let hitAny = false;
+        Object.values(DRUG_CLASSES).forEach(cls => {
+          if (cls.keywords.some(kw => {
+            const k = kw.toLowerCase().replace(/\s+/g, "");
+            return raw.includes(k) || k.includes(raw) || (clean.length >= 2 && (clean.includes(k) || k.includes(clean)));
+          })) {
+            hitAny = true;
+            if (!classHits[cls.id]) classHits[cls.id] = [];
+            const tag = isEx ? `${token}(기존)` : `${token}(추가)`;
+            if (!classHits[cls.id].includes(tag)) classHits[cls.id].push(tag);
+            (isEx ? existingClassSet : addedClassSet).add(cls.id);
+          }
+        });
+        if (!hitAny) {
+          if (!classHits.gi_acid) classHits.gi_acid = [];
+          classHits.gi_acid.push(`${token}(미분류·보조추정)`);
+        }
+      }
+      existingTokens.forEach(t => match(t, true));
+      addedTokens.forEach(t => match(t, false));
+
+      const matchedClassIds = Object.keys(classHits);
+      const alerts = [];
+      matchedClassIds.forEach(cid => {
+        if (classHits[cid].length >= 2) alerts.push({ type: "danger", text: `⚠️ 동일 계열 중복: [${DRUG_CLASSES[cid].name}] ${classHits[cid].join(", ")}` });
+      });
+      if (existingClassSet.size > 0 && addedClassSet.size > 0) {
+        alerts.push({ type: "warning", text: `🔎 1차 기존 약(${existingTokens.join(", ")}) + 2차 추가 약(${addedTokens.join(", ")}) 교차 점검 반영` });
+      }
+
+      const diseaseMap = {};
+      matchedClassIds.forEach(cid => {
+        const cls = DRUG_CLASSES[cid];
+        cls.diseases.forEach(d => {
+          let score = d.base;
+          const reasons = [`기본(${d.base})`];
+          Object.entries(d.ctx || {}).forEach(([k,w]) => { if (state.selectedCtx.has(k)) { score += w; reasons.push(`지병(+${w})`); } });
+          Object.entries(d.lab || {}).forEach(([k,w]) => { if (state.selectedLab.has(k)) { score += w; reasons.push(`검사(+${w})`); } });
+          Object.entries(d.phys || {}).forEach(([k,w]) => { if (state.selectedPhys.has(k)) { score += w; reasons.push(`신체(+${w})`); } });
+          if (cls.isTeratogenic && isPregnant) { score = Math.max(score, 90); reasons.push("임신보정(90↑)"); }
+          score = Math.min(95, score);
+          if (!diseaseMap[d.name]) diseaseMap[d.name] = { name: d.name, prob: score, advice: d.advice, reasons: [`${cls.name}: ${reasons.join("+")}`] };
+          else {
+            const add = Math.round(0.5 * score);
+            diseaseMap[d.name].prob = Math.min(95, diseaseMap[d.name].prob + add);
+            diseaseMap[d.name].reasons.push(`중첩(+${add}, ${cls.name})`);
+          }
+        });
+      });
+
+      const contraList = [];
+      matchedClassIds.forEach(cid => {
+        DRUG_CLASSES[cid].contras.forEach(rule => {
+          if (rule.pregOnly && !isPregnant) {
+            contraList.push({ title: rule.title, drugs: rule.drugs, prob: 15, inactive: true, note: rule.note, detail: "임신·가임기 미선택 → 비활성 안내(15)" });
+            return;
+          }
+          let prob = rule.base;
+          const details = [`기본(${rule.base})`];
+          (rule.conflictClasses || []).forEach(cc => { if (matchedClassIds.includes(cc)) { prob += 18; details.push(`계열충돌(+18)`); } });
+          (rule.ctx || []).forEach(k => { if (state.selectedCtx.has(k)) { prob += 15; details.push(`지병(+15)`); } });
+          prob = Math.min(95, prob);
+          contraList.push({ title: rule.title, drugs: rule.drugs, prob, inactive: false, note: rule.note, detail: details.join(" + ") });
+        });
+      });
+      contraList.sort((a,b) => (a.inactive !== b.inactive ? (a.inactive?1:-1) : b.prob - a.prob));
+
+      return { matchedClassIds, existingClassSet, addedClassSet, classHits, alerts, sortedDiseases: Object.values(diseaseMap).sort((a,b)=>b.prob-a.prob), contraList };
+    }
+
+    function runFirstPass() {
+      syncExistingInputToState();
+      const box = document.getElementById("firstPassDetailBox");
+      if (state.existingDrugs.length === 0) {
+        state.firstPassSnapshot = null;
+        box.innerHTML = `<div class="alert-box alert-warning">입력된 1차 기존 복용약이 없습니다. STEP 1로 돌아가 약을 넣거나 STEP 3으로 바로 이동하세요.</div>`;
+        return;
+      }
+      const snap = computeEngine([], state.existingDrugs);
+      state.firstPassSnapshot = snap;
+      box.innerHTML = `
+        <div class="phase-box">
+          <h4>1차 기준선 요약 · 기존 약 ${state.existingDrugs.length}개</h4>
+          <p style="margin:0; font-size:12.5px;"><strong>계열:</strong> ${snap.matchedClassIds.map(id=>DRUG_CLASSES[id].name).join(", ")}</p>
+        </div>
+        ${snap.alerts.map(a => `<div class="alert-box ${a.type === "danger" ? "alert-danger" : "alert-warning"}">${a.text}</div>`).join("")}
+        ${snap.sortedDiseases.map(d => `<div class="risk-item"><div class="risk-top"><span class="risk-name">${d.name}</span><span class="badge badge-mid">상대 지수 ${d.prob}</span></div><p class="meta-text">${d.advice} · ${d.reasons.join(" | ")}</p></div>`).join("")}
+        ${snap.contraList.map(c => `<div class="contra-card ${c.inactive?"inactive":""}"><div class="risk-top"><span class="risk-name">${c.title}</span><span class="badge ${c.inactive?"badge-inactive":"badge-high"}">${c.inactive?"비활성":"충돌"} ${c.prob}</span></div><div class="drug-highlight">주의 약물: ${c.drugs}</div><p class="meta-text">${c.note}</p></div>`).join("")}
+      `;
+    }
+
+    function runFinalAnalysis() {
+      syncTextareaToState();
+      syncExistingInputToState();
+      if (state.existingDrugs.length > 0 && !state.firstPassSnapshot) {
+        state.firstPassSnapshot = computeEngine([], state.existingDrugs);
+      }
+      const res = computeEngine(state.selectedDrugs, state.existingDrugs);
+      state.lastReport = res;
+
+      const delta = document.getElementById("crossDeltaBox");
+      if (state.firstPassSnapshot && state.selectedDrugs.length > 0) {
+        const snap = state.firstPassSnapshot;
+        const addedCls = Array.from(res.addedClassSet).filter(id => !snap.existingClassSet.has(id));
+        delta.innerHTML = `
+          <div class="phase-box">
+            <h4>1차(기존 ${state.existingDrugs.length}개) 대비 2차(추가 ${state.selectedDrugs.length}개) 교차 비교</h4>
+            <p style="margin:0; font-size:12.5px;"><strong>신규 유입 계열:</strong> ${addedCls.length ? addedCls.map(id=>DRUG_CLASSES[id].name).join(", ") : "기존 계열과 동일(중첩 주의)"}</p>
+          </div>`;
+      } else delta.innerHTML = "";
+
+      document.getElementById("topAlerts").innerHTML = res.alerts.map(a => `<div class="alert-box ${a.type==="danger"?"alert-danger":"alert-warning"}">${a.text}</div>`).join("");
+      document.getElementById("detectedClassesBox").innerHTML = res.matchedClassIds.map(cid => `<div class="class-card"><h4>${DRUG_CLASSES[cid].name}</h4><p><strong>매칭:</strong> ${res.classHits[cid].join(", ")}</p><p class="meta-text">${DRUG_CLASSES[cid].mechanism}</p></div>`).join("");
+      document.getElementById("diseaseBurdenBox").innerHTML = res.sortedDiseases.map(d => {
+        const col = d.prob >= 50 ? "#dc2626" : (d.prob >= 28 ? "#d97706" : "#0284c7");
+        return `<div class="risk-item"><div class="risk-top"><span class="risk-name">${d.name}</span><span class="badge ${d.prob>=50?"badge-high":"badge-mid"}">상대 지수 ${d.prob}</span></div><div class="gauge-bg"><div class="gauge-fill" style="width:${d.prob}%; background:${col};"></div></div><p class="meta-text">${d.advice} · ${d.reasons.join(" | ")}</p></div>`;
+      }).join("");
+      document.getElementById("contraBox").innerHTML = res.contraList.map(c => `<div class="contra-card ${c.inactive?"inactive":""}"><div class="risk-top"><span class="risk-name">${c.title}</span><span class="badge ${c.inactive?"badge-inactive":"badge-high"}">${c.inactive?"비활성":"충돌"} ${c.prob}</span></div><div class="drug-highlight">주의 약물: ${c.drugs}</div><p class="meta-text">${c.note} (${c.detail})</p></div>`).join("");
+
+      const slots = { morning: [], after: [], night: [] };
+      res.matchedClassIds.forEach(cid => {
+        const drugs = res.classHits[cid].join(", ");
+        if (cid === "thyroid" || cid === "osteo" || cid === "gi_acid") slots.morning.push(`${drugs} (${DRUG_CLASSES[cid].name})`);
+        else if (cid === "neuro_psych" || cid === "resp_allergy" || cid === "lipid") slots.night.push(`${drugs} (${DRUG_CLASSES[cid].name})`);
+        else slots.after.push(`${drugs} (${DRUG_CLASSES[cid].name})`);
+      });
+      document.getElementById("scheduleBox").innerHTML = `<div class="timeline-grid">
+        <div class="time-slot"><div class="time-slot-head"><span>🌅 공복·식전</span><span class="time-slot-tag">분리</span></div><p class="meta-text">${slots.morning.join("<br/>") || "해당 없음"}</p></div>
+        <div class="time-slot"><div class="time-slot-head"><span>☀️ 식후</span><span class="time-slot-tag">기본</span></div><p class="meta-text">${slots.after.join("<br/>") || "해당 없음"}</p></div>
+        <div class="time-slot"><div class="time-slot-head"><span>🌙 취침 전</span><span class="time-slot-tag">진정·대사</span></div><p class="meta-text">${slots.night.join("<br/>") || "해당 없음"}</p></div>
+      </div>`;
+
+      state.selectedSymptom = null;
+      renderSymptomTracker();
+      setStep(4);
+    }
+
+    function renderSymptomTracker() {
+      const g = document.getElementById("symptomGrid");
+      const box = document.getElementById("symptomResultBox");
+      g.innerHTML = "";
+      SYMPTOM_RULES.forEach(sym => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sym-btn" + (state.selectedSymptom === sym.id ? " active" : "");
+        b.textContent = sym.label;
+        b.onclick = () => { state.selectedSymptom = state.selectedSymptom === sym.id ? null : sym.id; renderSymptomTracker(); };
+        g.appendChild(b);
+      });
+      if (!state.selectedSymptom || !state.lastReport) {
+        box.innerHTML = `<p class="meta-text">증상을 선택하면 현재 약물 중 관련 후보를 역산합니다.</p>`;
+        return;
+      }
+      const sym = SYMPTOM_RULES.find(s => s.id === state.selectedSymptom);
+      const hits = state.lastReport.matchedClassIds.filter(cid => sym.classes[cid]).map(cid => `${state.lastReport.classHits[cid].join(", ")} (${sym.classes[cid]})`);
+      box.innerHTML = `<div class="risk-item"><p style="margin:0 0 4px 0; font-weight:800;">후보: ${hits.join(", ") || "직접 연관 낮음"}</p><p class="meta-text">${sym.advice}</p></div>`;
+    }
+
+    document.querySelectorAll(".step-tab").forEach(btn => btn.onclick = () => setStep(Number(btn.dataset.step)));
+    document.getElementById("goStep2Btn").onclick = () => { runFirstPass(); setStep(2); };
+    document.getElementById("skipToStep3Btn").onclick = () => setStep(3);
+    document.getElementById("backToStep1Btn").onclick = () => setStep(1);
+    document.getElementById("goStep3Btn").onclick = () => setStep(3);
+    document.getElementById("reRunFirstPassBtn").onclick = runFirstPass;
+    document.getElementById("backToStep2Btn").onclick = () => { runFirstPass(); setStep(2); };
+    document.getElementById("analyzeBtn").onclick = runFinalAnalysis;
+    document.getElementById("backToStep3Btn").onclick = () => setStep(3);
+
+    document.getElementById("existingDrugInput").oninput = syncExistingInputToState;
+    document.getElementById("clearExistingDrugsBtn").onclick = () => { state.existingDrugs = []; state.firstPassSnapshot = null; syncExistingStateToInput(); renderMultiDeptPanel(); };
+    document.getElementById("drugInput").oninput = syncTextareaToState;
+    document.getElementById("showAllDrugsToggle").onchange = e => { state.showAllDrugs = e.target.checked; renderDrugPool(); };
+    document.getElementById("clearDrugsBtn").onclick = () => { state.selectedDrugs = []; syncStateToTextarea(); };
+    document.getElementById("cleanNamesBtn").onclick = () => {
+      state.selectedDrugs = Array.from(new Set(state.selectedDrugs.map(cleanSingleDrugName).filter(Boolean)));
+      syncStateToTextarea(); showToast("용량·제형을 정리했습니다.");
+    };
+
+    document.getElementById("copySummaryBtn").onclick = () => {
+      if (!state.lastReport) return;
+      const txt = `[복약 상담 요약]\n1차 기존약: ${state.existingDrugs.join(", ") || "없음"}\n2차 추가약: ${state.selectedDrugs.join(", ") || "없음"}\n계열: ${state.lastReport.matchedClassIds.map(id=>DRUG_CLASSES[id].name).join(", ")}`;
+      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("요약이 복사되었습니다."); } catch(e){}
+      document.body.removeChild(ta);
+    };
+    document.getElementById("shareResultBtn").onclick = async () => {
+      if (!state.lastReport) return showToast("먼저 최종 평가를 실행하세요.");
+      const txt = `1차 기존약: ${state.existingDrugs.join(", ") || "없음"} / 2차 추가약: ${state.selectedDrugs.join(", ") || "없음"}`;
+      if (navigator.share) { try { await navigator.share({ title: "처방약 교차 평가 결과", text: txt, url: location.href }); return; } catch(e){} }
+      document.getElementById("copySummaryBtn").click();
+    };
+    document.getElementById("copySiteLinkBtn").onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(()=>showToast("주소가 복사되었습니다."));
+    };
+    document.getElementById("resetAllBtn").onclick = () => {
+      state.multiDeptIds.clear(); state.existingDrugs = []; state.selectedDrugs = [];
+      state.selectedCtx.clear(); state.selectedLab.clear(); state.selectedPhys.clear();
+      state.firstPassSnapshot = null; state.lastReport = null;
+      syncExistingStateToInput(); syncStateToTextarea(); renderMultiDeptPanel(); renderContextUI(); updateCtxCounter();
+      setStep(1); showToast("초기화되었습니다.");
+    };
+
+    initSelectors(); renderMultiDeptPanel(); renderExistingIndexBar(); renderExistingPool();
+    renderIndexBar(); renderDrugPool(); renderContextUI(); updateCtxCounter();
+  </script>
+</body>
+</html>
