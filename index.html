@@ -3,86 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>진료과·질병 맞춤 처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기</title>
-  <meta name="description" content="처방약과 지병·영양제·검사수치를 결합해 주의 질병 부담(%)과 금지·주의 약물을 확인하는 산출기" />
+  <title>처방약 부작용 판단 앱 · 다중 진료과 상호작용 점검기</title>
+  <meta name="description" content="여러 진료과의 기존 처방약 상호작용을 먼저 확인하고, 새로 추가할 약의 위험도와 부작용 가능성을 이어서 판단하는 앱" />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="처방약 확인, 금지약 조회, 병용금기, 약물 부작용, 처방약 역추적, 주의 질병, 복약 상담" />
-  <meta name="naver-site-verification" content="a73e11fa6d8ed2cba9e7a43da663725e21333d5d" />
-  <meta name="theme-color" content="#1e3a8a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="처방약 위험도 산출기" />
-
-  <!-- 카카오톡 / SNS 공유 미리보기 (Open Graph) -->
+  <meta name="keywords" content="처방약 부작용, 다중 진료과, 약물 상호작용, 추가 약 위험도, 복약 부작용, 이상반응 확인" />
+  <meta name="theme-color" content="#0f766e" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://drug-safety-check.netlify.app/" />
-  <meta property="og:title" content="처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기" />
-  <meta property="og:description" content="처방약 이름만 입력하면 추가 주의해야 할 질병 부담 확률(%)과 금지·주의 약물을 한눈에 확인할 수 있습니다." />
+  <meta property="og:url" content="https://yun00495.github.io/drug-check/" />
+  <meta property="og:title" content="처방약 부작용 판단 앱 · 다중 진료과 상호작용 점검기" />
+  <meta property="og:description" content="여러 과의 기존 처방약 상호작용을 먼저 점검한 뒤 추가할 약의 위험도와 부작용을 확인하세요." />
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f3f7f6;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --border: #cbd5e1;
       --border-light: #e2e8f0;
       --text: #0f172a;
-      --text-muted: #475569;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-soft: #eff6ff;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #f0fdfa;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
-      --success: #059669;
-      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       font-size: 14px;
       line-height: 1.5;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 12px 48px 12px;
-    }
-    .header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
-      color: #ffffff;
+    .wrap { max-width: 900px; margin: 0 auto; padding: 12px 12px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+      color: #fff;
       padding: 18px 16px;
       border-radius: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
     }
-    .header-badge {
+    .hero h1 { margin: 4px 0 6px; font-size: 18px; font-weight: 800; }
+    .hero p { margin: 0; font-size: 12.5px; opacity: 0.94; }
+    .nav-link-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 3px 9px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .header h1 {
-      margin: 0 0 6px 0;
-      font-size: 18px;
-      line-height: 1.35;
-      font-weight: 800;
-    }
-    .header p {
-      margin: 0;
-      font-size: 12.5px;
-      opacity: 0.92;
     }
     .card {
       background: var(--surface);
@@ -92,23 +81,9 @@
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-    .step-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 0 0 12px 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 8px;
-    }
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary);
+    .step-badge {
+      display: inline-block;
+      background: var(--teal);
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -116,2518 +91,551 @@
       border-radius: 999px;
       margin-right: 6px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 680px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-    label.field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 5px;
-    }
-    select, textarea, input[type="text"] {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 14px;
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      outline: none;
-    }
-    select:focus, textarea:focus, input[type="text"]:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-    .row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-    }
-    .toggle-pill input { margin: 0; accent-color: var(--primary); }
-    .selected-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-      min-height: 28px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip span.x {
-      background: rgba(255,255,255,0.25);
-      border-radius: 50%;
-      width: 16px;
-      height: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-    }
-    .index-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin: 10px 0 8px 0;
-    }
-    .idx-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 30px;
-      text-align: center;
-    }
-    .idx-btn.active {
-      background: var(--primary-dark);
-      color: #fff;
-      border-color: var(--primary-dark);
-    }
-    .drug-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 185px;
-      overflow-y: auto;
-      padding: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-    }
-    .drug-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-    .drug-btn.selected {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
-    .cat-box {
-      border: 1px solid var(--border-light);
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-    .cat-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin-bottom: 7px;
-    }
-    .ctx-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .ctx-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .ctx-btn.active {
-      background: #1e3a8a;
-      border-color: #1e3a8a;
-      color: #fff;
-      font-weight: 700;
-    }
-    details.opt-panel {
-      border: 1.5px solid #c7d2fe;
-      background: #f8faff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-    }
-    details.opt-panel summary {
-      font-size: 13px;
-      font-weight: 800;
-      color: #1e3a8a;
-      cursor: pointer;
-      list-style: none;
-    }
-    details.opt-panel summary::-webkit-details-marker { display: none; }
-    .action-bar {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 13px 16px;
+    .step-badge.add { background: var(--blue); }
+    .title {
       font-size: 15px;
       font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+      color: var(--teal-dark);
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
     }
-    .btn-secondary {
+    .sub-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      font-weight: 700;
+    }
+    .pill-btn.add-active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      font-weight: 700;
+    }
+    .dept-group {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .dept-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+    .actions { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-main {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sub {
       background: #fff;
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 13px 12px;
-      font-size: 13.5px;
+      padding: 13px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .alert-box {
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
+    .box { border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .box-danger { background: var(--danger-soft); border-color: var(--danger-border); color: #991b1b; }
+    .box-warn { background: var(--warn-soft); border-color: var(--warn-border); color: #92400e; }
+    .box-info { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal-dark); }
+    .box-blue { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+    .meter-bg { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .meter-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+    .meter-fill.danger { background: var(--danger); }
+    .meter-fill.warn { background: var(--warn); }
+    .meter-fill.blue { background: var(--blue); }
+    .note { font-size: 11.5px; color: var(--muted); background: #f1f5f9; padding: 10px 12px; border-radius: 10px; }
+    .summary-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      font-size: 12px;
       font-weight: 700;
-    }
-    .alert-danger {
-      background: var(--danger-soft);
-      border: 1.5px solid var(--danger-border);
-      color: #991b1b;
-    }
-    .alert-warning {
-      background: var(--warning-soft);
-      border: 1.5px solid var(--warning-border);
-      color: #92400e;
-    }
-    .class-card {
-      border: 1px solid #bfdbfe;
-      background: var(--primary-soft);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-    .class-card h4 {
-      margin: 0 0 4px 0;
-      font-size: 14px;
-      color: var(--primary-dark);
-    }
-    .class-card p {
-      margin: 2px 0;
-      font-size: 12.5px;
-      color: var(--text);
-    }
-    .risk-item {
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
-      background: #fff;
-    }
-    .risk-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .risk-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .badge {
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .badge-high { background: #fee2e2; color: #b91c1c; }
-    .badge-mid { background: #fef3c7; color: #b45309; }
-    .badge-low { background: #e0f2fe; color: #0369a1; }
-    .badge-inactive { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .gauge-bg {
-      width: 100%;
-      height: 10px;
       background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 7px;
-    }
-    .gauge-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-    .meta-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 3px 0 0 0;
-    }
-    .contra-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-      background: #fff;
-    }
-    .contra-card.inactive {
-      background: #f8fafc;
-      opacity: 0.85;
-    }
-    .drug-highlight {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      padding: 5px 8px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin: 6px 0;
-    }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 9999;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    }
-    .disclaimer {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      background: #f1f5f9;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-top: 12px;
-    }
-    .help-tip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-left: 5px;
-      vertical-align: middle;
-      border: 1px solid #cbd5e1;
-    }
-    .help-tip:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .tip-banner {
-      display: none;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      font-size: 12px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
-    .pwa-guide {
-      background: #ffffff;
-      border: 1px dashed #93c5fd;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-size: 12px;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .clean-hint {
-      font-size: 11.5px;
-      color: #0369a1;
-      margin-top: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .mini-clean-btn {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .share-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .btn-share {
-      background: #0f172a;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-share-sub {
-      background: #eff6ff;
-      color: #1e3a8a;
-      border: 1px solid #93c5fd;
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    @media (min-width: 680px) {
-      .timeline-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .time-slot {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #f8fafc;
-    }
-    .time-slot-head {
-      font-size: 13px;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .time-slot-tag {
-      font-size: 11px;
-      background: #dbeafe;
-      color: #1e40af;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .sym-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .sym-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
       color: #0f172a;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .sym-btn.active {
-      background: #b91c1c;
-      border-color: #b91c1c;
-      color: #fff;
-      font-weight: 700;
-    }
-    .badge-protect {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .existing-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      max-height: 155px;
-      overflow-y: auto;
-      padding: 8px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      margin-top: 8px;
-    }
-    .existing-drug-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .existing-drug-btn.selected {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #fff;
-      font-weight: 700;
-    }
-    .existing-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #0f172a;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="header-badge">오프라인 로컬 연산 · 24개 진료과 · 200+ 세부 질병 확장판</div>
-      <h1>처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기</h1>
-      <p>처방약명(성분·상품명)과 진료과·질병, 18개 세부 지병, 영양제, 혈액검사·신체조건을 결합해 추가 주의 질병 부담 확률(%)과 금지·주의 약물을 산출합니다.</p>
+  <div class="wrap">
+    <div class="hero">
+      <h1>처방약 부작용 판단 앱 (다중 진료과)</h1>
+      <p>여러 진료과의 기존 처방약 상호작용을 먼저 확인하고, 새로 추가될 약의 위험도와 부작용 가능성을 이어서 판단합니다.</p>
     </div>
 
-    <!-- 1단계: 진료과 및 세부 질병 선택 -->
+    <div class="nav-link-bar">
+      <a class="nav-pill" href="https://yun00495.github.io/drug-med-check/">처방약 위험도 산출기(진단앱) 보기 →</a>
+    </div>
+
+    <!-- 1단계: 다중 진료과 및 기존 처방약 -->
     <div class="card">
-      <div class="step-title">
-        <div><span class="step-num">1단계</span>처방 진료과 및 진단 대상 질병 선택</div>
-        <span id="deptCountBadge" style="font-size:11.5px; color:#475569; font-weight:700;"></span>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label class="field-label" for="deptSelect">처방 진료과 (24개 전문과 + 전체 통합)</label>
-          <select id="deptSelect"></select>
-        </div>
-        <div>
-          <label class="field-label" for="diseaseSelect">진단 대상 질병 (과별 8~10개 세부 질환)</label>
-          <select id="diseaseSelect"></select>
-        </div>
+      <div class="title"><span class="step-badge">1단계</span>다니는 진료과(복수 선택 가능) 및 기존 처방약 점검</div>
+      <div class="sub-label">진료과를 여러 개 눌러주세요 (누른 과의 대표 처방약 목록이 아래에 펼쳐집니다)</div>
+      <div class="pill-wrap" id="deptPills"></div>
+
+      <div id="deptDrugAreas"></div>
+
+      <div class="sub-label">기존 처방약 직접 입력 (쉼표·줄바꿈 구분)</div>
+      <textarea id="baseMedInput" rows="2" placeholder="예: 아스피린, 로사르탄, 메트포르민, 아토르바스타틴"></textarea>
+
+      <div class="sub-label">해당되는 몸 상태</div>
+      <div class="pill-wrap" id="condPills"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-main" id="checkBaseBtn">1단계: 기존 약 상호작용 먼저 확인</button>
+        <button type="button" class="btn-sub" id="clearAllBtn">전체 초기화</button>
       </div>
     </div>
 
-    <!-- 2단계: 처방약 입력 및 인덱스 선택 -->
+    <!-- 1단계 결과 -->
+    <div id="baseOutput" style="display:none;" class="card">
+      <div class="title">1단계 결과 · 기존 처방약 상호작용 및 부작용 점검</div>
+      <div id="baseMedSummary" class="summary-chip-row" style="margin-bottom:10px;"></div>
+      <div id="baseResultBody"></div>
+    </div>
+
+    <!-- 2단계: 새로 추가할 약 -->
     <div class="card">
-      <div class="step-title">
-        <div><span class="step-num">2단계</span>처방 약물명 입력 및 맞춤 인덱스 선택</div>
-        <button type="button" id="clearDrugsBtn" class="idx-btn" style="color:#dc2626; border-color:#fecaca;">약물만 비우기</button>
-      </div>
+      <div class="title"><span class="step-badge add">2단계</span>새로 추가할 약 위험도 · 부작용 판단</div>
+      <div class="sub-label">기존 약 위에 새로 추가할 약을 입력하거나 선택하세요</div>
+      <textarea id="addMedInput" rows="2" placeholder="예: 이부프로펜, 나프록센, 졸피뎀, 아목시실린, 세티리진"></textarea>
+      <div class="pill-wrap" id="addQuickPills"></div>
 
-      <div class="row-between">
-        <label class="field-label" for="drugInput" style="margin:0;">처방약 직접 입력 (쉼표·슬래시·줄바꿈 구분)</label>
-        <label class="toggle-pill">
-          <input type="checkbox" id="showAllDrugsToggle" />
-          <span>전체 약물 사전 보기</span>
-        </label>
-      </div>
+      <div class="sub-label">복용 후 나타난(또는 걱정되는) 증상 선택</div>
+      <div class="pill-wrap" id="symptomPills"></div>
 
-      <textarea id="drugInput" rows="2" placeholder="예: 아스피린프로텍트정100mg, 나프록센, 로사르탄 (약 봉투 이름 그대로 붙여넣기 가능)"></textarea>
-      <div class="clean-hint">
-        <span>💡 용량(100mg)·제형(정·캡슐)·괄호가 포함된 약 봉투 이름을 그대로 붙여넣어도 자동 인식됩니다.</span>
-        <button type="button" id="cleanNamesBtn" class="mini-clean-btn">용량·제형 깔끔히 정리</button>
-      </div>
-
-      <div id="selectedDrugChips" class="selected-chips"></div>
-
-      <div class="index-bar" id="indexBar"></div>
-      <div class="drug-pool" id="drugPool"></div>
-    </div>
-
-    <!-- 3단계: 세부 지병 18개 + 영양제 4개 + 선택형 혈액검사/신체조건 -->
-    <div class="card">
-      <div class="step-title">
-        <div><span class="step-num">3단계</span>세부 기저질환 · 기존 복용약 · 영양제 · 몸 상태 (22항목)</div>
-        <span id="ctxCountBadge" style="font-size:11.5px; color:#1d4ed8; font-weight:800;">0개 선택</span>
-      </div>
-      <div id="contextContainer"></div>
-
-      <div class="cat-box" style="background:#f1f5f9; border-color:#94a3b8;">
-        <div class="row-between" style="margin-bottom:6px;">
-          <div class="cat-title" style="margin:0; color:#0f172a;">⑦ 기존 복용 중인 처방약 전체 사전·직접 입력 (기존 약 부작용·교차 충돌 정밀 판별)</div>
-          <button type="button" id="clearExistingDrugsBtn" class="idx-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;">기존 약 비우기</button>
-        </div>
-        <input type="text" id="existingDrugInput" placeholder="기존 복용약 직접 입력 (예: 와파린, 메트포르민, 씬지로이드, 아토르바스타틴 — 쉼표/슬래시 구분)" style="margin-bottom:6px;" />
-        <div id="selectedExistingChips" class="selected-chips" style="min-height:22px; margin-top:4px;"></div>
-        <div class="index-bar" id="existingIndexBar" style="margin:6px 0;"></div>
-        <div class="existing-pool" id="existingDrugPool"></div>
-      </div>
-
-      <details class="opt-panel" id="extraPanel">
-        <summary>➕ [선택 입력] 최근 혈액검사 이상 지표 및 기본 신체 조건 펼치기 / 접기</summary>
-        <div style="margin-top:10px;">
-          <div class="cat-title">혈액검사 이상 지표 (검진 결과 이상 시 터치)</div>
-          <div class="ctx-grid" id="labGrid"></div>
-
-          <div class="cat-title" style="margin-top:10px;">기본 신체 조건 (체중 · 연령 · 수유 · 혈압경향)</div>
-          <div class="ctx-grid" id="physGrid"></div>
-        </div>
-      </details>
-
-      <div class="action-bar">
-        <button type="button" class="btn-primary" id="analyzeBtn">약물계열 역추적 및 위험도 분석</button>
-        <button type="button" class="btn-secondary" id="resetAllBtn">전체 초기화</button>
+      <div class="actions">
+        <button type="button" class="btn-blue" id="checkAddBtn">2단계: 추가 약 위험도·부작용 판단하기</button>
+        <button type="button" class="btn-sub" id="clearAddBtn">추가 약 비우기</button>
       </div>
     </div>
 
-    <!-- 결과 출력 영역 -->
-    <div id="resultArea" style="display:none;">
-      <div id="topAlerts"></div>
-
-      <div class="card">
-        <div class="step-title">
-          <div><span class="step-num">판별</span>역추적 판별된 약리 계열 및 작용 기전 <span class="help-tip" onclick="toggleTip('tipClass')" title="쉬운 설명 보기">?</span></div>
-        </div>
-        <div id="tipClass" class="tip-banner">💡 <strong>약리 계열 역추적이란?</strong> 입력하신 약물 이름(상품명 또는 성분명)을 바탕으로, 이 약이 우리 몸에서 어떤 방식으로 작용하는 약물군(예: 소염진통제, 혈전예방약 등)에 속하는지 자동으로 분류한 결과입니다.</div>
-        <div id="detectedClassesBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="step-title">
-          <div><span class="step-num">위험도</span>추가 주의 질병별 부담 확률 (%) 및 예방·관찰 포인트 <span class="help-tip" onclick="toggleTip('tipBurden')" title="쉬운 설명 보기">?</span></div>
-        </div>
-        <div id="tipBurden" class="tip-banner">💡 <strong>추가 주의 질병 부담 확률(%)이란?</strong> 질병을 확정 진단하는 수치가 아니라, 현재 처방약의 작용 특성과 선택하신 기저질환·몸 상태가 겹칠 때 상대적으로 더 세심하게 관찰해야 할 신체 부담도를 백분율로 나타낸 참고 지표입니다.</div>
-        <div id="diseaseBurdenBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="step-title">
-          <div><span class="step-num">금기·주의</span>피해야 할 금지·주의 약물 목록 및 충돌 확률 (%)</div>
-          <button type="button" id="copySummaryBtn" class="idx-btn" style="background:#eff6ff; color:#1e3a8a; border-color:#93c5fd;">상담용 요약 복사</button>
-        </div>
-        <div id="contraBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="step-title">
-          <div><span class="step-num">시간차 배분</span>흡수 방해·위장 자극 회피용 1일 권장 복용 타임테이블 <span class="help-tip" onclick="toggleTip('tipSchedule')" title="쉬운 설명 보기">?</span></div>
-        </div>
-        <div id="tipSchedule" class="tip-banner">💡 <strong>시간차 복용 배분이란?</strong> 함께 드실 때 약효 흡수를 방해하는 조합(예: 갑상선약·골다공증약·항생제 + 칼슘·철분)이나 위장 자극 약물을 감지해, 하루 시간대별로 안전하게 나누어 복용할 수 있도록 자동 배분한 참고 가이드입니다.</div>
-        <div id="scheduleBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="step-title">
-          <div><span class="step-num">증상 역추적</span>복용 후 이상 증상 기반 원인 후보 약물 역산기 <span class="help-tip" onclick="toggleTip('tipSymptom')" title="쉬운 설명 보기">?</span></div>
-        </div>
-        <div id="tipSymptom" class="tip-banner">💡 <strong>증상 기반 원인 역추적이란?</strong> 약을 드신 뒤 나타난 불편한 증상을 터치하시면, 현재 입력하신 처방약·영양제 중 해당 증상을 유발할 가능성이 높은 성분과 기여도(%)를 역산해 우선순위로 보여줍니다.</div>
-        <div class="sym-grid" id="symptomGrid"></div>
-        <div id="symptomResultBox"></div>
-      </div>
-
-      <div class="share-bar">
-        <button type="button" class="btn-share" id="shareResultBtn">📤 가족·지인에게 결과 공유하기</button>
-        <button type="button" class="btn-share-sub" id="copySiteLinkBtn">🔗 사이트 주소 복사하기</button>
-      </div>
+    <!-- 2단계 결과 -->
+    <div id="addOutput" style="display:none;" class="card">
+      <div class="title">2단계 결과 · 추가 약 위험도 및 부작용 판단</div>
+      <div id="addResultBody"></div>
     </div>
 
-    <div class="pwa-guide">
-      <span>📱 <strong>앱처럼 바로 쓰기:</strong> 스마트폰 브라우저 메뉴(⋮ 또는 공유 버튼)에서 <strong>[홈 화면에 추가]</strong>를 누르면 바탕화면에 아이콘이 생성됩니다.</span>
-    </div>
-
-    <div class="disclaimer">
-      <strong>안내 및 주의사항:</strong> 본 시스템의 모든 연산은 사용자 단말기 내부 메모리에서만 수행되며 외부 서버로 전송·저장되지 않습니다. 산출된 확률(%) 및 주의 약물 정보는 복약 상담 및 자기 관찰을 돕기 위한 참고용 보조 지표이며, 의사의 확정 진단이나 처방을 대체하지 않으므로 임의로 복용 중인 약물을 중단하지 마시고 반드시 담당 의사 또는 약사와 상의하시기 바랍니다.
+    <div class="note">
+      본 화면은 복약 상담 보조용 참고 도구이며 의학적 진단을 대신하지 않습니다. 호흡곤란, 심한 흉통, 얼굴·입술 부종, 흑색변, 고열 동반 발진 등 응급 경고 증상이 있으면 즉시 진료를 받으세요.
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
-
   <script>
-    // =========================================================================
-    // 1. 24개 진료과 및 과별 8~10개 세부 질병 데이터 (총 200+ 세부 질병)
-    // =========================================================================
-    const DEPARTMENTS = [
-      {
-        id: "cardio",
-        name: "1. 내과 - 순환기(심장·혈압)",
-        diseases: [
-          { name: "본태성 고혈압", fallback: "arb_ace", drugs: ["로사르탄(코자)", "발사르탄(디오반)", "텔미사르탄(미카르디스)", "암로디핀(노바스크)", "히드로클로로티아지드"] },
-          { name: "협심증·관상동맥질환", fallback: "antiplatelet", drugs: ["아스피린프로텍트", "클로피도그렐(플라빅스)", "니트로글리세린", "비스프로롤롤(콩코르)", "아토르바스타틴(리피토)"] },
-          { name: "심근경색 후 이차예방", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "티카그렐러(브릴린타)", "로수바스타틴(크레스토)", "카르베딜롤(딜라트렌)"] },
-          { name: "심방세동·부정맥", fallback: "anticoagulant", drugs: ["아픽사반(엘리퀴스)", "리바록사반(자렐토)", "에독사반(릭시아나)", "와파린", "플레카이니드(탬보코)"] },
-          { name: "만성 심부전", fallback: "diuretic", drugs: ["푸로세미드(라식스)", "스피로놀락톤(알닥톤)", "사쿠비트릴·발사르탄(엔트레스토)", "카르베딜롤", "엠파글리플로진(자디앙)"] },
-          { name: "고지혈증·이상지질혈증", fallback: "lipid", drugs: ["아토르바스타틴(리피토)", "로수바스타틴(크레스토)", "피타바스타틴(리바로)", "에제티미브(이지트롤)", "페노피브레이트(리판틸)"] },
-          { name: "말초혈관질환·파행", fallback: "antiplatelet", drugs: ["실로스타졸(프레탈)", "베라프로스트", "클로피도그렐", "아스피린"] },
-          { name: "심부정맥혈전증·폐색전증", fallback: "anticoagulant", drugs: ["리바록사반(자렐토)", "아픽사반(엘리퀴스)", "에독사반", "와파린"] },
-          { name: "기립성 저혈압·실신 평가", fallback: "ccb_bb", drugs: ["미도드린", "플루드로코르티손", "프로프라놀롤"] }
-        ]
-      },
-      {
-        id: "endo",
-        name: "2. 내과 - 내분비대사(당뇨·고지혈·갑상선)",
-        diseases: [
-          { name: "제2형 당뇨병", fallback: "antidiabetic", drugs: ["메트포르민(글루코파지)", "시타글립틴(자누비아)", "글리메피리드(아마릴)", "엠파글리플로진(자디앙)", "다파글리플로진(포시가)"] },
-          { name: "제1형 당뇨병·인슐린요법", fallback: "antidiabetic", drugs: ["인슐린글라진(란투스)", "인슐린아스파트(노보래피드)", "메트포르민"] },
-          { name: "갑상선기능저하증", fallback: "thyroid", drugs: ["레보티록신(씬지로이드)", "레보티록신(씬지록신)"] },
-          { name: "갑상선기능항진증(그레이브스병)", fallback: "thyroid", drugs: ["메티마졸", "프로피티오우라실(안티로이드)", "프로프라놀롤(인데놀)"] },
-          { name: "골다공증·골감소증", fallback: "osteo", drugs: ["알렌드로네이트(포사맥스)", "리세드로네이트(악토넬)", "이반드로네이트(본비바)", "랄록시펜(에비스타)", "콜레칼시페롤(비타민D)"] },
-          { name: "통풍·고요산혈증", fallback: "gout", drugs: ["알로푸리놀(자이로릭)", "페북소스타트(페브릭)", "콜히친", "나프록센(낙센)"] },
-          { name: "비만·대사증후군", fallback: "glp1", drugs: ["세마글루티드(위고비)", "리라글루티드(삭센다)", "올리스타트(제니칼)", "메트포르민"] },
-          { name: "부신기능저하·스테로이드 보충", fallback: "steroid", drugs: ["히드로코르티손", "프레드니솔론(소론도)", "플루드로코르티손"] }
-        ]
-      },
-      {
-        id: "gi",
-        name: "3. 내과 - 소화기(위장·간·담도·췌장)",
-        diseases: [
-          { name: "위식도역류질환(GERD)", fallback: "gi_acid", drugs: ["에소메프라졸(넥시움)", "라베프라졸(파리에트)", "테고프라잔(케이캡)", "펙수프라잔(펙수클루)", "모사프리드(가스모틴)"] },
-          { name: "급·만성 위염", fallback: "gi_acid", drugs: ["레바미피드(무코스타)", "파모티딘(가스터)", "알긴산나트륨(개비스콘)", "이토프리드(가나톤)"] },
-          { name: "소화성 궤양(위·십이지장)", fallback: "gi_acid", drugs: ["판토프라졸(판토록)", "란소프라졸(란스톤)", "레바미피드", "수크랄페이트"] },
-          { name: "헬리코박터 파일로리 제균 치료", fallback: "antibiotic_broad", drugs: ["아목시실린", "클래리트로마이신", "메트로니다졸", "에소메프라졸", "비스무트"] },
-          { name: "과민성 대장증후군(IBS)", fallback: "gi_acid", drugs: ["트리메부틴(포리부틴)", "메베베린", "로페라미드(로페민)", "프루칼로프라이드(레졸로)"] },
-          { name: "염증성 장질환(궤양성 대장염·크론병)", fallback: "steroid", drugs: ["메살라진(아사콜)", "프레드니솔론", "아자티오프린", "부데소니드"] },
-          { name: "지방간·비알코올성 지방간염(NASH)", fallback: "lipid", drugs: ["우르소데옥시콜산(우루사)", "실리마린(레가론)", "피오글리타존", "아토르바스타틴"] },
-          { name: "만성 B·C형 간염·간경변", fallback: "antiviral_imm", drugs: ["엔테카비르(바라크루드)", "테노포비르(비리어드)", "스피로놀락톤", "푸로세미드", "락툴로오스"] },
-          { name: "담석증·담낭염·담도산통", fallback: "gi_acid", drugs: ["우르소데옥시콜산(우루사)", "히메크로몬", "티로프라미드(티로파)", "세파클러"] },
-          { name: "급·만성 췌장염·소화효소부전", fallback: "gi_acid", drugs: ["판크레아틴(노자임)", "카모스타트(호이판)", "파모티딘"] }
-        ]
-      },
-      {
-        id: "resp",
-        name: "4. 내과 - 호흡기·알레르기",
-        diseases: [
-          { name: "기관지 천식", fallback: "resp_allergy", drugs: ["몬테루카스트(싱귤레어)", "부데소니드·포르모테롤(심비코트)", "플루티카손(세레타이드)", "프레드니솔론"] },
-          { name: "만성폐쇄성폐질환(COPD)", fallback: "resp_allergy", drugs: ["티오트로피움(스피리바)", "인다카테롤", "아세틸시스테인(뮤코미스트)", "에르도스테인(엘도스)"] },
-          { name: "급성 기관지염·폐렴", fallback: "antibiotic_broad", drugs: ["아목시실린·클라불란산(오구멘틴)", "레보플록사신(크라비트)", "아지트로마이신(지스로맥스)", "암브록솔(뮤코펙트)"] },
-          { name: "만성 기침·후비루 증후군", fallback: "resp_allergy", drugs: ["레보드로프로피진(레보투스)", "코데인(코푸시럽)", "세티리진(지르텍)", "펙소페나딘(알레그라)"] },
-          { name: "알레르기 비염·아나필락시스 예방", fallback: "resp_allergy", drugs: ["로라타딘(클라리틴)", "베포타스틴(타리온)", "몬테루카스트", "에피네프린(젝스트)"] },
-          { name: "간질성 폐질환·폐섬유증", fallback: "steroid", drugs: ["프레드니솔론", "피르페니돈(피레스파)", "닌테다닙(오페브)"] },
-          { name: "기관지확장증", fallback: "antibiotic_broad", drugs: ["아지트로마이신", "아세틸시스테인", "살부타몰(벤토린)"] },
-          { name: "결핵 및 비결핵항산균 폐질환", fallback: "antibiotic_broad", drugs: ["이소니아지드", "리팜피신", "에탐부톨", "피라진아미드"] }
-        ]
-      },
-      {
-        id: "nephro",
-        name: "5. 내과 - 신장(콩팥)·투석",
-        diseases: [
-          { name: "만성 콩팥병(CKD 1~5기)", fallback: "arb_ace", drugs: ["로사르탄", "텔미사르탄", "다파글리플로진(포시가)", "탄산칼슘", "세벨라머(렌벨라)"] },
-          { name: "당뇨병성 신증·단백뇨", fallback: "arb_ace", drugs: ["이르베사르탄(아프로벨)", "로사르탄", "엠파글리플로진", "피네레논(케렌디아)"] },
-          { name: "신증후군·사구체신염", fallback: "steroid", drugs: ["프레드니솔론", "사이클로스포린(산디문)", "타크로리무스", "푸로세미드"] },
-          { name: "혈액투석·복막투석 관리", fallback: "diuretic", drugs: ["에포에틴알파", "다베포에틴알파(네스프)", "세벨라머", "칼시트리올"] },
-          { name: "신장성 고혈압", fallback: "ccb_bb", drugs: ["암로디핀", "니페디핀(아달라트)", "카르베딜롤", "푸로세미드"] },
-          { name: "고칼륨혈증·대사성 산증", fallback: "diuretic", drugs: ["폴리스티렌설폰산칼슘(카리메트)", "탄산수소나트륨", "푸로세미드"] },
-          { name: "다낭성 신질환", fallback: "arb_ace", drugs: ["톨밥탄(삼스카)", "텔미사르탄", "암로디핀"] },
-          { name: "급성 신우신염·요로감염", fallback: "antibiotic_broad", drugs: ["시프로플록사신", "세픽심(슈프락스)", "아세트아미노펜(타이레놀)"] }
-        ]
-      },
-      {
-        id: "hemonc",
-        name: "6. 내과 - 혈액·종양(항암·빈혈)",
-        diseases: [
-          { name: "철결핍성 빈혈", fallback: "gi_acid", drugs: ["황산제일철(훼로바)", "폴리말토오스수산화제이철(볼그레)", "비타민C"] },
-          { name: "거대적아구성·악성 빈혈", fallback: "gi_acid", drugs: ["엽산", "메코발라민", "히드록소코발라민"] },
-          { name: "항암화학요법 오심·구토 예방", fallback: "gi_acid", drugs: ["온단세트론(조프란)", "팔로노세트론(알록시)", "아프레피탄트(에멘드)", "덱사메타손"] },
-          { name: "유방암 호르몬 보조요법", fallback: "retinoid_hormone", drugs: ["타목시펜(놀바덱스)", "아나스트로졸(아리미덱스)", "레트로졸(페마라)"] },
-          { name: "전립선암 호르몬 억제요법", fallback: "uro_hair", drugs: ["비칼루타마이드(카소덱스)", "엔잘루타마이드(엑스탄디)", "류프로렐린"] },
-          { name: "암성 통증 조절", fallback: "neuro_psych", drugs: ["옥시코돈(옥시콘틴)", "펜타닐(듀로제식)", "트라마돌(울트라셋)", "프레가발린"] },
-          { name: "특발성 혈소판감소성 자반증(ITP)", fallback: "steroid", drugs: ["프레드니솔론", "엘트롬보팍(레볼레이드)", "로미플로스팀"] },
-          { name: "진성적혈구증가증·본태성 혈소판증가증", fallback: "antiplatelet", drugs: ["히드록시우레아(하이드린)", "아스피린프로텍트", "아나그렐리드"] }
-        ]
-      },
-      {
-        id: "rheum",
-        name: "7. 내과 - 류마티스·면역",
-        diseases: [
-          { name: "류마티스 관절염", fallback: "nsaid", drugs: ["메토트렉세이트(MTX)", "레플루노미드(아라바)", "세레콕시브(세레브렉스)", "프레드니솔론", "엽산"] },
-          { name: "전신홍반루푸스(SLE)", fallback: "steroid", drugs: ["히드록시클로로퀸(옥시크로린)", "프레드니솔론", "미코페놀레이트(셀셉트)", "아자티오프린"] },
-          { name: "강직성 척추염", fallback: "nsaid", drugs: ["세레콕시브(세레브렉스)", "나프록센(낙센)", "멜록시캄(모빅)", "설파살라진"] },
-          { name: "베체트병·구강·음부 궤양", fallback: "gout", drugs: ["콜히친", "프레드니솔론", "아자티오프린"] },
-          { name: "쇼그렌증후군(구강·안구 건조)", fallback: "uro_hair", drugs: ["필로카르핀(살라겐)", "세비멜린", "히알루론산점안액"] },
-          { name: "통풍성 관절염(재발 예방)", fallback: "gout", drugs: ["페북소스타트(페브릭)", "알로푸리놀", "콜히친", "에토리콕시브(알콕시아)"] },
-          { name: "섬유근통증후군", fallback: "neuro_psych", drugs: ["프레가발린(리리카)", "둘록세틴(심발타)", "밀나시프란(익셀)", "아미트리프틸린"] },
-          { name: "다발성 근염·혈관염", fallback: "steroid", drugs: ["메틸프레드니솔론(메드롤)", "메토트렉세이트", "아자티오프린"] }
-        ]
-      },
-      {
-        id: "infect",
-        name: "8. 내과 - 감염·발열",
-        diseases: [
-          { name: "인플루엔자(독감)", fallback: "antiviral_imm", drugs: ["오셀타미비르(타미플루)", "발록사비르(조플루자)", "아세트아미노펜(타이레놀)"] },
-          { name: "코로나19·바이러스 호흡기감염", fallback: "antiviral_imm", drugs: ["니르마트렐비르·리토나비르(팍스로비드)", "몰누피라비르(라게브리오)", "아세트아미노펜"] },
-          { name: "대상포진·수두 바이러스 감염", fallback: "antiviral_imm", drugs: ["발라시클로버(발트렉스)", "팜시클로버(팜비어)", "아시클로버(조비락스)", "프레가발린"] },
-          { name: "급성 세균성 장염·식중독", fallback: "antibiotic_broad", drugs: ["시프로플록사신", "리팍시민(노르믹스)", "스멕타이트(포타겔)", "트리메부틴"] },
-          { name: "봉와직염(연조직염)", fallback: "antibiotic_broad", drugs: ["세파클러", "세파드록실", "클린다마이신", "이부프로펜"] },
-          { name: "성매개 감염(클라미디아·임질·매독)", fallback: "antibiotic_broad", drugs: ["독시사이클린", "아지트로마이신", "세픽심", "메트로니다졸"] },
-          { name: "전신 진균증·칸디다증", fallback: "antibiotic_broad", drugs: ["플루코나졸(디푸루칸)", "이트라코나졸(스포라녹스)", "보리코나졸"] },
-          { name: "불명열·림프절염 초기 평가", fallback: "analgesic", drugs: ["아세트아미노펜", "나프록센", "아목시실린·클라불란산"] }
-        ]
-      },
-      {
-        id: "family",
-        name: "9. 가정의학과·종합검진",
-        diseases: [
-          { name: "종합건강검진 전후 복약 조정", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "와파린", "메트포르민", "리바록사반"] },
-          { name: "금연 치료 클리닉", fallback: "neuro_psych", drugs: ["바레니클린(챔픽스)", "부프로피온(웰부트린)"] },
-          { name: "만성피로·영양불균형·비타민 결핍", fallback: "osteo", drugs: ["콜레칼시페롤(비타민D)", "벤포티아민", "우르소데옥시콜산"] },
-          { name: "고혈압·당뇨·고지혈 복합 만성관리", fallback: "arb_ace", drugs: ["텔미사르탄·암로디핀(트윈스타)", "로수바스타틴·에제티미브(로수젯)", "메트포르민"] },
-          { name: "성인 예방접종 후 발열·근육통", fallback: "analgesic", drugs: ["아세트아미노펜(타이레놀)", "이부프로펜(애드빌)"] },
-          { name: "여행자 의약품·고산병·멀미 예방", fallback: "diuretic", drugs: ["아세타졸아미드(다이아막스)", "디멘히드리네이트(보나링)", "시프로플록사신"] },
-          { name: "노쇠·다제병용 처방 정리(탈처방)", fallback: "gi_acid", drugs: ["오메프라졸", "졸피뎀", "아스피린", "이부프로펜"] },
-          { name: "스트레스성 두통·소화불량 복합증", fallback: "gi_acid", drugs: ["아세트아미노펜", "모사프리드", "파모티딘"] }
-        ]
-      },
-      {
-        id: "neuro",
-        name: "10. 신경과(두통·뇌혈관·어지럼·수면)",
-        diseases: [
-          { name: "편두통(급성기 및 예방치료)", fallback: "nsaid", drugs: ["수마트립탄(이미그란)", "나라트립탄(나라믹)", "나프록센", "프로프라놀롤", "토피라메이트(토파맥스)"] },
-          { name: "긴장형 두통·군발두통", fallback: "analgesic", drugs: ["아세트아미노펜", "이부프로펜", "아미트리프틸린", "베라파밀"] },
-          { name: "허혈성 뇌졸중·일과성허혈발작 예방", fallback: "antiplatelet", drugs: ["클로피도그렐(플라빅스)", "아스피린", "실로스타졸(프레탈)", "아토르바스타틴"] },
-          { name: "이석증·전정신경염·메니에르병", fallback: "diuretic", drugs: ["베타히스틴(메네스)", "디멘히드리네이트", "히드로클로로티아지드", "디아제팜"] },
-          { name: "파킨슨병·본태성 떨림", fallback: "neuro_psych", drugs: ["레보도파·카르비도파(시네메트)", "프라미펙솔(미라펙스)", "로피니롤(리큅)", "프로프라놀롤"] },
-          { name: "뇌전증(간질) 발작 조절", fallback: "neuro_psych", drugs: ["레비티라세탐(케프라)", "발프로산(데파킨)", "라모트리진(라믹탈)", "옥스카르바제핀(트리렙탈)"] },
-          { name: "알츠하이머병·혈관성 치매", fallback: "neuro_psych", drugs: ["도네페질(아리셉트)", "메만틴(에빅사)", "리바스티그민(엑셀론)", "콜린알포세레이트(글리아티린)"] },
-          { name: "하지불안증후군·수면주기장애", fallback: "neuro_psych", drugs: ["프라미펙솔", "가바펜틴(뉴론틴)", "클로나제팜(리보트릴)", "멜라토닌(서카딘)"] },
-          { name: "삼차신경통·대상포진후 신경통", fallback: "neuro_psych", drugs: ["카르바마제핀(테그레톨)", "프레가발린(리리카)", "가바펜틴"] }
-        ]
-      },
-      {
-        id: "psych",
-        name: "11. 정신건강의학과(우울·불안·불면)",
-        diseases: [
-          { name: "주요우울장애·기분저하증", fallback: "neuro_psych", drugs: ["에스시탈로프람(렉사프로)", "설트랄린(졸로푸트)", "플루옥세틴(푸로작)", "둘록세틴(심발타)", "부프로피온"] },
-          { name: "범불안장애·사회불안장애", fallback: "neuro_psych", drugs: ["에스시탈로프람", "벤라팍신(이팩사)", "부스피론(부스파)", "알프라졸람(자낙스)"] },
-          { name: "공황장애", fallback: "neuro_psych", drugs: ["파록세틴(세로자트)", "에스시탈로프람", "알프라졸람(자낙스)", "로라제팜(아티반)"] },
-          { name: "만성 불면증·수면개시장애", fallback: "neuro_psych", drugs: ["졸피뎀(스틸녹스)", "에스조피클론(루네스타)", "트라조돈(트리티코)", "독세핀(사일레노)", "멜라토닌"] },
-          { name: "성인·소아 ADHD(주의력결핍)", fallback: "neuro_psych", drugs: ["메틸페니데이트(콘서타)", "메틸페니데이트(메디키넷)", "아토목세틴(스트라테라)"] },
-          { name: "양극성 정동장애(조울증)", fallback: "neuro_psych", drugs: ["리튬(탄산리튬)", "발프로산", "쿠에티아핀(쎄로켈)", "아리피프라졸(아빌리파이)", "라모트리진"] },
-          { name: "강박장애(OCD)", fallback: "neuro_psych", drugs: ["플루복사민(듀미록스)", "설트랄린", "플루옥세틴", "클로미프라민"] },
-          { name: "조현병·정신병적 증상 관리", fallback: "neuro_psych", drugs: ["리스페리돈(리스페달)", "올란자핀(자이프렉사)", "아리피프라졸", "팔리페리돈(인베가)"] }
-        ]
-      },
-      {
-        id: "surgery",
-        name: "12. 외과·혈관외과·항문외과",
-        diseases: [
-          { name: "치핵·치열·치루(항문질환)", fallback: "gi_acid", drugs: ["디오스민(치센)", "도베실산칼슘(독시움)", "리도카인연고", "락툴로오스", "아세트아미노펜"] },
-          { name: "하지정맥류·만성 정맥부전", fallback: "gi_acid", drugs: ["엔테론(포도씨건조엑스)", "디오스민", "도베실산칼슘"] },
-          { name: "복강경 담낭절제술 후 소화관리", fallback: "gi_acid", drugs: ["우르소데옥시콜산", "판크레아틴", "트리메부틴"] },
-          { name: "충수염·탈장 수술 후 통증·감염관리", fallback: "antibiotic_broad", drugs: ["세파클러", "메트로니다졸", "아세트아미노펜", "트라마돌"] },
-          { name: "유방 양성결절·유선염", fallback: "nsaid", drugs: ["세파드록실", "이부프로펜", "아세트아미노펜"] },
-          { name: "갑상선 수술 후 호르몬·칼슘 보충", fallback: "thyroid", drugs: ["레보티록신(씬지로이드)", "탄산칼슘·비타민D"] },
-          { name: "당뇨발·창상 감염 관리", fallback: "antibiotic_broad", drugs: ["아목시실린·클라불란산", "시프로플록사신", "실로스타졸"] },
-          { name: "외과 시술 전 항혈전제 중단 상담", fallback: "anticoagulant", drugs: ["와파린", "아픽사반", "리바록사반", "클로피도그렐", "아스피린"] }
-        ]
-      },
-      {
-        id: "ortho",
-        name: "13. 정형외과(관절·척추·골다공증)",
-        diseases: [
-          { name: "퇴행성 슬관절염·고관절염", fallback: "nsaid", drugs: ["세레콕시브(세레브렉스)", "멜록시캄(모빅)", "아세클로페낙(에어탈)", "폴마콕시브(아셀렉스)", "디아세레인(아트다인)"] },
-          { name: "급성 요통·염좌·근막통증", fallback: "nsaid", drugs: ["록소프로펜(록소닌)", "이부프로펜", "에페리손(뮤렉스)", "티자니딘(실다루드)", "트라마돌·아세트아미노펜(울트라셋)"] },
-          { name: "오십견(유착성 관절낭염)·회전근개염", fallback: "nsaid", drugs: ["나프록센(낙센)", "디클로페낙", "프레드니솔론", "에페리손"] },
-          { name: "족저근막염·아킬레스건염", fallback: "nsaid", drugs: ["이부프로펜", "세레콕시브", "아세트아미노펜"] },
-          { name: "손목터널증후군·방아쇠수지", fallback: "nsaid", drugs: ["록소프로펜", "프레가발린", "메틸프레드니솔론"] },
-          { name: "골다공증 압박골절 예방·치료", fallback: "osteo", drugs: ["알렌드로네이트(포사맥스)", "데노수맙(프롤리아)", "바제독시펜(비비안트)", "칼슘·비타민D"] },
-          { name: "류마티스·통풍성 관절 통증", fallback: "gout", drugs: ["콜히친", "나프록센", "에토리콕시브"] },
-          { name: "인공관절 수술 후 심부정맥혈전 예방", fallback: "anticoagulant", drugs: ["리바록사반(자렐토)", "아픽사반(엘리퀴스)", "아스피린"] }
-        ]
-      },
-      {
-        id: "nsurg",
-        name: "14. 신경외과(디스크·뇌신경)",
-        diseases: [
-          { name: "요추 추간판탈출증(허리디스크)", fallback: "neuro_psych", drugs: ["프레가발린(리리카)", "가바펜틴(뉴론틴)", "세레콕시브", "에페리손", "트라마돌·아세트아미노펜"] },
-          { name: "경추 추간판탈출증(목디스크)", fallback: "neuro_psych", drugs: ["가바펜틴", "록소프로펜", "티자니딘", "메코발라민"] },
-          { name: "척추관협착증·신경인성 파행", fallback: "neuro_psych", drugs: ["리마프로스트(오팔몬)", "프레가발린", "베라프로스트", "아세클로페낙"] },
-          { name: "뇌동맥류 코일색전·스텐트 후 관리", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐(플라빅스)", "프라수그렐(에피언트)"] },
-          { name: "뇌출혈·지주막하출혈 후 혈압·경련 관리", fallback: "ccb_bb", drugs: ["니모디핀(니모톱)", "암로디핀", "레비티라세탐(케프라)"] },
-          { name: "안면경련·삼차신경통", fallback: "neuro_psych", drugs: ["카르바마제핀(테그레톨)", "옥스카르바제핀", "클로나제팜"] },
-          { name: "뇌진탕·경미한 두부외상 후 두통", fallback: "analgesic", drugs: ["아세트아미노펜", "콜린알포세레이트"] },
-          { name: "척추 유합술 후 골유합·통증 관리", fallback: "osteo", drugs: ["테리파라타이드(포스테오)", "세레콕시브", "칼슘·비타민D"] }
-        ]
-      },
-      {
-        id: "rehab",
-        name: "15. 재활의학과·통증의학과",
-        diseases: [
-          { name: "만성 복합부위통증증후군(CRPS)", fallback: "neuro_psych", drugs: ["프레가발린(리리카)", "둘록세틴(심발타)", "아미트리프틸린", "트라마돌"] },
-          { name: "뇌졸중·척수손상 후 경직(Spasticity)", fallback: "neuro_psych", drugs: ["바클로펜(리오레살)", "티자니딘(실다루드)", "단트롤렌", "디아제팜"] },
-          { name: "신경차단술·경막외 주사 전후 복약", fallback: "antiplatelet", drugs: ["클로피도그렐", "아스피린", "리바록사반", "와파린"] },
-          { name: "근막동통증후군·거북목 통증", fallback: "nsaid", drugs: ["에페리손(뮤렉스)", "사이클로벤자프린(플렉세릴)", "이부프로펜"] },
-          { name: "말초신경병증(당뇨·항암 후 저림)", fallback: "neuro_psych", drugs: ["프레가발린", "가바펜틴", "알파리포산(치옥타시드)", "둘록세틴"] },
-          { name: "림프부종·연부조직 부종 관리", fallback: "gi_acid", drugs: ["디오스민", "엔테론", "멜릴로투스엑스"] },
-          { name: "대상포진 후 만성 신경통", fallback: "neuro_psych", drugs: ["프레가발린", "가바펜틴", "리도카인패치", "트라마돌"] },
-          { name: "스포츠 손상·건병증 재활", fallback: "nsaid", drugs: ["나프록센", "아세클로페낙", "아세트아미노펜"] }
-        ]
-      },
-      {
-        id: "derm",
-        name: "16. 피부과(여드름·아토피·진균·대상포진)",
-        diseases: [
-          { name: "중증 결절성·낭종성 여드름", fallback: "retinoid_hormone", drugs: ["이소트레티노인(로아큐탄)", "이소트레티노인(이소티논)", "독시사이클린", "미노사이클린"] },
-          { name: "아토피 피부염(중등도~중증)", fallback: "steroid", drugs: ["프레드니솔론", "사이클로스포린(산디문)", "바리시티닙(올루미언트)", "유파다시티닙(린버크)", "펙소페나딘"] },
-          { name: "급·만성 두드러기·접촉성 피부염", fallback: "resp_allergy", drugs: ["세티리진(지르텍)", "레보세티리진(씨잘)", "베포타스틴(타리온)", "빌라스틴(빌락텐)", "메틸프레드니솔론"] },
-          { name: "조갑진균증(손발톱 무좀)·체부백선", fallback: "antibiotic_broad", drugs: ["테르비나핀(라미실)", "이트라코나졸(스포라녹스)", "플루코나졸"] },
-          { name: "대상포진·단순포진 피부병변", fallback: "antiviral_imm", drugs: ["발라시클로버(발트렉스)", "팜시클로버(팜비어)", "아시클로버"] },
-          { name: "주사(로사세아)·안면 홍조", fallback: "antibiotic_broad", drugs: ["독시사이클린(오라세아)", "메트로니다졸겔", "이베르멕틴크림(수란트라)", "카르베딜롤"] },
-          { name: "건선(판상 건선)", fallback: "steroid", drugs: ["메토트렉세이트", "사이클로스포린", "아시트레틴(네오티가손)", "칼시포트리올"] },
-          { name: "모낭염·농가진·세균성 피부감염", fallback: "antibiotic_broad", drugs: ["세파클러", "세파드록실", "무피로신연고(박트로반)"] }
-        ]
-      },
-      {
-        id: "aesthetic",
-        name: "17. 피부미용·성형·탈모",
-        diseases: [
-          { name: "남성형 탈모(안드로겐성 탈모)", fallback: "uro_hair", drugs: ["피나스테리드(프로페시아)", "두타스테리드(아보다트)", "미녹시딜(로게인)"] },
-          { name: "여성형 탈모·휴지기 탈모", fallback: "uro_hair", drugs: ["미녹시딜(판시딜·외용)", "스피로놀락톤", "약용효모·케라틴(판토가)"] },
-          { name: "기미·색소침착·레이저 후 색소예방", fallback: "retinoid_hormone", drugs: ["트라넥삼산(도란사민)", "히드로퀴논(멜라논)", "아젤라산", "비타민C"] },
-          { name: "성형·리프팅·필러 시술 후 부종·멍·통증", fallback: "analgesic", drugs: ["아세트아미노펜(타이레놀)", "브로멜라인", "세파클러", "트라넥삼산"] },
-          { name: "피지 조절·모공 축소 경구 케어", fallback: "retinoid_hormone", drugs: ["이소트레티노인(이소티논)", "스피로놀락톤"] },
-          { name: "보툴리눔 톡신·필러 시술 전 혈전약 점검", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "리바록사반", "은행엽엑스(기넥신)"] },
-          { name: "항노화·광노화 레티노이드 외용 케어", fallback: "retinoid_hormone", drugs: ["트레티노인(스티바A)", "아다팔렌(디페린)"] },
-          { name: "다한증(액와부·수장족저부)", fallback: "uro_hair", drugs: ["글리코피롤레이트(시큐어)", "염화알루미늄(드리클로)"] }
-        ]
-      },
-      {
-        id: "ent",
-        name: "18. 이비인후과(비염·부비동염·중이염·어지럼)",
-        diseases: [
-          { name: "알레르기 비염·혈관운동성 비염", fallback: "resp_allergy", drugs: ["펙소페나딘(알레그라)", "세티리진", "모메타손나잘스프레이(나조넥스)", "몬테루카스트"] },
-          { name: "급·만성 부비동염(축농증)", fallback: "antibiotic_broad", drugs: ["아목시실린·클라불란산(오구멘틴)", "세푸록심(진나트)", "클래리트로마이신", "에르도스테인"] },
-          { name: "급성 중이염·삼출성 중이염", fallback: "antibiotic_broad", drugs: ["아목시실린", "세프디니르(옴니세프)", "이부프로펜", "슈도에페드린"] },
-          { name: "급성 편도염·인후두염", fallback: "nsaid", drugs: ["아목시실린·클라불란산", "덱시부프로펜(맥시부펜)", "록소프로펜", "벤지다민가글(탄툼)"] },
-          { name: "인후두역류질환(LPR)", fallback: "gi_acid", drugs: ["에소메프라졸", "라베프라졸", "테고프라잔(케이캡)", "모사프리드"] },
-          { name: "돌발성 난청·급성 이명", fallback: "steroid", drugs: ["프레드니솔론(소론도)", "메틸프레드니솔론", "은행엽엑스(타나민)"] },
-          { name: "전정신경염·어지럼증", fallback: "neuro_psych", drugs: ["디멘히드리네이트(보나링)", "디아제팜", "베타히스틴"] },
-          { name: "코골이·수면무호흡 보조 및 비강울혈", fallback: "resp_allergy", drugs: ["플루티카손비강분무(아바미스)", "옥시메타졸린(오트리빈)", "몬테루카스트"] }
-        ]
-      },
-      {
-        id: "oph",
-        name: "19. 안과(녹내장·안구건조·결막염·망막)",
-        diseases: [
-          { name: "개방각 녹내장·고안압증", fallback: "arb_ace", drugs: ["라타노프로스트(잘라탄)", "티몰롤(티모프틱)", "브리모니딘(알파간)", "도르졸라미드(트루솝)"] },
-          { name: "폐쇄각 녹내장 급성 안압 상승", fallback: "diuretic", drugs: ["아세타졸아미드(다이아막스)", "필로카르핀점안액", "티몰롤"] },
-          { name: "안구건조증·마이봄샘 기능장애", fallback: "steroid", drugs: ["히알루론산나트륨점안액", "사이클로스포린점안액(레스타시스)", "디쿠아포솔(디쿠아스)", "독시사이클린"] },
-          { name: "알레르기 결막염", fallback: "resp_allergy", drugs: ["올로파타딘(파타놀)", "알카프타딘(라스타카프트)", "플루오로메톨론(플루메토론)"] },
-          { name: "세균성 결막염·다래끼(맥립종)", fallback: "antibiotic_broad", drugs: ["목시플록사신점안액(비가목스)", "레보플록사신점안액(크라비트)", "세파클러"] },
-          { name: "포도막염·공막염", fallback: "steroid", drugs: ["프레드니솔론아세테이트(프레드포르테)", "프레드니솔론경구제", "호마트로핀"] },
-          { name: "황반변성·당뇨망막병증 주사 전 점검", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "아픽사반", "루테인·아스타잔틴"] },
-          { name: "백내장 수술 전후 항생·소염 관리", fallback: "nsaid", drugs: ["목시플록사신점안액", "브롬페낙점안액(브로낙)", "프레드니솔론점안액"] }
-        ]
-      },
-      {
-        id: "uro",
-        name: "20. 비뇨의학과(전립선·방광염·요로결석)",
-        diseases: [
-          { name: "전립선비대증(BPH)·배뇨장애", fallback: "uro_hair", drugs: ["탐술로신(하루날디)", "실로도신(트루패스)", "알푸조신(자트랄)", "피나스테리드(프로스카)", "두타스테리드(아보다트)"] },
-          { name: "과민성 방광·절박성 요실금", fallback: "uro_hair", drugs: ["솔리페나신(베시케어)", "미라베그론(베타미가)", "페소테로딘(토비아즈)", "프로피베린(비유피4)"] },
-          { name: "급성 단순 방광염", fallback: "antibiotic_broad", drugs: ["포스포마이신(모누롤)", "세픽심(슈프락스)", "시프로플록사신", "니트로푸란토인"] },
-          { name: "만성 전립선염·만성 골반통증", fallback: "antibiotic_broad", drugs: ["레보플록사신(크라비트)", "독시사이클린", "탐술로신", "세레콕시브"] },
-          { name: "요로결석·신장산통", fallback: "nsaid", drugs: ["디클로페낙", "케토롤락", "탐술로신", "티로프라미드(티로파)", "구연산칼륨(유로시트라)"] },
-          { name: "야간뇨·요붕증", fallback: "uro_hair", drugs: ["데스모프레신(미니린)", "탐술로신", "미라베그론"] },
-          { name: "발기부전(전립선비대 동반 포함)", fallback: "uro_hair", drugs: ["타다라필(시알리스)", "실데나필(비아그라)", "유데나필(자이데나)"] },
-          { name: "간질성 방광염", fallback: "uro_hair", drugs: ["펜토산폴리설페이트(엘미론)", "아미트리프틸린", "히드록시진"] }
-        ]
-      },
-      {
-        id: "obgyn",
-        name: "21. 산부인과(생리·피임·임신·갱년기·자궁내막증)",
-        diseases: [
-          { name: "원발성·속발성 월경통", fallback: "nsaid", drugs: ["나프록센(낙센)", "이부프로펜", "메페남산(폰탈)", "부틸스코폴라민(부스코판)"] },
-          { name: "자궁내막증·자궁선근증", fallback: "retinoid_hormone", drugs: ["디에노게스트(비잔)", "레보노르게스트렐(미레나)", "류프로렐린", "나프록센"] },
-          { name: "월경과다·기능성 자궁출혈", fallback: "retinoid_hormone", drugs: ["트라넥삼산(도란사민)", "에티닐에스트라디올·드로스피레논(야즈)", "황산제일철"] },
-          { name: "경구 피임 및 다낭성난소증후군(PCOS)", fallback: "retinoid_hormone", drugs: ["야즈(드로스피레논·에티닐에스트라디올)", "머시론(데소게스트렐)", "메트포르민", "스피로놀락톤"] },
-          { name: "세균성 질염·칸디다 질염·트리코모나스", fallback: "antibiotic_broad", drugs: ["메트로니다졸(후라시닐)", "플루코나졸(디푸루칸)", "클린다마이신질정", "클로트리마졸질정"] },
-          { name: "골반내 염증성 질환(PID)", fallback: "antibiotic_broad", drugs: ["독시사이클린", "메트로니다졸", "세프트리악손", "레보플록사신"] },
-          { name: "폐경기·갱년기 안면홍조·골소실", fallback: "retinoid_hormone", drugs: ["에스트라디올·디드로게스테론(페모스톤)", "티볼론(리비알)", "바제독시펜·결합형에스트로겐(듀아비브)"] },
-          { name: "임신 초기 오심·구토(입덧) 및 산전 관리", fallback: "analgesic", drugs: ["독실아민·피리독신(디클렉틴)", "엽산", "철분제", "아세트아미노펜"] }
-        ]
-      },
-      {
-        id: "peds",
-        name: "22. 소아청소년과",
-        diseases: [
-          { name: "소아 급성 발열(교차복용 확인)", fallback: "analgesic", drugs: ["아세트아미노펜(챔프빨강)", "이부프로펜(챔프파랑)", "덱시부프로펜(맥시부펜시럽)"] },
-          { name: "소아 급성 인후편도염·중이염", fallback: "antibiotic_broad", drugs: ["아목시실린·클라불란산(아모크라시럽)", "세파클러시럽", "세프디니르세립"] },
-          { name: "소아 크룹(급성 폐쇄성 후두염)·모세기관지염", fallback: "steroid", drugs: ["덱사메타손", "프레드니솔론시럽", "부데소니드흡입액(풀미코트)"] },
-          { name: "소아 알레르기 비염·천식", fallback: "resp_allergy", drugs: ["몬테루카스트츄정(싱귤레어)", "세티리진액", "레보세티리진액"] },
-          { name: "소아 급성 위장관염·로타/노로 장염", fallback: "gi_acid", drugs: ["경구수액제(에레드롤)", "스멕타이트현탁액", "라세카도트릴(히드라섹)", "사카로미세스보울라디(비오플)"] },
-          { name: "소아 변비", fallback: "gi_acid", drugs: ["폴리에틸렌글리콜(폴락스)", "락툴로오스시럽(듀파락)"] },
-          { name: "소아 아토피 피부염", fallback: "resp_allergy", drugs: ["히드로코르티손로션(락티케어)", "타크로리무스연고(프로토픽)", "케토티펜시럽"] },
-          { name: "청소년기 성조숙증·성장 관리", fallback: "uro_hair", drugs: ["트립토렐린(디페렐린)", "류프로렐린(루프린)"] }
-        ]
-      },
-      {
-        id: "dental",
-        name: "23. 치과·구강악안면외과",
-        diseases: [
-          { name: "급성 치수염·치근단 농양 통증", fallback: "nsaid", drugs: ["이부프로펜", "덱시부프로펜", "나프록센", "아세트아미노펜", "트라마돌·아세트아미노펜"] },
-          { name: "사랑니 발치·임플란트 수술 후 관리", fallback: "antibiotic_broad", drugs: ["아목시실린", "아목시실린·클라불란산", "록소프로펜", "레바미피드"] },
-          { name: "급성 치주염·치관주위염", fallback: "antibiotic_broad", drugs: ["독시사이클린", "메트로니다졸", "아목시실린", "클로르헥시딘가글(헥사메딘)"] },
-          { name: "턱관절장애(TMD)·저작근 통증", fallback: "nsaid", drugs: ["에페리손(뮤렉스)", "사이클로벤자프린", "나프록센", "디아제팜"] },
-          { name: "재발성 아프타성 구내염·구강칸디다증", fallback: "steroid", drugs: ["트리암시놀론구강연고(오라메디)", "덱사메타손연고", "니스타틴현탁액"] },
-          { name: "골다공증약 복용 환자의 발치(MRONJ) 점검", fallback: "osteo", drugs: ["알렌드로네이트(포사맥스)", "리세드로네이트", "이반드로네이트", "데노수맙(프롤리아)"] },
-          { name: "항혈전제 복용 환자의 치과 출혈 점검", fallback: "antiplatelet", drugs: ["아스피린", "클로피도그렐", "와파린", "리바록사반", "트라넥삼산"] },
-          { name: "구강작열감증후군·삼차신경 이상감각", fallback: "neuro_psych", drugs: ["클로나제팜", "가바펜틴", "알파리포산"] }
-        ]
-      },
-      {
-        id: "er",
-        name: "24. 응급의학과·외상",
-        diseases: [
-          { name: "급성 흉통·급성관상동맥증후군 응급처치", fallback: "thrombolytic", drugs: ["알테플라제(액티라제)", "테넥테플라제", "아스피린", "티카그렐러", "니트로글리세린"] },
-          { name: "급성 허혈성 뇌졸중 초급성기", fallback: "thrombolytic", drugs: ["알테플라제(액티라제)", "아스피린", "클로피도그렐"] },
-          { name: "아나필락시스·중증 알레르기 쇼크", fallback: "steroid", drugs: ["에피네프린", "메틸프레드니솔론", "클로르페니라민(페니라민)", "파모티딘"] },
-          { name: "다발성 외상·골절·열상 급성 통증", fallback: "nsaid", drugs: ["케토롤락(타라신)", "트라마돌", "아세트아미노펜", "세파졸린"] },
-          { name: "급성 상부 위장관 출혈", fallback: "gi_acid", drugs: ["판토프라졸", "에소메프라졸", "트라넥삼산"] },
-          { name: "약물 과다복용·중독 초기 해독 평가", fallback: "analgesic", drugs: ["아세틸시스테인(아세트아미노펜 해독)", "플루마제닐", "날록손"] },
-          { name: "패혈증·중증 감염 초기 항생요법", fallback: "antibiotic_broad", drugs: ["세프트리악손", "피페라실린·타조박탐", "레보플록사신", "메트로니다졸"] },
-          { name: "급성 천식 발작·호흡곤란", fallback: "resp_allergy", drugs: ["살부타몰(벤토린)", "이프라트로피움(아트로벤트)", "메틸프레드니솔론"] }
-        ]
-      }
+    // 진료과별 대표 처방약 목록
+    const DEPTS = [
+      { id: "cardio", name: "순환기·심장내과", meds: ["아스피린", "클로피도그렐", "리바록사반", "로사르탄", "암로디핀", "아토르바스타틴", "푸로세미드"] },
+      { id: "endo", name: "내분비(당뇨·갑상선)", meds: ["메트포르민", "글리메피리드", "엠파글리플로진", "레보티록신"] },
+      { id: "gi", name: "소화기내과", meds: ["에소메프라졸", "오메프라졸", "판토프라졸", "파모티딘", "레바미피드"] },
+      { id: "ortho", name: "정형외과·통증의학과", meds: ["이부프로펜", "나프록센", "세레콕시브", "록소프로펜", "아세트아미노펜", "트라마돌", "프레가발린"] },
+      { id: "psych", name: "정신건강의학과·신경과", meds: ["졸피뎀", "알프라졸람", "에스시탈로프람", "둘록세틴", "프레가발린"] },
+      { id: "ent", name: "이비인후과·호흡기", meds: ["아목시실린", "레보플록사신", "세티리진", "펙소페나딘", "몬테루카스트", "프레드니솔론"] },
+      { id: "derm", name: "피부과·비뇨기과", meds: ["이소트레티노인", "독시사이클린", "세티리진", "탐술로신", "피나스테리드"] }
     ];
 
-    // =========================================================================
-    // 2. 22개 약리 계열 데이터베이스 (키워드, 기본위험도, 추가주의질병, 금기규칙)
-    // =========================================================================
-    const DRUG_CLASSES = {
-      thrombolytic: {
-        id: "thrombolytic",
-        name: "혈전용해제 계열 (t-PA 등)",
-        mechanism: "피브린(섬유소)을 직접 분해하여 급성 혈전을 용해시키는 강력한 응급 혈전용해 기전",
-        keywords: ["알테플라제", "액티라제", "테넥테플라제", "유로키나제"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "두개내 출혈(출혈성 뇌졸중)", base: 34, ctx: { htn: 16, cvd: 18, anticoag_med: 20, elder_smoke_alc: 14 }, lab: { lab_plt: 20 }, phys: { phys_elder75: 14, phys_lowwt: 10 }, advice: "투여 후 24~48시간 동안 의식 저하·심한 두통·신경학적 변화를 집중 관찰하세요." },
-          { name: "상·하부 위장관 및 천자부위 출혈", base: 32, ctx: { gi_bleed: 20, anticoag_med: 18, nsaid_steroid_med: 16 }, lab: { lab_plt: 18 }, phys: { phys_lowwt: 8 }, advice: "흑색변, 토혈, 잇몸·주사부위 지속 출혈 여부를 면밀히 살피세요." }
-        ],
-        contras: [
-          { title: "항응고제·항혈소판제·NSAIDs 병용 출혈 위험", drugs: "와파린, 리바록사반(자렐토), 아픽사반(엘리퀴스), 아스피린, 클로피도그렐, 이부프로펜", base: 58, ctx: ["anticoag_med", "gi_bleed", "cvd"], conflictClasses: ["anticoagulant", "antiplatelet", "nsaid"], lab: ["lab_plt"], pregOnly: false, note: "치명적 출혈 위험이 급증하므로 중복 항혈전·소염진통제 병용을 엄격히 피해야 합니다." }
-        ]
-      },
-      antiplatelet: {
-        id: "antiplatelet",
-        name: "항혈소판제 계열",
-        mechanism: "COX-1 또는 P2Y12 수용체 억제를 통해 혈소판 응집과 동맥 혈전 형성을 차단",
-        keywords: ["아스피린", "아스피린프로텍트", "클로피도그렐", "플라빅스", "티카그렐러", "브릴린타", "프라수그렐", "에피언트", "실로스타졸", "프레탈", "트리플루살", "베라프로스트", "리마프로스트", "오팔몬"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "미란성 위염·소화성 궤양 및 위장관 출혈", base: 28, ctx: { gi_bleed: 18, anticoag_med: 18, nsaid_steroid_med: 18, elder_smoke_alc: 12 }, lab: { lab_plt: 16 }, phys: { phys_elder65: 8, phys_elder75: 12, phys_lowwt: 8 }, advice: "속쓰림·상복부 통증·흑색변 발생 시 즉시 진료받으시고, 시술·발치 전 복용 사실을 반드시 알리세요." },
-          { name: "피하출혈(멍)·코피 및 지혈 지연", base: 24, ctx: { anticoag_med: 16, liver: 12 }, lab: { lab_plt: 18, lab_liver: 10 }, phys: { phys_lowwt: 8 }, advice: "외상이나 치과 치료·내시경 조직검사 예정 시 임의 중단하지 말고 처방의와 중단 기간을 상의하세요." }
-        ],
-        contras: [
-          { title: "소염진통제(NSAIDs)·항응고제 동시 병용 충돌", drugs: "이부프로펜, 나프록센(낙센), 세레콕시브(세레브렉스), 와파린, 리바록사반(자렐토), 아픽사반(엘리퀴스)", base: 46, ctx: ["gi_bleed", "anticoag_med", "nsaid_steroid_med"], conflictClasses: ["nsaid", "anticoagulant", "steroid"], lab: ["lab_plt"], pregOnly: false, note: "위장관 출혈 및 전신 출혈 위험이 중첩 상승합니다." },
-          { title: "클로피도그렐 활성 저해 위산억제제 주의", drugs: "오메프라졸, 에소메프라졸(넥시움)", base: 34, ctx: ["cvd"], conflictClasses: ["gi_acid"], lab: [], pregOnly: false, note: "CYP2C19 억제로 클로피도그렐의 항혈소판 효과가 감소할 수 있어 판토프라졸·라베프라졸 등으로 조정이 권장됩니다." }
-        ]
-      },
-      anticoagulant: {
-        id: "anticoagulant",
-        name: "항응고제 계열 (DOAC · 와파린)",
-        mechanism: "혈액 응고인자 Xa, IIa(트롬빈) 또는 비타민K 의존성 응고인자 합성을 억제",
-        keywords: ["아픽사반", "엘리퀴스", "리바록사반", "자렐토", "에독사반", "릭시아나", "다비가트란", "프라닥사", "와파린"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "주요 장기·위장관 및 두개내 출혈", base: 30, ctx: { gi_bleed: 18, anticoag_med: 18, nsaid_steroid_med: 16, ckd: 14, htn: 12 }, lab: { lab_plt: 18, lab_renal: 14 }, phys: { phys_elder75: 12, phys_lowwt: 10 }, advice: "정해진 시간에 정확히 복용하고, 소염진통제·은행엽엑스 등 출혈 조장 성분의 임의 추가 복용을 피하세요." },
-          { name: "신기능 저하 시 약물 축적성 출혈 독성", base: 24, ctx: { ckd: 18, elder_smoke_alc: 12 }, lab: { lab_renal: 18 }, phys: { phys_elder65: 8, phys_elder75: 12 }, advice: "DOAC 계열은 신장 배설 비중이 높으므로 정기적인 크레아티닌·eGFR 추적이 중요합니다." }
-        ],
-        contras: [
-          { title: "항혈소판제·NSAIDs·항진균제 병용 위험", drugs: "아스피린, 클로피도그렐, 이부프로펜, 나프록센, 이트라코나졸, 케토코나졸", base: 50, ctx: ["gi_bleed", "anticoag_med", "ckd"], conflictClasses: ["antiplatelet", "nsaid", "antibiotic_broad"], lab: ["lab_plt", "lab_renal"], pregOnly: false, note: "혈중 농도 상승 또는 지혈 기전 이중 차단으로 출혈 위험이 급격히 증가합니다." },
-          { title: "임신·가임기 와파린·경구항응고제 최기형성 금기", drugs: "와파린, 리바록사반, 아픽사반, 에독사반", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 중 태아 기형 및 태아 출혈 위험으로 금기이며 임신 확인 시 즉시 저분자량헤파린 전환 상담이 필요합니다." }
-        ]
-      },
-      nsaid: {
-        id: "nsaid",
-        name: "비스테로이드성 소염진통제(NSAIDs) 계열",
-        mechanism: "COX-1/COX-2 억제로 프로스타글란딘 합성을 차단하여 염증·통증을 완화하나 위점막 및 신장 혈류를 감소시킴",
-        keywords: ["이부프로펜", "애드빌", "덱시부프로펜", "맥시부펜", "나프록센", "낙센", "세레콕시브", "세레브렉스", "록소프로펜", "록소닌", "아세클로페낙", "에어탈", "멜록시캄", "모빅", "디클로페낙", "케토롤락", "타라신", "메페남산", "폰탈", "폴마콕시브", "아셀렉스", "에토리콕시브", "알콕시아", "브롬페낙"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "위장관 미란·소화성 궤양 및 상부 위장관 출혈", base: 26, ctx: { gi_bleed: 18, anticoag_med: 18, nsaid_steroid_med: 18, elder_smoke_alc: 13 }, lab: { lab_plt: 14 }, phys: { phys_elder65: 8, phys_elder75: 12, phys_lowwt: 7 }, advice: "식후 충분한 물과 함께 복용하고, 위궤양 병력이나 항혈전제 복용 시 위장보호제 병용을 확인하세요." },
-          { name: "급성 신손상(AKI) 및 체액 저류·고혈압 악화", base: 24, ctx: { ckd: 18, htn: 14, arr_hf: 16, dm: 12 }, lab: { lab_renal: 18, lab_elec: 12 }, phys: { phys_elder65: 8, phys_elder75: 12 }, advice: "탈수 상태에서의 복용을 피하고 부종이나 소변량 감소 시 복용을 중단하고 진료받으세요." }
-        ],
-        contras: [
-          { title: "항혈전제·전신 스테로이드·혈압약(ARB/이뇨제) 병용 위험", drugs: "아스피린, 와파린, 프레드니솔론, 로사르탄+히드로클로로티아지드(트리플 왬미)", base: 44, ctx: ["gi_bleed", "ckd", "htn", "anticoag_med", "nsaid_steroid_med"], conflictClasses: ["antiplatelet", "anticoagulant", "steroid", "arb_ace", "diuretic"], lab: ["lab_renal", "lab_plt"], pregOnly: false, note: "위장관 출혈 및 혈압약+이뇨제+NSAIDs 동시 투여 시 급성 신손상 위험이 크게 높아집니다." },
-          { title: "임신 후반기(20주 이후) NSAIDs 태아 신기능·동맥관 주의", drugs: "이부프로펜, 나프록센, 록소프로펜, 세레콕시브", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 20주 이후 태아 양수과소증 및 동맥관 조기폐쇄 위험이 있어 전문의 상담이 필수입니다." }
-        ]
-      },
-      analgesic: {
-        id: "analgesic",
-        name: "해열진통제 계열 (아세트아미노펜)",
-        mechanism: "중추신경계 프로스타글란딘 합성 및 통증 신호 조절을 통해 해열·진통 작용 수행",
-        keywords: ["아세트아미노펜", "타이레놀", "챔프빨강", "써스펜", "트라마돌·아세트아미노펜", "울트라셋"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "약물 유발성 급성 간손상(간독성)", base: 18, ctx: { liver: 18, elder_smoke_alc: 15 }, lab: { lab_liver: 18 }, phys: { phys_lowwt: 10 }, advice: "종합감기약·진통제에 동일 성분이 중복 포함되는 경우가 많으므로 하루 최대 4,000mg(간질환·음주 시 2,000mg 이하)을 넘지 마세요." }
-        ],
-        contras: [
-          { title: "음주 및 간질환 동반 시 중증 간독성 주의", drugs: "알코올(음주), 복합감기약 내 아세트아미노펜 중복", base: 36, ctx: ["liver", "elder_smoke_alc"], conflictClasses: ["lipid"], lab: ["lab_liver"], pregOnly: false, note: "만성 음주 또는 간수치 상승 상태에서 과량 복용 시 급성 간부전 위험이 있습니다." }
-        ]
-      },
-      steroid: {
-        id: "steroid",
-        name: "전신·국소 스테로이드 및 면역조절제 계열",
-        mechanism: "강력한 항염증 및 면역억제 작용을 통해 자가면역·알레르기·중증 염증 반응을 조절",
-        keywords: ["프레드니솔론", "소론도", "메틸프레드니솔론", "메드롤", "덱사메타손", "히드로코르티손", "부데소니드", "사이클로스포린", "산디문", "타크로리무스", "프로토픽", "메토트렉세이트", "아자티오프린", "미코페놀레이트", "셀셉트", "바리시티닙", "올루미언트", "유파다시티닙", "린버크", "히드록시클로로퀸", "옥시크로린", "메살라진", "아사콜"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "스테로이드 유발 고혈당 및 당뇨 악화", base: 24, ctx: { dm: 18, nsaid_steroid_med: 14 }, lab: { lab_glucose: 18 }, phys: { phys_obese: 10, phys_elder65: 8 }, advice: "당뇨병 환자는 복용 기간 중 식후 혈당 상승을 면밀히 모니터링하세요." },
-          { name: "위장관 점막 손상·골다공증 및 기회감염 취약성", base: 22, ctx: { gi_bleed: 16, osteoporosis: 18, nsaid_steroid_med: 16 }, lab: { lab_elec: 10 }, phys: { phys_elder65: 10, phys_elder75: 12 }, advice: "장기 복용 시 임의로 갑자기 중단하면 부신위기가 올 수 있으므로 반드시 감량 스케줄을 따르세요." }
-        ],
-        contras: [
-          { title: "NSAIDs·항혈전제 병용 위장관 궤양·출혈 상승", drugs: "이부프로펜, 나프록센, 아스피린, 세레콕시브", base: 42, ctx: ["gi_bleed", "dm", "osteoporosis", "nsaid_steroid_med"], conflictClasses: ["nsaid", "antiplatelet"], lab: ["lab_glucose"], pregOnly: false, note: "위장관 천공·출혈 위험이 상승하므로 위장보호제 병용 여부를 확인하세요." },
-          { title: "임신·가임기 면역억제제(MTX·미코페놀레이트) 절대 금기", drugs: "메토트렉세이트(MTX), 미코페놀레이트(셀셉트), 레플루노미드", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 중 태아 기형 및 유산 위험이 매우 높으므로 가임기 여성은 엄격한 피임과 전문의 상담이 필수입니다." }
-        ]
-      },
-      gi_acid: {
-        id: "gi_acid",
-        name: "위산분비억제제(PPI·P-CAB)·위장운동조절제 계열",
-        mechanism: "프로톤펌프·칼륨경쟁적 위산분비 억제 및 위장관 평활근 운동·점막 보호 조절",
-        keywords: ["에소메프라졸", "넥시움", "오메프라졸", "라베프라졸", "파리에트", "판토프라졸", "판토록", "란소프라졸", "란스톤", "테고프라잔", "케이캡", "펙수프라잔", "펙수클루", "파모티딘", "가스터", "레바미피드", "무코스타", "모사프리드", "가스모틴", "이토프리드", "가나톤", "트리메부틴", "포리부틴", "우르소데옥시콜산", "우루사", "실리마린", "레가론", "알긴산나트륨", "개비스콘", "스멕타이트", "로페라미드", "메베베린", "판크레아틴", "디오스민", "치센", "도베실산칼슘", "엔테론", "황산제일철", "엽산"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "장기 위산 억제 시 저마그네슘혈증·비타민B12/칼슘 흡수 저하", base: 14, ctx: { osteoporosis: 14, ckd: 12, elder_smoke_alc: 10 }, lab: { lab_elec: 14 }, phys: { phys_elder65: 8, phys_elder75: 10 }, advice: "수개월 이상 장기 복용 시 골밀도 및 전해질·영양 상태를 점검하세요." }
-        ],
-        contras: [
-          { title: "항진균제·철분제 흡수 저하 및 항혈소판제 대사 간섭", drugs: "이트라코나졸, 철분제, 클로피도그렐(오메프라졸 병용 시)", base: 30, ctx: ["osteoporosis"], conflictClasses: ["antiplatelet", "antibiotic_broad"], lab: ["lab_elec"], pregOnly: false, note: "위내 산도 변화로 일부 약물의 흡수가 줄거나 간 대사 효소 간섭이 생길 수 있습니다." }
-        ]
-      },
-      antidiabetic: {
-        id: "antidiabetic",
-        name: "경구 혈당강하제 계열 (메트포르민 · 설폰요소제 · DPP-4억제제)",
-        mechanism: "간 포도당 신생 억제, 인슐린 분비 촉진 및 인크레틴 분해 억제를 통해 혈당 조절",
-        keywords: ["메트포르민", "글루코파지", "글리메피리드", "아마릴", "글리클라지드", "디아미크롱", "시타글립틴", "자누비아", "리나글립틴", "트라젠타", "빌다글립틴", "가브스", "제미글립틴", "제미글로", "피오글리타존", "액토스", "인슐린글라진", "란투스", "인슐린아스파트", "노보래피드"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "저혈당증(식은땀·손떨림·어지럼)", base: 22, ctx: { dm: 14, ckd: 16, elder_smoke_alc: 14 }, lab: { lab_renal: 14 }, phys: { phys_elder65: 10, phys_elder75: 14, phys_lowwt: 10 }, advice: "식사를 거르거나 과도한 운동·음주 시 저혈당 위험이 커지므로 사탕·포도당을 휴대하세요." },
-          { name: "신기능 저하·조영제 투여 시 메트포르민 유산산증", base: 20, ctx: { ckd: 20, arr_hf: 14, liver: 14 }, lab: { lab_renal: 20, lab_liver: 12 }, phys: { phys_elder75: 10 }, advice: "CT·혈관조영술 등 요오드화 조영제 검사 전후에는 메트포르민 일시 중단 여부를 반드시 확인하세요." }
-        ],
-        contras: [
-          { title: "조영제 검사 및 신기능 저하·과음 병용 주의", drugs: "요오드화 조영제, 알코올(음주), 고용량 이뇨제", base: 42, ctx: ["ckd", "dm", "elder_smoke_alc"], conflictClasses: ["diuretic"], lab: ["lab_renal"], pregOnly: false, note: "신장 배설 지연 시 유산산증이나 중증 저혈당 위험이 상승합니다." }
-        ]
-      },
-      sglt2: {
-        id: "sglt2",
-        name: "SGLT2 억제제 계열 (당뇨 · 심부전 · 만성콩팥병)",
-        mechanism: "신장 근위세뇨관에서 포도당과 나트륨의 재흡수를 억제하여 소변으로 배출",
-        keywords: ["엠파글리플로진", "자디앙", "다파글리플로진", "포시가", "이프라글리플로진", "슈글렛", "에르투글리플로진", "스테글라트로"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "비뇨생식기 진균·세균 감염 및 탈수·기립성 저혈압", base: 22, ctx: { dm: 14, ckd: 14, bph: 12 }, lab: { lab_renal: 12, lab_elec: 12 }, phys: { phys_elder65: 10, phys_elder75: 14, phys_lowwt: 8 }, advice: "평소 수분을 충분히 섭취하고, 배뇨통·가려움이나 심한 구토·설사 시 복용을 상의하세요." },
-          { name: "정상혈당 케톤산증(euDKA) 주의", base: 16, ctx: { dm: 14, elder_smoke_alc: 12 }, lab: { lab_glucose: 10 }, phys: { phys_lowwt: 8 }, advice: "금식·수술 전이나 극단적 저탄수화물 식이·과음 시 케톤산증 위험이 있으므로 수술 전 중단 안내를 확인하세요." }
-        ],
-        contras: [
-          { title: "루프 이뇨제 병용 시 과도한 체액 고갈·저혈압 주의", drugs: "푸로세미드(라식스), 토르세미드", base: 36, ctx: ["ckd", "htn"], conflictClasses: ["diuretic"], lab: ["lab_renal", "lab_elec"], pregOnly: false, note: "이뇨 작용이 중첩되어 탈수 및 신전성 신기능 저하가 발생할 수 있습니다." }
-        ]
-      },
-      glp1: {
-        id: "glp1",
-        name: "GLP-1 수용체 작용제·비만치료제 계열",
-        mechanism: "위 배출 지연, 포만감 증진 및 포도당 의존성 인슐린 분비 촉진",
-        keywords: ["세마글루티드", "위고비", "오젬픽", "리라글루티드", "삭센다", "빅토자", "둘라글루티드", "트루리시티", "티르제파타이드", "마운자로", "올리스타트", "제니칼"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "오심·구토·위배출 지연 및 담낭염·급성 췌장염 주의", base: 22, ctx: { gi_bleed: 12, liver: 12 }, lab: { lab_liver: 10 }, phys: { phys_obese: 8 }, advice: "심한 상복부 통증이 등 쪽으로 뻗치거나 구토가 지속되면 즉시 투여를 중단하고 진료받으세요." }
-        ],
-        contras: [
-          { title: "설폰요소제·인슐린 병용 저혈당 및 전신마취 흡인 주의", drugs: "글리메피리드(아마릴), 인슐린제제", base: 36, ctx: ["dm"], conflictClasses: ["antidiabetic"], lab: [], pregOnly: false, note: "위 배출 지연으로 내시경·전신마취 전 금식 시간 조정이 필요할 수 있습니다." },
-          { title: "임신·가임기 비만치료제·GLP-1 작용제 사용 금기", drugs: "세마글루티드(위고비), 리라글루티드(삭센다), 티르제파타이드", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 계획 최소 2개월 전 중단이 권장되며 임신 중 사용은 금기입니다." }
-        ]
-      },
-      lipid: {
-        id: "lipid",
-        name: "지질조절제 계열 (스타틴 · 피브레이트 · 에제티미브)",
-        mechanism: "간 내 HMG-CoA 환원효소 억제, PPAR-알파 활성화 또는 소장 콜레스테롤 흡수 차단",
-        keywords: ["아토르바스타틴", "리피토", "로수바스타틴", "크레스토", "피타바스타틴", "리바로", "심바스타틴", "조코", "프라바스타틴", "메바로친", "에제티미브", "이지트롤", "로수젯", "페노피브레이트", "리판틸"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "간효소(AST·ALT) 상승 및 스타틴 연관 근육병증·횡문근융해증", base: 20, ctx: { liver: 18, dyslip: 12, ckd: 14, thyroid: 12, elder_smoke_alc: 14 }, lab: { lab_liver: 18, lab_renal: 12 }, phys: { phys_elder65: 8, phys_elder75: 12, phys_lowwt: 8 }, advice: "원인 모를 근육통·근력 저하·콜라색 소변이 나타나면 즉시 혈액검사(CK·간수치)를 확인하세요." }
-        ],
-        contras: [
-          { title: "피브레이트·마크로라이드 항생제·아졸계 항진균제 병용 근육독성", drugs: "페노피브레이트(리판틸), 젬피브로질, 클래리트로마이신, 이트라코나졸", base: 44, ctx: ["liver", "ckd", "elder_smoke_alc"], conflictClasses: ["antibiotic_broad"], lab: ["lab_liver", "lab_renal"], pregOnly: false, note: "스타틴 혈중 농도 급상승으로 횡문근융해증 위험이 증가합니다." },
-          { title: "임신·가임기 스타틴 계열 절대 금기", drugs: "아토르바스타틴, 로수바스타틴, 피타바스타틴, 심바스타틴", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 중 태아 콜레스테롤 합성 저해로 기형 위험이 있어 임신·수유 중 금기입니다." }
-        ]
-      },
-      arb_ace: {
-        id: "arb_ace",
-        name: "혈압약 - ARB / ACE 억제제 계열",
-        mechanism: "안지오텐신 II 수용체 차단 또는 전환효소 억제로 혈관을 확장하고 신장 사구체 압력을 낮춤",
-        keywords: ["로사르탄", "코자", "발사르탄", "디오반", "텔미사르탄", "미카르디스", "트윈스타", "이르베사르탄", "아프로벨", "올메사르탄", "올메텍", "칸데사르탄", "아타칸", "피마사르탄", "카나브", "사쿠비트릴·발사르탄", "엔트레스토", "페린도프릴", "아서틸", "라미프릴", "트리테이스"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "고칼륨혈증 및 초기 크레아티닌 상승", base: 22, ctx: { ckd: 18, htn: 12, dm: 12, nsaid_steroid_med: 16 }, lab: { lab_elec: 20, lab_renal: 16 }, phys: { phys_elder65: 8, phys_elder75: 10 }, advice: "칼륨 보충제나 저염식 소금(염화칼륨) 과다 섭취를 피하고 정기적으로 전해질·신기능을 확인하세요." },
-          { name: "기립성 저혈압·어지럼 (ACE억제제 시 마른기침)", base: 18, ctx: { htn: 12, arr_hf: 12 }, lab: { lab_elec: 10 }, phys: { phys_lowbp: 14, phys_elder65: 8, phys_lowwt: 8 }, advice: "아침 기상 시 천천히 일어나시고, 원인 없는 마른기침이 지속되면 ARB 계열로 변경을 상의하세요." }
-        ],
-        contras: [
-          { title: "칼륨보존 이뇨제·칼륨제·NSAIDs 병용 고칼륨·신부전 위험", drugs: "스피로놀락톤(알닥톤), 칼륨보충제, 이부프로펜, 나프록센", base: 44, ctx: ["ckd", "htn", "nsaid_steroid_med"], conflictClasses: ["diuretic", "nsaid"], lab: ["lab_elec", "lab_renal"], pregOnly: false, note: "심각한 고칼륨혈증(부정맥 유발) 및 급성 신기능 악화 위험이 상승합니다." },
-          { title: "임신·가임기 ARB / ACE 억제제 태아 독성 절대 금기", drugs: "로사르탄, 발사르탄, 텔미사르탄, 올메사르탄, 라미프릴, 페린도프릴", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 중 태아 신부전·폐형성부전·두개골 기형을 유발하므로 임신 확인 시 즉시 중단하고 대체약으로 전환해야 합니다." }
-        ]
-      },
-      ccb_bb: {
-        id: "ccb_bb",
-        name: "혈압·심장약 - 칼슘채널차단제(CCB) · 베타차단제 계열",
-        mechanism: "혈관 평활근 칼슘 유입 차단 또는 교감신경 베타수용체 차단을 통해 혈압과 심박수를 낮춤",
-        keywords: ["암로디핀", "노바스크", "니페디핀", "아달라트", "레르카니디핀", "자니딥", "베라파밀", "딜티아젬", "헤르벤", "니모디핀", "니모톱", "비스프로롤롤", "콩코르", "카르베딜롤", "딜라트렌", "프로프라놀롤", "인데놀", "메토프롤롤", "네비볼롤", "네비스톨", "티몰롤", "티모프틱"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "말초 부종·안면홍조(CCB) 또는 서맥·기립성 저혈압", base: 20, ctx: { htn: 12, arr_hf: 16, cvd: 12 }, lab: { lab_elec: 10 }, phys: { phys_lowbp: 16, phys_elder65: 8, phys_elder75: 12, phys_lowwt: 8 }, advice: "발목 부종이나 맥박이 분당 50회 이하로 느려지면서 어지러우면 용량 조정을 상담하세요." },
-          { name: "비선택적 베타차단제 시 기관지 수축(천식·COPD 악화)", base: 18, ctx: { resp_copd: 20 }, lab: {}, phys: {}, advice: "천식이나 만성기관지염 병력이 있는 경우 프로프라놀롤·티몰롤(점안액 포함) 사용 시 호흡곤란 여부를 살피세요." }
-        ],
-        contras: [
-          { title: "베타차단제 + 비디히드로피리딘 CCB(베라파밀·딜티아젬) 서맥 충돌", drugs: "베라파밀, 딜티아젬(헤르벤) + 비스프로롤롤, 카르베딜롤, 프로프라놀롤", base: 46, ctx: ["arr_hf", "cvd"], conflictClasses: [], lab: [], pregOnly: false, note: "방실전도차단 및 중증 서맥·저혈압이 발생할 수 있습니다." }
-        ]
-      },
-      diuretic: {
-        id: "diuretic",
-        name: "이뇨제 계열 (루프 · 티아지드 · 칼륨보존 이뇨제)",
-        mechanism: "신장 세뇨관에서 나트륨과 수분 재흡수를 억제하여 체액량과 혈압을 감소시킴",
-        keywords: ["푸로세미드", "라식스", "토르세미드", "히드로클로로티아지드", "인다파미드", "후루덱스", "클로르탈리돈", "스피로놀락톤", "알닥톤", "아세타졸아미드", "다이아막스", "톨밥탄", "삼스카"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "전해질 불균형(저칼륨·고칼륨·저나트륨혈증) 및 탈수", base: 24, ctx: { ckd: 16, arr_hf: 16, htn: 12, elder_smoke_alc: 12 }, lab: { lab_elec: 20, lab_renal: 14 }, phys: { phys_lowbp: 14, phys_elder65: 10, phys_elder75: 14, phys_lowwt: 10 }, advice: "어지럼, 근육경련, 극심한 갈증이 나타나면 탈수 및 전해질 검사를 확인하세요." },
-          { name: "티아지드·루프 이뇨제 연관 고요산혈증(통풍 유발)", base: 18, ctx: { gout: 18, dm: 10 }, lab: { lab_uric_tg: 16 }, phys: {}, advice: "통풍 병력이 있는 경우 엄지발가락 등 관절 부종·통증 재발에 주의하세요." }
-        ],
-        contras: [
-          { title: "NSAIDs·리튬·디곡신 병용 전해질 이상 및 독성 증가", drugs: "이부프로펜, 나프록센, 리튬, 디곡신", base: 42, ctx: ["ckd", "arr_hf", "gout"], conflictClasses: ["nsaid", "arb_ace", "sglt2"], lab: ["lab_elec", "lab_renal"], pregOnly: false, note: "저칼륨혈증 유발 시 부정맥 위험이 높아지며 리튬 혈중 농도가 상승할 수 있습니다." }
-        ]
-      },
-      thyroid: {
-        id: "thyroid",
-        name: "갑상선호르몬제 · 항갑상선제 계열",
-        mechanism: "갑상선 호르몬(T4) 보충 또는 갑상선 퍼옥시다아제 억제를 통한 호르몬 합성 조절",
-        keywords: ["레보티록신", "씬지로이드", "씬지록신", "메티마졸", "프로피티오우라실", "안티로이드"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "심계항진·부정맥 유발(과량 보충 시) 또는 무과립구증·간기능 이상(항갑상선제)", base: 20, ctx: { thyroid: 14, arr_hf: 16, liver: 16, osteoporosis: 12 }, lab: { lab_liver: 16 }, phys: { phys_elder65: 8, phys_lowwt: 8 }, advice: "레보티록신은 아침 공복에 물로만 드시고 철분제·칼슘제와 4시간 간격을 두세요. 항갑상선제 복용 중 고열·인후통 시 즉시 백혈구 수치를 확인하세요." }
-        ],
-        contras: [
-          { title: "철분제·칼슘제·위산억제제 동시 복용 시 흡수 저하", drugs: "황산제일철, 탄산칼슘, 수크랄페이트, PPI", base: 34, ctx: ["thyroid", "osteoporosis"], conflictClasses: ["gi_acid", "osteo"], lab: [], pregOnly: false, note: "최소 4시간 이상 복용 간격을 띄워야 갑상선호르몬 흡수율을 유지할 수 있습니다." },
-          { title: "임신 초기 항갑상선제(메티마졸 vs PTU) 선택 분기", drugs: "메티마졸(임신 1삼분기 주의)", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "임신 초기(1삼분기)에는 메티마졸 대신 프로피티오우라실(PTU) 전환을 전문의와 상의해야 합니다." }
-        ]
-      },
-      uro_hair: {
-        id: "uro_hair",
-        name: "전립선비대증 · 방광 · 탈모 치료제 계열",
-        mechanism: "전립선·방광경부 알파1 수용체 차단, 무스카린 수용체 조절 또는 5알파환원효소 억제",
-        keywords: ["탐술로신", "하루날디", "실로도신", "트루패스", "알푸조신", "자트랄", "피나스테리드", "프로페시아", "프로스카", "두타스테리드", "아보다트", "미녹시딜", "로게인", "솔리페나신", "베시케어", "미라베그론", "베타미가", "페소테로딘", "토비아즈", "타다라필", "시알리스", "실데나필", "비아그라", "데스모프레신", "미니린", "필로카르핀", "살라겐", "글리코피롤레이트", "시큐어"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "기립성 저혈압·어지럼(알파차단제) 및 급성 요폐·안압 상승(항콜린제)", base: 20, ctx: { bph: 14, glaucoma: 18, htn: 12 }, lab: {}, phys: { phys_lowbp: 16, phys_elder65: 10, phys_elder75: 14 }, advice: "폐쇄각 녹내장이나 심한 전립선비대증 환자는 항콜린성 방광약 복용 시 소변 막힘이나 눈 통증을 관찰하세요." }
-        ],
-        contras: [
-          { title: "질산염제제(협심증약) + PDE5억제제 중증 저혈압 금기", drugs: "니트로글리세린, 이소소르비드 + 타다라필(시알리스), 실데나필(비아그라)", base: 56, ctx: ["cvd", "htn"], conflictClasses: ["antiplatelet"], lab: [], pregOnly: false, note: "치명적인 혈압 급강하를 유발하므로 병용이 절대 금기입니다." },
-          { title: "임신·가임기 5알파환원효소억제제(탈모·전립선약) 최기형성 금기", drugs: "피나스테리드(프로페시아·프로스카), 두타스테리드(아보다트)", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "남아 태아 외부생식기 기형 위험으로 임신부·가임기 여성은 복용은 물론 부서진 정제 피부 접촉도 금기입니다." }
-        ]
-      },
-      retinoid_hormone: {
-        id: "retinoid_hormone",
-        name: "경구 레티노이드 · 여성호르몬 · 지혈제 계열",
-        mechanism: "피지선 위축·각화 조절, 에스트로겐/프로게스틴 수용체 조절 또는 섬유소 용해 억제",
-        keywords: ["이소트레티노인", "로아큐탄", "이소티논", "아시트레틴", "네오티가손", "트레티노인", "스티바A", "아다팔렌", "디페린", "트라넥삼산", "도란사민", "디에노게스트", "비잔", "야즈", "머시론", "페모스톤", "리비알", "티볼론", "듀아비브", "타목시펜", "놀바덱스", "아나스트로졸", "레트로졸"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "고중성지방혈증·간수치 상승(레티노이드) 및 정맥혈전색전증(호르몬·지혈제)", base: 24, ctx: { liver: 18, dyslip: 16, cvd: 16, elder_smoke_alc: 14 }, lab: { lab_liver: 18, lab_uric_tg: 18 }, phys: { phys_obese: 10 }, advice: "경구 레티노이드 복용 중에는 정기적인 간기능·중성지방 혈액검사를 받고, 한쪽 다리 부종·갑작스러운 호흡곤란 시 즉시 진료받으세요." }
-        ],
-        contras: [
-          { title: "테트라사이클린계 항생제 + 레티노이드 병용 두개내압 상승 금기", drugs: "독시사이클린, 미노사이클린 + 이소트레티노인(로아큐탄·이소티논)", base: 54, ctx: ["liver", "dyslip"], conflictClasses: ["antibiotic_broad"], lab: ["lab_liver"], pregOnly: false, note: "가성뇌종양(양성 두개내 고혈압) 유발 위험으로 여드름 치료 시 동시 병용이 금기입니다." },
-          { title: "임신·가임기 경구 레티노이드·호르몬제 절대 금기", drugs: "이소트레티노인(로아큐탄), 아시트레틴(네오티가손), 디에노게스트, 복합경구피임제", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "극심한 태아 기형 유발 약물이므로 복용 전후 엄격한 피임(아시트레틴은 중단 후 3년)과 임신 확인이 필수입니다." }
-        ]
-      },
-      antibiotic_broad: {
-        id: "antibiotic_broad",
-        name: "항생제 · 항균제 · 항진균제 계열",
-        mechanism: "세균 세포벽, 단백질 합성, DNA 자이라제 또는 진균 에르고스테롤 합성을 억제",
-        keywords: ["아목시실린", "아목시실린·클라불란산", "오구멘틴", "아모크라", "세파클러", "세파드록실", "세푸록심", "진나트", "세픽심", "슈프락스", "세프트리악손", "세파졸린", "피페라실린", "아지트로마이신", "지스로맥스", "클래리트로마이신", "시프로플록사신", "레보플록사신", "크라비트", "목시플록사신", "비가목스", "독시사이클린", "미노사이클린", "클린다마이신", "메트로니다졸", "후라시닐", "포스포마이신", "모누롤", "리팍시민", "노르믹스", "테르비나핀", "라미실", "이트라코나졸", "스포라녹스", "플루코나졸", "디푸루칸", "이소니아지드", "리팜피신"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "항생제 연관 설사·위장염 및 약물성 간·신장 부담", base: 20, ctx: { liver: 16, ckd: 16, gi_bleed: 12 }, lab: { lab_liver: 16, lab_renal: 16 }, phys: { phys_elder65: 8, phys_lactating: 10 }, advice: "처방된 일수를 임의로 중단하지 말고 끝까지 복용하되, 심한 수양성 설사·발진·황달 시 즉시 상담하세요." },
-          { name: "QT 간격 연장·힘줄염(퀴놀론·마크로라이드 계열)", base: 18, ctx: { arr_hf: 16, nsaid_steroid_med: 14 }, lab: { lab_elec: 14 }, phys: { phys_elder65: 10, phys_elder75: 14 }, advice: "시프로플록사신·레보플록사신 복용 중 아킬레스건 통증이나 두근거림이 있으면 즉시 알리세요." }
-        ],
-        contras: [
-          { title: "와파린·스타틴·레티노이드 병용 농도 상승 및 상호작용", drugs: "와파린, 아토르바스타틴, 이소트레티노인, 알코올(메트로니다졸 병용 시)", base: 42, ctx: ["liver", "ckd", "anticoag_med"], conflictClasses: ["anticoagulant", "lipid", "retinoid_hormone"], lab: ["lab_liver", "lab_plt"], pregOnly: false, note: "메트로니다졸 복용 중 음주 시 심한 구토·홍조(디설피람 반응)가 나타나며 아졸계·마크로라이드는 타 약물 혈중 농도를 높입니다." },
-          { title: "임신·가임기 테트라사이클린·퀴놀론계 항생제 주의", drugs: "독시사이클린, 미노사이클린, 시프로플록사신, 레보플록사신", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "태아 치아 변색·골격 및 연골 발달 영향 우려로 임신 중 사용을 피합니다." }
-        ]
-      },
-      resp_allergy: {
-        id: "resp_allergy",
-        name: "항히스타민제 · 진해거담제 · 천식/비염 조절제 계열",
-        mechanism: "히스타민 H1 수용체 차단, 류코트리엔 길항 또는 기관지 평활근 이완·객담 배출 촉진",
-        keywords: ["세티리진", "지르텍", "레보세티리진", "씨잘", "로라타딘", "클라리틴", "펙소페나딘", "알레그라", "베포타스틴", "타리온", "빌라스틴", "빌락텐", "클로르페니라민", "페니라민", "케토티펜", "올로파타딘", "몬테루카스트", "싱귤레어", "부데소니드·포르모테롤", "심비코트", "플루티카손", "세레타이드", "아바미스", "티오트로피움", "스피리바", "살부타몰", "벤토린", "아세틸시스테인", "뮤코미스트", "에르도스테인", "엘도스", "암브록솔", "레보드로프로피진", "코데인", "코푸시럽", "슈도에페드린"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "중추 진정(졸음)·구강건조 및 배뇨곤란·안압 주의(1세대 항히스타민·항콜린)", base: 18, ctx: { bph: 16, glaucoma: 16, elder_smoke_alc: 12 }, lab: {}, phys: { phys_elder65: 10, phys_elder75: 14, phys_lactating: 8 }, advice: "졸음을 유발할 수 있으므로 운전이나 위험한 기계 조작에 주의하고, 전립선비대증·녹내장 환자는 성분을 확인하세요." },
-          { name: "교감신경흥분제(슈도에페드린) 시 혈압·심박 상승", base: 16, ctx: { htn: 16, arr_hf: 16, thyroid: 12 }, lab: {}, phys: { phys_elder65: 8 }, advice: "코막힘약 포함 종합감기약 복용 시 혈압 상승이나 불면·두근거림을 살피세요." }
-        ],
-        contras: [
-          { title: "수면제·안정제·알코올 병용 과도한 진정 작용", drugs: "졸피뎀, 알프라졸람, 디아제팜, 알코올(음주)", base: 36, ctx: ["bph", "glaucoma", "elder_smoke_alc"], conflictClasses: ["neuro_psych"], lab: [], pregOnly: false, note: "중추신경 억제 효과가 겹쳐 낙상 및 인지 저하 위험이 커집니다." }
-        ]
-      },
-      neuro_psych: {
-        id: "neuro_psych",
-        name: "신경 · 정신 · 수면 · 근이완 · 마약성진통 조절제 계열",
-        mechanism: "세로토닌/노르에피네프린 재흡수 억제, GABA 수용체 조절, 칼슘채널 α2δ 결합 또는 골격근 이완",
-        keywords: ["에스시탈로프람", "렉사프로", "설트랄린", "졸로푸트", "플루옥세틴", "푸로작", "파록세틴", "세로자트", "둘록세틴", "심발타", "벤라팍신", "이팩사", "아미트리프틸린", "트라조돈", "트리티코", "부프로피온", "웰부트린", "알프라졸람", "자낙스", "로라제팜", "아티반", "디아제팜", "클로나제팜", "리보트릴", "졸피뎀", "스틸녹스", "에스조피클론", "루네스타", "멜라토닌", "서카딘", "프레가발린", "리리카", "가바펜틴", "뉴론틴", "카르바마제핀", "테그레톨", "레비티라세탐", "케프라", "발프로산", "데파킨", "토피라메이트", "토파맥스", "도네페질", "아리셉트", "에페리손", "뮤렉스", "티자니딘", "실다루드", "바클로펜", "사이클로벤자프린", "트라마돌", "옥시코돈", "펜타닐", "쿠에티아핀", "쎄로켈", "아리피프라졸", "리튬", "메틸페니데이트", "콘서타", "디멘히드리네이트", "베타히스틴"],
-        isTeratogenic: true,
-        diseases: [
-          { name: "졸음·어지럼·기립성 저혈압 및 노인 낙상 위험", base: 24, ctx: { elder_smoke_alc: 16, ckd: 14 }, lab: { lab_elec: 14, lab_renal: 12 }, phys: { phys_elder65: 12, phys_elder75: 16, phys_lowwt: 10, phys_lowbp: 12 }, advice: "복용 초기 및 증량 시 야간 화장실 이동 중 낙상에 각별히 주의하시고 운전을 삼가세요." },
-          { name: "SSRI/SNRI 연관 저나트륨혈증 및 위장관 출혈 경향", base: 18, ctx: { gi_bleed: 14, anticoag_med: 14 }, lab: { lab_elec: 18 }, phys: { phys_elder65: 10, phys_elder75: 14 }, advice: "고령자에서 이뇨제와 SSRI 병용 시 저나트륨혈증(혼돈·무기력) 발생 여부를 관찰하세요." }
-        ],
-        contras: [
-          { title: "중추신경억제제·오피오이드·알코올 중복 호흡억제 및 세로토닌 증후군", drugs: "졸피뎀, 알프라졸람, 트라마돌, 옥시코돈, 알코올(음주)", base: 48, ctx: ["elder_smoke_alc", "ckd", "resp_copd"], conflictClasses: ["resp_allergy", "analgesic"], lab: ["lab_elec", "lab_renal"], pregOnly: false, note: "수면제+안정제+마약성진통제+음주 중복 시 심각한 호흡억제와 과진정이 발생할 수 있습니다." },
-          { title: "임신·가임기 항뇌전증제(발프로산·토피라메이트·카르바마제핀) 기형 금기", drugs: "발프로산(데파킨), 토피라메이트(토파맥스), 카르바마제핀, 리튬, 파록세틴", base: 15, ctx: ["pregnancy"], conflictClasses: [], lab: [], pregOnly: true, note: "신경관결손 등 태아 기형 위험이 있으므로 임신 계획 시 사전 약제 변경 상담이 필수입니다." }
-        ]
-      },
-      osteo: {
-        id: "osteo",
-        name: "골다공증 치료제 계열 (비스포스포네이트 · SERM · RANKL억제제)",
-        mechanism: "파골세포의 골흡수를 억제하여 골밀도를 유지하고 골절 위험을 낮춤",
-        keywords: ["알렌드로네이트", "포사맥스", "리세드로네이트", "악토넬", "이반드로네이트", "본비바", "졸레드론산", "랄록시펜", "에비스타", "바제독시펜", "비비안트", "데노수맙", "프롤리아", "테리파라타이드", "포스테오", "콜레칼시페롤", "탄산칼슘"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "식도염·위장 자극(경구제) 및 저칼슘혈증·턱뼈괴사(MRONJ) 주의", base: 20, ctx: { gi_bleed: 16, ckd: 14, osteoporosis: 12 }, lab: { lab_renal: 14, lab_elec: 12 }, phys: { phys_elder65: 8 }, advice: "경구 비스포스포네이트는 아침 공복에 맹물 200mL 이상과 함께 삼키고 복용 후 30분간 눕지 마세요. 발치·임플란트 전 치과의사에게 복용 이력을 반드시 알리세요." }
-        ],
-        contras: [
-          { title: "NSAIDs 병용 식도·위장 점막 손상 및 침습적 치과시술 주의", drugs: "이부프로펜, 나프록센, 아스피린, 칼슘·철분제(동시 복용 시 흡수 저하)", base: 36, ctx: ["gi_bleed", "ckd"], conflictClasses: ["nsaid", "antiplatelet"], lab: ["lab_renal"], pregOnly: false, note: "위장 자극이 가중되며 칼슘·제산제와 동시에 삼키면 약효가 크게 떨어집니다." }
-        ]
-      },
-      gout: {
-        id: "gout",
-        name: "통풍 · 고요산혈증 치료제 계열",
-        mechanism: "잔틴산화효소 억제로 요산 생성을 줄이거나 백혈구 유주 억제로 급성 통풍 염증을 완화",
-        keywords: ["알로푸리놀", "자이로릭", "페북소스타트", "페브릭", "콜히친", "벤즈브로마론"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "중증 피부약물이상반응(SCARs·알로푸리놀) 및 콜히친 위장관·근육 독성", base: 22, ctx: { ckd: 18, liver: 16, gout: 12 }, lab: { lab_renal: 18, lab_liver: 16 }, phys: { phys_elder65: 8, phys_lowwt: 8 }, advice: "알로푸리놀 복용 후 발진·발열·점막 미란이 나타나면 즉시 복용을 중단하고 응급 진료받으세요." }
-        ],
-        contras: [
-          { title: "아자티오프린·마크로라이드·스타틴 병용 골수억제 및 콜히친 독성", drugs: "아자티오프린, 클래리트로마이신, 이트라코나졸, 사이클로스포린", base: 46, ctx: ["ckd", "liver"], conflictClasses: ["steroid", "antibiotic_broad"], lab: ["lab_renal", "lab_liver"], pregOnly: false, note: "알로푸리놀+아자티오프린 병용 시 심각한 백혈구 감소증이, 콜히친+클래리트로마이신 병용 시 치명적 독성이 발생할 수 있습니다." }
-        ]
-      },
-      antiviral_imm: {
-        id: "antiviral_imm",
-        name: "항바이러스제 계열 (코로나19 · 독감 · 대상포진 · B형간염)",
-        mechanism: "바이러스 중합효소·프로테아제 또는 뉴라미니다아제를 선택적으로 억제",
-        keywords: ["니르마트렐비르·리토나비르", "팍스로비드", "몰누피라비르", "라게브리오", "오셀타미비르", "타미플루", "발록사비르", "조플루자", "발라시클로버", "발트렉스", "팜시클로버", "팜비어", "아시클로버", "조비락스", "엔테카비르", "바라크루드", "테노포비르", "비리어드"],
-        isTeratogenic: false,
-        diseases: [
-          { name: "신장 배설 지연 시 중추신경계 부작용(발라시클로버) 및 CYP3A4 약물상호작용(팍스로비드)", base: 22, ctx: { ckd: 18, liver: 14, cvd: 14 }, lab: { lab_renal: 18, lab_liver: 14 }, phys: { phys_elder65: 10, phys_elder75: 14 }, advice: "신기능이 저하된 경우 항바이러스제 용량 조절이 필요하며, 팍스로비드는 기존 복용약과의 상호작용 확인이 필수입니다." }
-        ],
-        contras: [
-          { title: "팍스로비드(리토나비르) + 스타틴·항응고제·수면제·심장약 병용 금기", drugs: "심바스타틴, 아토르바스타틴, 리바록사반, 아픽사반, 트리아졸람, 실로스타졸, 아미오다론", base: 54, ctx: ["ckd", "cvd", "dyslip", "arr_hf"], conflictClasses: ["lipid", "anticoagulant", "antiplatelet", "neuro_psych", "ccb_bb"], lab: ["lab_renal", "lab_liver"], pregOnly: false, note: "강력한 CYP3A4 효소 억제로 병용 약물의 혈중 농도가 급증하여 심각한 부작용을 유발할 수 있습니다." }
-        ]
-      }
+    // 약리 계열 매칭 (상호작용 판별용)
+    const CLASSES = {
+      antiplatelet: { name: "항혈소판제", keys: ["아스피린", "클로피도그렐"] },
+      anticoag: { name: "항응고제", keys: ["리바록사반", "아픽사반", "와파린", "에독사반"] },
+      nsaid: { name: "소염진통제(NSAIDs)", keys: ["이부프로펜", "나프록센", "세레콕시브", "록소프로펜", "아세클로페낙", "디클로페낙"] },
+      steroid: { name: "스테로이드", keys: ["프레드니솔론", "메틸프레드니솔론", "덱사메타손"] },
+      arb: { name: "혈압약(ARB/ACEi)", keys: ["로사르탄", "발사르탄", "텔미사르탄", "라미프릴"] },
+      diuretic: { name: "이뇨제", keys: ["푸로세미드", "히드로클로로티아지드", "스피로놀락톤"] },
+      cns: { name: "중추신경·수면·진정제", keys: ["졸피뎀", "알프라졸람", "로라제팜", "트라마돌", "프레가발린"] },
+      antihist: { name: "항히스타민제", keys: ["세티리진", "레보세티리진", "클로르페니라민"] },
+      ppi_2c19: { name: "위산억제제(CYP2C19억제)", keys: ["오메프라졸", "에소메프라졸"] },
+      retinoid: { name: "레티노이드", keys: ["이소트레티노인", "아시트레틴"] },
+      tetra: { name: "테트라사이클린 항생제", keys: ["독시사이클린", "미노사이클린"] },
+      statin: { name: "고지혈증약(스타틴)", keys: ["아토르바스타틴", "로수바스타틴", "심바스타틴"] },
+      dm: { name: "당뇨병약", keys: ["메트포르민", "글리메피리드", "엠파글리플로진", "다파글리플로진"] },
+      thyroid: { name: "갑상선호르몬제", keys: ["레보티록신"] },
+      antibiotic: { name: "항생제", keys: ["아목시실린", "레보플록사신", "시프로플록사신", "독시사이클린"] }
     };
 
-    // =========================================================================
-    // 3. 18개 세부 기저질환 + 4개 영양제 항목 + 증상역추적 + 혈액/신체조건
-    // =========================================================================
-    const CONTEXT_CATEGORIES = [
-      {
-        title: "① 심장·혈관 지병",
-        items: [
-          { id: "htn", label: "고혈압" },
-          { id: "cvd", label: "협심증·심근경색·뇌졸중 병력" },
-          { id: "arr_hf", label: "부정맥·심부전" }
-        ]
-      },
-      {
-        title: "② 대사·내분비 지병",
-        items: [
-          { id: "dm", label: "당뇨병" },
-          { id: "dyslip", label: "고지혈증(이상지질혈증)" },
-          { id: "thyroid", label: "갑상선 질환" },
-          { id: "gout", label: "통풍·고요산혈증" }
-        ]
-      },
-      {
-        title: "③ 신장·간·소화기 지병",
-        items: [
-          { id: "ckd", label: "신장(콩팥) 기능 저하" },
-          { id: "liver", label: "간 질환(지방간·간염·간수치 상승)" },
-          { id: "gi_bleed", label: "위염·위궤양·위장출혈 병력" }
-        ]
-      },
-      {
-        title: "④ 호흡기·눈·비뇨기·뼈 지병",
-        items: [
-          { id: "resp_copd", label: "천식·만성기관지염(COPD)" },
-          { id: "glaucoma", label: "녹내장(안압 상승)" },
-          { id: "bph", label: "전립선비대증·배뇨장애" },
-          { id: "osteoporosis", label: "골다공증" }
-        ]
-      },
-      {
-        title: "⑤ 기존 복용약·특수 몸 상태",
-        items: [
-          { id: "anticoag_med", label: "혈전예방약(아스피린·항응고제) 복용 중" },
-          { id: "nsaid_steroid_med", label: "진통소염제·스테로이드 복용 중" },
-          { id: "pregnancy", label: "임신·가임기 가능성" },
-          { id: "elder_smoke_alc", label: "고령(60대 이상)·음주/흡연" }
-        ]
-      },
-      {
-        title: "⑥ 함께 복용 중인 대표 영양제·건강기능식품 (보조제 사각지대 점검)",
-        items: [
-          { id: "supp_bleed", label: "오메가3 · 은행엽엑스 · 비타민E (혈행·기억력)" },
-          { id: "supp_mineral", label: "칼슘 · 철분 · 마그네슘 · 종합비타민 (미네랄)" },
-          { id: "supp_liver_lipid", label: "홍국 · 밀크씨슬 · 고함량 비타민A (콜레스테롤·간)" },
-          { id: "supp_potassium_herb", label: "칼륨함유 영양제 · 세인트존스워트 · 루테인" }
-        ]
-      }
+    // 상호작용 규칙
+    const INTERACTION_RULES = [
+      { a: "nsaid", b: "antiplatelet", level: "danger", score: 78, title: "위장관 출혈·궤양 위험 급증", desc: "소염진통제(NSAIDs)와 항혈소판제를 함께 복용하면 위장관 출혈 및 지혈 지연 위험이 크게 높아집니다." },
+      { a: "nsaid", b: "anticoag", level: "danger", score: 85, title: "중증 출혈 위험(항응고제 + 소염진통제)", desc: "항응고제 복용 중 소염진통제 추가는 출혈 위험이 매우 크므로 아세트아미노펜 등 대체 진통제를 우선 상의하세요." },
+      { a: "nsaid", b: "steroid", level: "danger", score: 75, title: "위장관 궤양·천공 위험 상승", desc: "소염진통제와 스테로이드를 동시에 쓰면 위점막 손상 위험이 중첩됩니다." },
+      { a: "nsaid", b: "arb", level: "warn", score: 58, title: "신장 혈류 감소·혈압 상승 주의", desc: "소염진통제가 혈압약(ARB)의 효과를 떨어뜨리고 신장 부담을 높일 수 있습니다." },
+      { a: "nsaid", b: "diuretic", level: "warn", score: 62, title: "신기능 저하·체액 저류 주의", desc: "이뇨제와 소염진통제 병용 시 급성 신손상 부담이 커질 수 있습니다." },
+      { a: "antiplatelet", b: "ppi_2c19", level: "warn", score: 54, title: "항혈소판제(클로피도그렐) 약효 저하 가능", desc: "오메프라졸·에소메프라졸은 클로피도그렐 활성을 방해할 수 있어 판토프라졸 등 다른 위산억제제로 조정을 상담하세요." },
+      { a: "cns", b: "antihist", level: "warn", score: 60, title: "과도한 졸음·어지럼·낙상 위험 중첩", desc: "수면제·안정제·신경통약과 항히스타민제가 겹치면 진정 작용이 강해집니다." },
+      { a: "retinoid", b: "tetra", level: "danger", score: 88, title: "두개내압 상승(가성뇌종양) 금기 조합", desc: "이소트레티노인과 독시사이클린 등 테트라사이클린계 항생제는 동시 병용을 피해야 합니다." }
     ];
 
-    const SYMPTOM_RULES = [
-      { id: "sym_bleed", label: "원인 모를 멍 · 코피 · 잇몸출혈", classes: { thrombolytic: 92, anticoagulant: 85, antiplatelet: 78, nsaid: 52 }, supp: { supp_bleed: 45 }, advice: "지혈 지연 신호일 수 있습니다. 흑색변·어지럼이 동반되면 즉시 진료받으시고 시술·발치 전 반드시 복용력을 알리세요." },
-      { id: "sym_gi", label: "속쓰림 · 명치통증 · 메스꺼움", classes: { nsaid: 82, antiplatelet: 68, steroid: 64, antibiotic_broad: 55, osteo: 52, glp1: 58 }, supp: { supp_mineral: 35 }, advice: "식후 충분한 물과 함께 복용 중인지 확인하고, 검은 변이나 심한 복통이 동반되면 위장관 출혈 점검이 필요합니다." },
-      { id: "sym_cough", label: "원인 없는 마른기침 지속", classes: { arb_ace: 84, ccb_bb: 38 }, supp: {}, advice: "ACE 억제제 계열 혈압약 복용 시 특징적으로 나타날 수 있는 마른기침인지 처방의에게 ARB 계열 교체를 문의하세요." },
-      { id: "sym_edema", label: "발목 · 종아리 부종 (붓기)", classes: { ccb_bb: 82, nsaid: 62, steroid: 58, antidiabetic: 45 }, supp: {}, advice: "칼슘채널차단제(암로디핀 등) 말초 혈관 확장 부종이나 소염진통제의 체액 저류 영향일 수 있으므로 용량·병용 조정을 상담하세요." },
-      { id: "sym_muscle", label: "원인 모를 근육통 · 근력 저하 · 피로", classes: { lipid: 84, gout: 58, diuretic: 48, antiviral_imm: 45 }, supp: { supp_liver_lipid: 52 }, advice: "스타틴·홍국 성분 연관 근육병증 또는 전해질(칼륨) 저하 신호일 수 있으니 소변색 변화와 함께 혈액검사를 확인하세요." },
-      { id: "sym_dizzy", label: "어지럼 · 기립성 현기증 · 식은땀", classes: { antidiabetic: 78, arb_ace: 72, ccb_bb: 74, diuretic: 70, uro_hair: 68, neuro_psych: 66, sglt2: 60 }, supp: {}, advice: "저혈당(당뇨약) 또는 혈압·맥박 저하(혈압·전립선약) 가능성을 구분해야 하므로 혈당·혈압을 즉시 측정하고 천천히 일어나세요." },
-      { id: "sym_drowsy", label: "심한 졸음 · 멍함 · 입마름", classes: { neuro_psych: 86, resp_allergy: 76, uro_hair: 54 }, supp: {}, advice: "중추신경 진정 또는 항콜린 작용이 겹쳤을 가능성이 높으므로 운전·위험 작업을 피하고 복용 시간 조정을 상의하세요." },
-      { id: "sym_rash", label: "피부 발진 · 두드러기 · 가려움", classes: { antibiotic_broad: 80, gout: 78, nsaid: 68, neuro_psych: 55 }, supp: {}, advice: "알로푸리놀·항생제·항뇌전증제 복용 후 발진에 발열·입술·눈 점막 이상이 동반되면 중증 피부반응 가능성이 있으므로 즉시 진료받으세요." },
-      { id: "sym_urine", label: "소변 줄기 약화 · 잔뇨감 (소변 막힘)", classes: { uro_hair: 80, resp_allergy: 72, neuro_psych: 54 }, supp: {}, advice: "항콜린 성분(과민성방광약·1세대 감기약)이 방광 수축을 억제했을 수 있으니 전립선비대증·녹내장 환자는 즉시 확인하세요." },
-      { id: "sym_palp", label: "가슴 두근거림 · 맥박 불규칙", classes: { thyroid: 80, resp_allergy: 68, diuretic: 58, arb_ace: 52 }, supp: { supp_potassium_herb: 48 }, advice: "갑상선호르몬 과다, 교감신경흥분제(코막힘약), 또는 칼륨 전해질 변동 신호일 수 있으므로 맥박수와 심전도 확인을 권장합니다." }
+    const ADD_QUICK = [
+      "이부프로펜", "나프록센", "아세트아미노펜", "졸피뎀", "아목시실린",
+      "세티리진", "프레드니솔론", "에소메프라졸", "독시사이클린", "로사르탄"
     ];
 
-    const LAB_INDICATORS = [
-      { id: "lab_renal", label: "신기능 저하 (크레아티닌↑·eGFR↓)" },
-      { id: "lab_liver", label: "간기능 이상 (AST·ALT·빌리루빈↑)" },
-      { id: "lab_elec", label: "전해질 이상 (칼륨 K·나트륨 Na 변동)" },
-      { id: "lab_glucose", label: "혈당·당화혈색소(HbA1c) 상승" },
-      { id: "lab_plt", label: "혈소판 감소·출혈 경향 (PLT↓·INR↑)" },
-      { id: "lab_uric_tg", label: "요산·중성지방(TG) 상승" }
+    const SYMPTOMS = [
+      { id: "stomach", label: "속쓰림·메스꺼움·복통", urgent: false, cls: ["nsaid", "antiplatelet", "steroid", "antibiotic"], guide: "식후 복용 여부를 확인하고, 심한 복통이나 검은 변이 나오면 진료를 받으세요." },
+      { id: "bleed", label: "멍·코피·잇몸출혈", urgent: true, cls: ["antiplatelet", "anticoag", "nsaid"], guide: "지혈이 늦어지거나 출혈이 반복되면 임의 조절하지 마시고 즉시 진료받으세요." },
+      { id: "dizzy", label: "어지럼·기립성 현기증", urgent: false, cls: ["arb", "diuretic", "dm", "cns"], guide: "천천히 일어나시고 혈압·혈당 상태를 확인하세요." },
+      { id: "drowsy", label: "과도한 졸음·멍함", urgent: false, cls: ["cns", "antihist"], guide: "운전·기계 조작을 피하고 복용 시간이나 용량 조정을 상의하세요." },
+      { id: "rash", label: "두드러기·발진·가려움", urgent: true, cls: ["antibiotic", "nsaid"], guide: "열감, 숨참, 입술·눈가 부종이 동반되면 즉시 병원 진료를 받으세요." }
     ];
 
-    const PHYS_CONDITIONS = [
-      { id: "phys_lowwt", label: "저체중 (BMI 18.5 미만)" },
-      { id: "phys_obese", label: "비만 (BMI 30 이상)" },
-      { id: "phys_elder65", label: "고령 (65~74세)" },
-      { id: "phys_elder75", label: "초고령 (75세 이상)" },
-      { id: "phys_lactating", label: "수유 중" },
-      { id: "phys_lowbp", label: "평소 저혈압·서맥 경향" }
+    const CONDS = [
+      { id: "elder", label: "65세 이상" },
+      { id: "gi", label: "위장 약함·위궤양 병력" },
+      { id: "kidney", label: "신장·간 기능 주의" },
+      { id: "preg", label: "임신·수유 중" }
     ];
 
-    // =========================================================================
-    // 4. 상태 변수 및 초기화
-    // =========================================================================
     const state = {
-      deptId: "all",
-      diseaseIdx: 0,
-      selectedDrugs: [],
-      activeIndex: "ALL",
-      showAllDrugs: false,
-      selectedCtx: new Set(),
-      selectedLab: new Set(),
-      selectedPhys: new Set(),
-      selectedSymptom: null,
-      existingDrugs: [],
-      existingIndex: "ALL"
+      depts: new Set(["cardio", "ortho"]),
+      baseSelected: new Set(),
+      addSelected: new Set(),
+      conds: new Set(),
+      syms: new Set()
     };
 
-    const CHOSUNG = ["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
-    function getInitialGroup(str) {
-      if (!str) return "";
-      const ch = str.trim().charAt(0);
-      const code = ch.charCodeAt(0);
-      if (code >= 0xAC00 && code <= 0xD7A3) {
-        const idx = Math.floor((code - 0xAC00) / 588);
-        const map = ["ㄱ","ㄱ","ㄴ","ㄷ","ㄷ","ㄹ","ㅁ","ㅂ","ㅂ","ㅅ","ㅅ","ㅇ","ㅈ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-        return map[idx] || "";
-      }
-      if (/[a-zA-Z]/.test(ch)) return ch.toUpperCase();
-      return "";
+    function parseInput(id) {
+      return document.getElementById(id).value
+        .split(/[\n,\/]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
     }
 
-    function toggleTip(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.display = (el.style.display === "block") ? "none" : "block";
+    function getBaseMeds() {
+      return Array.from(new Set([...state.baseSelected, ...parseInput("baseMedInput")]));
     }
 
-    function cleanSingleDrugName(raw) {
-      if (!raw) return "";
-      let s = raw.trim();
-      s = s.replace(/\d+(\.\d+)?\s*(mg|g|ml|mcg|iu|밀리그램|그램|밀리리터|마이크로그램|%)/gi, "");
-      s = s.replace(/(서방정|장용정|연질캡슐|경질캡슐|필름코팅정|츄어블정|구강붕해정|정|캡슐|액|시럽|주사|산|과립|패치|연고|크림|현탁액|세립|점안액)$/g, "");
-      return s.trim();
+    function getAddMeds() {
+      return Array.from(new Set([...state.addSelected, ...parseInput("addMedInput")]));
     }
 
-    function normalizeForMatch(token) {
-      return cleanSingleDrugName(token)
-        .replace(/\([^)]*\)/g, "")
-        .toLowerCase()
-        .replace(/\s+/g, "");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
-    }
-
-    function getAllUniqueDrugs() {
-      const set = new Set();
-      DEPARTMENTS.forEach(d => d.diseases.forEach(dis => dis.drugs.forEach(dr => set.add(dr))));
-      return Array.from(set).sort((a, b) => a.localeCompare(b, "ko"));
-    }
-
-    const ALL_DRUGS = getAllUniqueDrugs();
-
-    function initSelectors() {
-      const deptSel = document.getElementById("deptSelect");
-      deptSel.innerHTML = `<option value="all">0. 전체 진료과 통합 보기 (24개과 전체)</option>`;
-      DEPARTMENTS.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = `${d.name} (${d.diseases.length}개 질환)`;
-        deptSel.appendChild(opt);
-      });
-
-      const totalDis = DEPARTMENTS.reduce((acc, d) => acc + d.diseases.length, 0);
-      document.getElementById("deptCountBadge").textContent = `24개과 · 총 ${totalDis}개 질환`;
-
-      deptSel.addEventListener("change", () => {
-        state.deptId = deptSel.value;
-        state.diseaseIdx = 0;
-        renderDiseaseOptions();
-        renderDrugPool();
-      });
-
-      const disSel = document.getElementById("diseaseSelect");
-      disSel.addEventListener("change", () => {
-        state.diseaseIdx = Number(disSel.value);
-        renderDrugPool();
-      });
-
-      renderDiseaseOptions();
-    }
-
-    function getCurrentDiseasesList() {
-      if (state.deptId === "all") {
-        const list = [];
-        DEPARTMENTS.forEach(d => {
-          d.diseases.forEach(dis => {
-            list.push({ ...dis, deptName: d.name.replace(/^\d+\.\s*/, "") });
-          });
-        });
-        return list;
-      }
-      const dept = DEPARTMENTS.find(d => d.id === state.deptId) || DEPARTMENTS[0];
-      return dept.diseases.map(dis => ({ ...dis, deptName: dept.name.replace(/^\d+\.\s*/, "") }));
-    }
-
-    function renderDiseaseOptions() {
-      const disSel = document.getElementById("diseaseSelect");
-      const list = getCurrentDiseasesList();
-      disSel.innerHTML = "";
-      list.forEach((dis, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = state.deptId === "all" ? `[${dis.deptName}] ${dis.name}` : dis.name;
-        disSel.appendChild(opt);
-      });
-      disSel.value = state.diseaseIdx;
-    }
-
-    function renderIndexBar() {
-      const bar = document.getElementById("indexBar");
-      const items = ["ALL", ...CHOSUNG, ...ALPHABET];
-      bar.innerHTML = "";
-      items.forEach(key => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "idx-btn" + (state.activeIndex === key ? " active" : "");
-        btn.textContent = key === "ALL" ? "전체" : key;
-        btn.addEventListener("click", () => {
-          state.activeIndex = key;
-          renderIndexBar();
-          renderDrugPool();
-        });
-        bar.appendChild(btn);
-      });
-    }
-
-    function syncTextareaToState() {
-      const raw = document.getElementById("drugInput").value;
-      const tokens = raw.split(/[\n,\/]+/).map(s => s.trim()).filter(Boolean);
-      state.selectedDrugs = Array.from(new Set(tokens));
-      renderSelectedChips();
-      renderDrugPool();
-    }
-
-    function syncStateToTextarea() {
-      document.getElementById("drugInput").value = state.selectedDrugs.join(", ");
-      renderSelectedChips();
-      renderDrugPool();
-    }
-
-    function toggleDrug(drugName) {
-      const idx = state.selectedDrugs.indexOf(drugName);
-      if (idx >= 0) {
-        state.selectedDrugs.splice(idx, 1);
-      } else {
-        state.selectedDrugs.push(drugName);
-      }
-      syncStateToTextarea();
-    }
-
-    function renderSelectedChips() {
-      const box = document.getElementById("selectedDrugChips");
-      box.innerHTML = "";
-      state.selectedDrugs.forEach(d => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        chip.innerHTML = `<span>${d}</span><span class="x">×</span>`;
-        chip.addEventListener("click", () => toggleDrug(d));
-        box.appendChild(chip);
-      });
-    }
-
-
-    function syncExistingInputToState() {
-      const el = document.getElementById("existingDrugInput");
-      if (!el) return;
-      const tokens = el.value.split(/[\n,\/]+/).map(s => s.trim()).filter(Boolean);
-      state.existingDrugs = Array.from(new Set(tokens));
-      renderSelectedExistingChips();
-      renderExistingDrugPool();
-    }
-
-    function syncExistingStateToInput() {
-      const el = document.getElementById("existingDrugInput");
-      if (el) el.value = state.existingDrugs.join(", ");
-      renderSelectedExistingChips();
-      renderExistingDrugPool();
-    }
-
-    function toggleExistingDrug(drugName) {
-      const idx = state.existingDrugs.indexOf(drugName);
-      if (idx >= 0) state.existingDrugs.splice(idx, 1);
-      else state.existingDrugs.push(drugName);
-      syncExistingStateToInput();
-    }
-
-    function renderSelectedExistingChips() {
-      const box = document.getElementById("selectedExistingChips");
-      if (!box) return;
-      box.innerHTML = "";
-      state.existingDrugs.forEach(d => {
-        const chip = document.createElement("div");
-        chip.className = "existing-chip";
-        chip.innerHTML = `<span>기존: ${d}</span><span class="x">×</span>`;
-        chip.addEventListener("click", () => toggleExistingDrug(d));
-        box.appendChild(chip);
-      });
-    }
-
-    function renderExistingIndexBar() {
-      const bar = document.getElementById("existingIndexBar");
-      if (!bar) return;
-      const items = ["ALL", ...CHOSUNG, ...ALPHABET];
-      bar.innerHTML = "";
-      items.forEach(key => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "idx-btn" + (state.existingIndex === key ? " active" : "");
-        btn.textContent = key === "ALL" ? "전체" : key;
-        btn.addEventListener("click", () => {
-          state.existingIndex = key;
-          renderExistingIndexBar();
-          renderExistingDrugPool();
-        });
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderExistingDrugPool() {
-      const poolBox = document.getElementById("existingDrugPool");
-      if (!poolBox) return;
-      const filtered = ALL_DRUGS.filter(drug => {
-        if (state.existingIndex === "ALL") return true;
-        return getInitialGroup(drug) === state.existingIndex;
-      });
-      poolBox.innerHTML = "";
-      filtered.forEach(drug => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isSel = state.existingDrugs.includes(drug);
-        btn.className = "existing-drug-btn" + (isSel ? " selected" : "");
-        btn.textContent = (isSel ? "✓ " : "+ ") + drug;
-        btn.addEventListener("click", () => toggleExistingDrug(drug));
-        poolBox.appendChild(btn);
-      });
-    }
-
-    function renderDrugPool() {
-      const poolBox = document.getElementById("drugPool");
-      let sourceList = [];
-      if (state.showAllDrugs) {
-        sourceList = ALL_DRUGS;
-      } else {
-        const disList = getCurrentDiseasesList();
-        const curDis = disList[state.diseaseIdx] || disList[0];
-        sourceList = curDis ? curDis.drugs : ALL_DRUGS;
-      }
-
-      const filtered = sourceList.filter(drug => {
-        if (state.activeIndex === "ALL") return true;
-        return getInitialGroup(drug) === state.activeIndex;
-      });
-
-      poolBox.innerHTML = "";
-      if (filtered.length === 0) {
-        poolBox.innerHTML = `<span style="font-size:12px; color:#64748b;">선택된 초성/알파벳에 해당하는 약물이 없습니다. 상단 '전체' 또는 '전체 약물 사전 보기'를 눌러보세요.</span>`;
-        return;
-      }
-
-      filtered.forEach(drug => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isSel = state.selectedDrugs.includes(drug);
-        btn.className = "drug-btn" + (isSel ? " selected" : "");
-        btn.textContent = (isSel ? "✓ " : "+ ") + drug;
-        btn.addEventListener("click", () => toggleDrug(drug));
-        poolBox.appendChild(btn);
-      });
-    }
-
-    function renderContextUI() {
-      const container = document.getElementById("contextContainer");
-      container.innerHTML = "";
-      CONTEXT_CATEGORIES.forEach(cat => {
-        const box = document.createElement("div");
-        box.className = "cat-box";
-        const title = document.createElement("div");
-        title.className = "cat-title";
-        title.textContent = cat.title;
-        box.appendChild(title);
-
-        const grid = document.createElement("div");
-        grid.className = "ctx-grid";
-        cat.items.forEach(item => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ctx-btn" + (state.selectedCtx.has(item.id) ? " active" : "");
-          btn.textContent = item.label;
-          btn.addEventListener("click", () => {
-            if (state.selectedCtx.has(item.id)) state.selectedCtx.delete(item.id);
-            else state.selectedCtx.add(item.id);
-            updateCtxCounter();
-            renderContextUI();
-          });
-          grid.appendChild(btn);
-        });
-        box.appendChild(grid);
-        container.appendChild(box);
-      });
-
-      const labGrid = document.getElementById("labGrid");
-      labGrid.innerHTML = "";
-      LAB_INDICATORS.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ctx-btn" + (state.selectedLab.has(item.id) ? " active" : "");
-        btn.textContent = item.label;
-        btn.addEventListener("click", () => {
-          if (state.selectedLab.has(item.id)) state.selectedLab.delete(item.id);
-          else state.selectedLab.add(item.id);
-          updateCtxCounter();
-          renderContextUI();
-        });
-        labGrid.appendChild(btn);
-      });
-
-      const physGrid = document.getElementById("physGrid");
-      physGrid.innerHTML = "";
-      PHYS_CONDITIONS.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ctx-btn" + (state.selectedPhys.has(item.id) ? " active" : "");
-        btn.textContent = item.label;
-        btn.addEventListener("click", () => {
-          if (state.selectedPhys.has(item.id)) state.selectedPhys.delete(item.id);
-          else state.selectedPhys.add(item.id);
-          updateCtxCounter();
-          renderContextUI();
-        });
-        physGrid.appendChild(btn);
-      });
-    }
-
-    function updateCtxCounter() {
-      const total = state.selectedCtx.size + state.selectedLab.size + state.selectedPhys.size;
-      document.getElementById("ctxCountBadge").textContent = `${total}개 선택`;
-    }
-
-    // =========================================================================
-    // 5. 역추적 및 4계층 위험도 산출 엔진
-    // =========================================================================
-    function analyzeDrugs() {
-      syncTextareaToState();
-      syncExistingInputToState();
-      if (state.selectedDrugs.length === 0 && state.existingDrugs.length === 0) {
-        showToast("검토할 처방약 또는 기존 복용약을 1개 이상 입력·선택해 주세요.");
-        return;
-      }
-
-      const disList = getCurrentDiseasesList();
-      const curDis = disList[state.diseaseIdx] || disList[0];
-
-      // 1) 신규·검토 처방약 및 기존 복용약 역추적 매핑
-      const classHits = {};
-      const existingClassSet = new Set();
-      const unmatched = [];
-
-      function matchTokenToClasses(token, isExistingFlag) {
-        const normRaw = token.toLowerCase().replace(/\s+/g, "");
-        const normClean = normalizeForMatch(token);
-        let matchedAny = false;
-        Object.values(DRUG_CLASSES).forEach(cls => {
-          const hit = cls.keywords.some(kw => {
-            const k = kw.toLowerCase().replace(/\s+/g, "");
-            return normRaw.includes(k) || k.includes(normRaw) || (normClean.length >= 2 && (normClean.includes(k) || k.includes(normClean)));
-          });
-          if (hit) {
-            matchedAny = true;
-            if (!classHits[cls.id]) classHits[cls.id] = [];
-            const tagged = isExistingFlag ? `${token}(기존복용약)` : token;
-            if (!classHits[cls.id].includes(tagged)) classHits[cls.id].push(tagged);
-            if (isExistingFlag) existingClassSet.add(cls.id);
-          }
-        });
-        return matchedAny;
-      }
-
-      state.selectedDrugs.forEach(token => {
-        if (!matchTokenToClasses(token, false)) unmatched.push(token);
-      });
-
-      state.existingDrugs.forEach(token => {
-        if (!matchTokenToClasses(token, true)) unmatched.push(token + "(기존약)");
-      });
-
-      let fallbackUsed = false;
-      if (Object.keys(classHits).length === 0 && curDis) {
-        const fbId = curDis.fallback || "gi_acid";
-        classHits[fbId] = [...unmatched];
-        fallbackUsed = true;
-      } else if (unmatched.length > 0 && curDis) {
-        const fbId = curDis.fallback || "gi_acid";
-        if (!classHits[fbId]) classHits[fbId] = [];
-        unmatched.forEach(u => classHits[fbId].push(u + "(질병기반추정)"));
-        fallbackUsed = true;
-      }
-
-      const matchedClassIds = Object.keys(classHits);
-      const isPregnant = state.selectedCtx.has("pregnancy");
-
-      // 2) 경보 생성 (동일 계열 중복, 동시 처방 계열 충돌, 영양제 사각지대 경보)
-      const alerts = [];
-      matchedClassIds.forEach(cid => {
-        if (classHits[cid].length >= 2) {
-          alerts.push({
-            type: "danger",
-            text: `⚠️ 동일 약리 계열 중복·중첩 경보: [${DRUG_CLASSES[cid].name}] 계열 약물이 2개 이상(${classHits[cid].join(", ")}) 확인되었습니다.`
-          });
+    function getClassesOfMed(med) {
+      const m = med.toLowerCase();
+      const matched = [];
+      Object.entries(CLASSES).forEach(([cid, info]) => {
+        if (info.keys.some(k => m.includes(k.toLowerCase()) || k.toLowerCase().includes(m))) {
+          matched.push(cid);
         }
       });
-      if (existingClassSet.size > 0 && matchedClassIds.length > 0) {
-        alerts.push({
-          type: "warning",
-          text: `🔎 기존 복용약(${state.existingDrugs.join(", ")}) 연동 부작용 분석 활성화: 기존 약물의 고유 부작용 및 병용 약물과의 교차 충돌이 함께 계산되었습니다.`
-        });
-      }
-
-      const has = id => matchedClassIds.includes(id);
-      if (has("thrombolytic") && (has("antiplatelet") || has("anticoagulant"))) {
-        alerts.push({ type: "danger", text: "🚨 초고위험 출혈 충돌: 혈전용해제와 항혈소판제/항응고제가 동시에 판별되었습니다." });
-      }
-      if (has("nsaid") && (has("antiplatelet") || has("anticoagulant") || has("steroid"))) {
-        alerts.push({ type: "danger", text: "🚨 위장관 출혈·궤양 충돌 경보: 소염진통제(NSAIDs)와 항혈전제/스테로이드 계열이 동시 판별되었습니다." });
-      }
-      if (has("nsaid") && (has("arb_ace") || has("diuretic"))) {
-        alerts.push({ type: "warning", text: "⚠️ 신기능·혈압 충돌 주의: 소염진통제(NSAIDs)와 혈압약(ARB/ACEi)/이뇨제 동시 병용 시 신혈류 감소 및 혈압 상승에 주의하세요." });
-      }
-      if (has("antiviral_imm") && (has("lipid") || has("anticoagulant") || has("neuro_psych"))) {
-        alerts.push({ type: "warning", text: "⚠️ 약물 대사 효소(CYP3A4) 상호작용 주의: 항바이러스제(팍스로비드 등)와 지질조절제·항응고제·수면제 병용 시 혈중 농도 급상승에 주의하세요." });
-      }
-      if (state.selectedCtx.has("supp_bleed") && (has("antiplatelet") || has("anticoagulant") || has("nsaid") || has("thrombolytic"))) {
-        alerts.push({ type: "danger", text: "🚨 영양제-처방약 출혈 중첩 경보: [오메가3·은행엽엑스·비타민E]와 항혈전제/소염진통제가 함께 복용되어 지혈 지연·멍·위장관 출혈 위험이 높아집니다." });
-      }
-      if (state.selectedCtx.has("supp_mineral") && (has("thyroid") || has("osteo") || has("antibiotic_broad"))) {
-        alerts.push({ type: "warning", text: "⚠️ 영양제 흡수 방해 주의: [칼슘·철분·마그네슘] 미네랄 성분이 갑상선약·골다공증약·항생제와 장에서 결합해 약효를 떨어뜨릴 수 있으므로 최소 2~4시간 간격을 두고 복용하세요." });
-      }
-      if (state.selectedCtx.has("supp_liver_lipid") && (has("lipid") || has("retinoid_hormone") || has("analgesic"))) {
-        alerts.push({ type: "warning", text: "⚠️ 간·근육 대사 부담 주의: [홍국·밀크씨슬·고함량 비타민A] 영양제와 고지혈증약(스타틴)·레티노이드·해열진통제 병용 시 간효소 상승 및 근육 독성 부담을 살피세요." });
-      }
-      if (state.selectedCtx.has("supp_potassium_herb") && (has("arb_ace") || has("diuretic") || has("neuro_psych") || has("anticoagulant"))) {
-        alerts.push({ type: "warning", text: "⚠️ 영양제 전해질·약효 변동 주의: [칼륨함유 영양제·세인트존스워트]는 혈압약(ARB)·이뇨제와 고칼륨혈증을 유발하거나 신경·혈전약의 대사를 방해할 수 있습니다." });
-      }
-
-      // 3) 추가 주의 질병별 부담 확률 연산 (4계층 정교화 가중치 적용)
-      const diseaseMap = {};
-
-      matchedClassIds.forEach(cid => {
-        const cls = DRUG_CLASSES[cid];
-        cls.diseases.forEach(dItem => {
-          let score = dItem.base;
-          const reasons = [`기본(${dItem.base}%)`];
-
-          Object.entries(dItem.ctx || {}).forEach(([ctxId, w]) => {
-            if (state.selectedCtx.has(ctxId)) {
-              score += w;
-              reasons.push(`지병일치(+${w}%)`);
-            }
-          });
-
-          Object.entries(dItem.lab || {}).forEach(([labId, w]) => {
-            if (state.selectedLab.has(labId)) {
-              score += w;
-              reasons.push(`혈액지표(+${w}%)`);
-            }
-          });
-
-          Object.entries(dItem.phys || {}).forEach(([physId, w]) => {
-            if (state.selectedPhys.has(physId)) {
-              score += w;
-              reasons.push(`신체조건(+${w}%)`);
-            }
-          });
-
-          if (state.selectedCtx.has("supp_bleed") && ["antiplatelet", "anticoagulant", "nsaid", "thrombolytic"].includes(cid)) {
-            score += 14;
-            reasons.push("출혈성영양제(+14%)");
-          }
-          if (state.selectedCtx.has("supp_liver_lipid") && ["lipid", "retinoid_hormone", "analgesic"].includes(cid)) {
-            score += 12;
-            reasons.push("간·지질영양제(+12%)");
-          }
-          if (state.selectedCtx.has("supp_potassium_herb") && ["arb_ace", "diuretic"].includes(cid)) {
-            score += 12;
-            reasons.push("칼륨·생약영양제(+12%)");
-          }
-
-          // [정교화 가중치 1] 숙주 배설 지연 승수
-          const hasOrganImpair = state.selectedCtx.has("ckd") || state.selectedCtx.has("liver") || state.selectedLab.has("lab_renal") || state.selectedLab.has("lab_liver");
-          const hasFrailHost = state.selectedPhys.has("phys_elder75") || state.selectedPhys.has("phys_lowwt");
-          if (hasOrganImpair && hasFrailHost) {
-            const amp = Math.round(score * 0.18);
-            score += amp;
-            reasons.push(`배설지연·취약숙주승수(+${amp}%)`);
-          }
-
-          // [정교화 가중치 2] 3중 이상 출혈 시너지 가산
-          const bleedFactors = [
-            has("antiplatelet"), has("anticoagulant"), has("nsaid"), has("thrombolytic"),
-            state.selectedCtx.has("anticoag_med"), state.selectedCtx.has("nsaid_steroid_med"), state.selectedCtx.has("supp_bleed")
-          ].filter(Boolean).length;
-          if (bleedFactors >= 3 && ["antiplatelet", "anticoagulant", "nsaid", "thrombolytic"].includes(cid)) {
-            score += 12;
-            reasons.push("3중출혈시너지(+12%)");
-          }
-
-          // [정교화 가중치 3] 보호 완충 약물 감산
-          if (has("gi_acid") && ["nsaid", "antiplatelet", "steroid"].includes(cid) && dItem.name.includes("위장")) {
-            score = Math.max(10, score - 12);
-            reasons.push("위장보호제완충(-12%)");
-          }
-
-          if (cls.isTeratogenic && isPregnant) {
-            score = Math.max(score, 90);
-            reasons.push("임신·가임기 보정(90%↑)");
-          }
-
-          score = Math.min(95, score);
-
-          if (!diseaseMap[dItem.name]) {
-            diseaseMap[dItem.name] = {
-              name: dItem.name,
-              prob: score,
-              advice: dItem.advice,
-              reasons: [`${cls.name}: ${reasons.join("+")}`]
-            };
-          } else {
-            const prev = diseaseMap[dItem.name].prob;
-            const merged = Math.min(95, prev + Math.round(0.5 * score));
-            diseaseMap[dItem.name].prob = merged;
-            diseaseMap[dItem.name].reasons.push(`중첩보정(+${Math.round(0.5 * score)}%, ${cls.name})`);
-          }
-        });
-      });
-
-      const sortedDiseases = Object.values(diseaseMap).sort((a, b) => b.prob - a.prob);
-
-      // 4) 금지·주의 약물 목록 및 충돌 확률 연산
-      const contraList = [];
-      matchedClassIds.forEach(cid => {
-        const cls = DRUG_CLASSES[cid];
-        cls.contras.forEach(rule => {
-          if (rule.pregOnly && !isPregnant) {
-            contraList.push({
-              title: rule.title,
-              drugs: rule.drugs,
-              prob: 15,
-              inactive: true,
-              note: rule.note,
-              detail: "임신·가임기 가능성 미선택 → 조건부 안내 상태(15%)"
-            });
-            return;
-          }
-
-          let prob = rule.base;
-          const details = [`기본(${rule.base}%)`];
-
-          if (rule.pregOnly && isPregnant) {
-            prob = 95;
-            details.push("임신·가임기 활성 절대금기(95%)");
-          } else {
-            (rule.ctx || []).forEach(cId => {
-              if (state.selectedCtx.has(cId)) {
-                prob += 15;
-                details.push("지병일치(+15%)");
-              }
-            });
-            (rule.conflictClasses || []).forEach(ccId => {
-              if (matchedClassIds.includes(ccId)) {
-                prob += 18;
-                details.push("동시처방계열충돌(+18%)");
-              }
-            });
-            (rule.lab || []).forEach(lId => {
-              if (state.selectedLab.has(lId)) {
-                prob += 12;
-                details.push("혈액이상(+12%)");
-              }
-            });
-            if (state.selectedCtx.has("elder_smoke_alc") || state.selectedPhys.has("phys_elder65") || state.selectedPhys.has("phys_elder75")) {
-              prob += 7;
-              details.push("고령·음주/흡연(+7%)");
-            }
-            if (state.selectedPhys.has("phys_lowwt") || state.selectedPhys.has("phys_lactating")) {
-              prob += 6;
-              details.push("저체중·수유(+6%)");
-            }
-            prob = Math.min(95, prob);
-          }
-
-          contraList.push({
-            title: rule.title,
-            drugs: rule.drugs,
-            prob,
-            inactive: false,
-            note: rule.note,
-            detail: details.join(" + ")
-          });
-        });
-      });
-
-      if (state.selectedCtx.has("supp_bleed")) {
-        const hit = ["antiplatelet", "anticoagulant", "nsaid", "thrombolytic"].some(id => matchedClassIds.includes(id));
-        contraList.push({
-          title: "[영양제 병용] 오메가3 · 은행엽엑스 · 비타민E 출혈 상승 주의",
-          drugs: "오메가3(EPA/DHA), 은행엽건조엑스(징코), 고함량 비타민E, 마늘엑스",
-          prob: hit ? 62 : 26,
-          inactive: false,
-          note: "혈소판 응집 억제 효과가 처방약과 겹쳐 수술·치과 시술 전 중단이 필요할 수 있으며 멍·코피·위장출혈에 주의해야 합니다.",
-          detail: hit ? "영양제선택 + 항혈전·소염진통 계열 동시 판별" : "영양제선택(단독 예방 안내)"
-        });
-      }
-      if (state.selectedCtx.has("supp_mineral")) {
-        const hit = ["thyroid", "osteo", "antibiotic_broad"].some(id => matchedClassIds.includes(id));
-        contraList.push({
-          title: "[영양제 병용] 칼슘 · 철분 · 마그네슘 처방약 흡수 저하 주의",
-          drugs: "칼슘제, 철분제, 마그네슘, 아연, 종합비타민 미네랄",
-          prob: hit ? 58 : 24,
-          inactive: false,
-          note: "위장관에서 처방약 성분과 킬레이트 결합을 일으켜 약효 흡수를 크게 떨어뜨리므로 최소 2~4시간 간격을 두고 복용하세요.",
-          detail: hit ? "미네랄영양제 + 흡수간섭 처방약(갑상선·골다공증·항생제)" : "영양제선택(복용 시간 분리 안내)"
-        });
-      }
-      if (state.selectedCtx.has("supp_liver_lipid")) {
-        const hit = ["lipid", "retinoid_hormone", "analgesic"].some(id => matchedClassIds.includes(id));
-        contraList.push({
-          title: "[영양제 병용] 홍국 · 밀크씨슬 · 고함량 비타민A 간·근육 부담",
-          drugs: "홍국(모나콜린K), 고함량 비타민A/베타카로틴, 농축 생약추출물",
-          prob: hit ? 55 : 24,
-          inactive: false,
-          note: "홍국은 스타틴과 동일한 기전으로 작용해 근육통·간수치 상승 위험이 중첩되며, 비타민A는 레티노이드와 독성이 겹칩니다.",
-          detail: hit ? "간·지질영양제 + 스타틴·레티노이드·해열진통 계열 충돌" : "영양제선택(간 대사 모니터링 안내)"
-        });
-      }
-      if (state.selectedCtx.has("supp_potassium_herb")) {
-        const hit = ["arb_ace", "diuretic", "neuro_psych", "anticoagulant"].some(id => matchedClassIds.includes(id));
-        contraList.push({
-          title: "[영양제 병용] 칼륨 보충제 · 세인트존스워트 전해질·약효 간섭",
-          drugs: "칼륨(포타슘) 함유 영양제, 세인트존스워트(성요한풀)",
-          prob: hit ? 56 : 24,
-          inactive: false,
-          note: "혈압약(ARB)·이뇨제와 칼륨 병용 시 고칼륨혈증 위험이 있으며, 세인트존스워트는 간 효소를 유도해 처방약 효과를 떨어뜨립니다.",
-          detail: hit ? "칼륨·생약영양제 + 혈압약·이뇨제·신경정신계열 충돌" : "영양제선택(성분표 확인 안내)"
-        });
-      }
-
-      contraList.sort((a, b) => {
-        if (a.inactive !== b.inactive) return a.inactive ? 1 : -1;
-        return b.prob - a.prob;
-      });
-
-      renderResults({ curDis, matchedClassIds, classHits, fallbackUsed, alerts, sortedDiseases, contraList });
+      return matched;
     }
 
-    function buildTimeSchedule(res) {
-      const box = document.getElementById("scheduleBox");
-      const slots = {
-        morning_empty: { title: "🌅 기상 직후 · 아침 공복", tag: "흡수 방해 분리", items: [] },
-        morning_after: { title: "☀️ 아침 식후 30분", tag: "위장 보호 · 주간 활성", items: [] },
-        lunch_dinner: { title: "🌤️ 점심 · 저녁 식후 (4시간↑ 분리)", tag: "미네랄·분할 복용", items: [] },
-        bedtime: { title: "🌙 취침 전", tag: "진정 · 야간 대사", items: [] }
-      };
-
-      const has = id => res.matchedClassIds.includes(id);
-      const hasMineralSupp = state.selectedCtx.has("supp_mineral");
-      const hasSeparateTrigger = has("thyroid") || has("osteo") || has("antibiotic_broad");
-
-      res.matchedClassIds.forEach(cid => {
-        const drugsStr = res.classHits[cid].join(", ");
-        if (cid === "thyroid" || cid === "osteo") {
-          slots.morning_empty.items.push(`<strong>${drugsStr}</strong> (${DRUG_CLASSES[cid].name}) — 맹물과 단독 복용 후 30분~1시간 공복 유지`);
-        } else if (cid === "gi_acid") {
-          slots.morning_empty.items.push(`<strong>${drugsStr}</strong> (위산억제·위장약) — 아침 식전 30분 복용 시 위산 조절 효과 최적화`);
-        } else if (cid === "neuro_psych" || cid === "resp_allergy") {
-          slots.bedtime.items.push(`<strong>${drugsStr}</strong> (${DRUG_CLASSES[cid].name}) — 졸음·어지럼 유발 가능성으로 저녁·취침 전 우선 고려`);
-        } else if (cid === "lipid") {
-          slots.bedtime.items.push(`<strong>${drugsStr}</strong> (지질조절제) — 야간 콜레스테롤 합성 억제를 위해 저녁 식후 또는 취침 전 권장`);
-        } else if (cid === "diuretic" || cid === "sglt2") {
-          slots.morning_after.items.push(`<strong>${drugsStr}</strong> (${DRUG_CLASSES[cid].name}) — 야간 빈뇨·수면 방해 예방을 위해 오전 식후 권장`);
-        } else {
-          slots.morning_after.items.push(`<strong>${drugsStr}</strong> (${DRUG_CLASSES[cid].name}) — 위장 자극 완화 및 규칙적 혈중농도 유지를 위해 식후 복용`);
-        }
-      });
-
-      if (hasMineralSupp) {
-        if (hasSeparateTrigger) {
-          slots.lunch_dinner.items.push("<strong>[영양제] 칼슘 · 철분 · 마그네슘 · 종합비타민</strong> — 아침 공복 약물(갑상선·골다공증·항생제)과 최소 4시간 이상 띄워 점심·저녁 식후 복용");
-        } else {
-          slots.lunch_dinner.items.push("<strong>[영양제] 칼슘 · 철분 · 마그네슘 · 종합비타민</strong> — 위장 흡수율 향상을 위해 점심 또는 저녁 식후 복용");
-        }
-      }
-      if (state.selectedCtx.has("supp_bleed")) {
-        slots.lunch_dinner.items.push("<strong>[영양제] 오메가3 · 은행엽엑스 · 비타민E</strong> — 지용성 흡수 증진 및 속쓰림 방지를 위해 점심·저녁 식사 직후 복용");
-      }
-      if (state.selectedCtx.has("supp_liver_lipid")) {
-        slots.lunch_dinner.items.push("<strong>[영양제] 홍국 · 밀크씨슬 · 고함량 비타민A</strong> — 스타틴·처방약과 간 대사 시간 분산을 위해 식후 복용");
-      }
-      if (state.selectedCtx.has("supp_potassium_herb")) {
-        slots.lunch_dinner.items.push("<strong>[영양제] 칼륨함유 영양제 · 루테인</strong> — 지용성 흡수 및 위장 부담 완화를 위해 식후 복용");
-      }
-
-      let htmlOut = `<div class="timeline-grid">`;
-      Object.values(slots).forEach(s => {
-        const listHtml = s.items.length > 0
-          ? `<ul style="margin:0; padding-left:16px; font-size:12.5px; color:#1e293b;">${s.items.map(i => `<li style="margin-bottom:4px;">${i}</li>`).join("")}</ul>`
-          : `<p style="margin:0; font-size:12px; color:#94a3b8;">해당 시간대에 특별히 분리 배정된 약물이 없습니다.</p>`;
-        htmlOut += `
-          <div class="time-slot">
-            <div class="time-slot-head"><span>${s.title}</span><span class="time-slot-tag">${s.tag}</span></div>
-            ${listHtml}
-          </div>`;
-      });
-      htmlOut += `</div><p class="meta-text" style="margin-top:8px;">※ 1일 2~3회 분할 처방된 항생제·소염진통제는 처방전 용법(아침·점심·저녁)을 우선 따르세요.</p>`;
-      box.innerHTML = htmlOut;
-    }
-
-    function renderSymptomTracker() {
-      const grid = document.getElementById("symptomGrid");
-      const resBox = document.getElementById("symptomResultBox");
-      if (!grid || !resBox) return;
-
-      grid.innerHTML = "";
-      SYMPTOM_RULES.forEach(sym => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sym-btn" + (state.selectedSymptom === sym.id ? " active" : "");
-        btn.textContent = sym.label;
-        btn.addEventListener("click", () => {
-          state.selectedSymptom = (state.selectedSymptom === sym.id) ? null : sym.id;
-          renderSymptomTracker();
-        });
-        grid.appendChild(btn);
-      });
-
-      if (!state.selectedSymptom || !window._lastReport) {
-        resBox.innerHTML = `<p class="meta-text">위 증상 버튼 중 현재 겪고 계신 불편함을 하나 터치하시면, 입력하신 처방약·영양제 중 원인 기여도(%)가 높은 후보를 역산해 드립니다.</p>`;
-        return;
-      }
-
-      const symObj = SYMPTOM_RULES.find(s => s.id === state.selectedSymptom);
-      const r = window._lastReport;
-      const candidates = [];
-
-      r.matchedClassIds.forEach(cid => {
-        const baseContrib = symObj.classes[cid];
-        if (baseContrib) {
-          let prob = baseContrib;
-          if (state.selectedCtx.has("ckd") || state.selectedCtx.has("liver") || state.selectedPhys.has("phys_elder75")) {
-            prob = Math.min(95, prob + 8);
-          }
-          candidates.push({
-            name: `${r.classHits[cid].join(", ")} (${DRUG_CLASSES[cid].name})`,
-            prob,
-            type: "처방약"
-          });
-        }
-      });
-
-      Object.entries(symObj.supp || {}).forEach(([suppId, sProb]) => {
-        if (state.selectedCtx.has(suppId)) {
-          const labelMap = {
-            supp_bleed: "오메가3·은행엽엑스·비타민E",
-            supp_mineral: "칼슘·철분·마그네슘 영양제",
-            supp_liver_lipid: "홍국·밀크씨슬·비타민A 영양제",
-            supp_potassium_herb: "칼륨함유·생약 영양제"
-          };
-          candidates.push({
-            name: `${labelMap[suppId]} (병용 영양제)`,
-            prob: sProb,
-            type: "영양제"
-          });
-        }
-      });
-
-      candidates.sort((a, b) => b.prob - a.prob);
-
-      if (candidates.length === 0) {
-        resBox.innerHTML = `
-          <div class="risk-item" style="background:#f8fafc;">
-            <p style="margin:0 0 4px 0; font-size:13px; font-weight:700;">현재 입력하신 약물군에서는 [${symObj.label}]의 전형적 연관성이 낮게 나타납니다.</p>
-            <p style="margin:0; font-size:12.5px; color:#475569;"><strong>행동 가이드:</strong> ${symObj.advice}</p>
-          </div>`;
-        return;
-      }
-
-      let out = `<div class="alert-box alert-warning" style="margin-bottom:8px;">🔍 <strong>[${symObj.label}]</strong> 연관 후보 역산 결과 — 임의로 약을 중단하지 마시고 아래 순위를 참고해 담당 의사·약사에게 문의하세요.</div>`;
-      candidates.forEach((c, idx) => {
-        const barCol = c.prob >= 75 ? "#dc2626" : (c.prob >= 55 ? "#d97706" : "#0284c7");
-        out += `
-          <div class="risk-item">
-            <div class="risk-top">
-              <span class="risk-name">${idx + 1}순위 후보: ${c.name}</span>
-              <span class="badge ${c.prob >= 75 ? "badge-high" : "badge-mid"}">원인 기여도 ${c.prob}%</span>
-            </div>
-            <div class="gauge-bg"><div class="gauge-fill" style="width:${c.prob}%; background:${barCol};"></div></div>
-          </div>`;
-      });
-      out += `<p style="margin:4px 0 0 0; font-size:12.5px; color:#1e293b;"><strong>권장 조치:</strong> ${symObj.advice}</p>`;
-      resBox.innerHTML = out;
-    }
-
-    function renderResults(res) {
-      document.getElementById("resultArea").style.display = "block";
-
-      const alertBox = document.getElementById("topAlerts");
-      alertBox.innerHTML = "";
-      res.alerts.forEach(a => {
-        const div = document.createElement("div");
-        div.className = "alert-box " + (a.type === "danger" ? "alert-danger" : "alert-warning");
-        div.textContent = a.text;
-        alertBox.appendChild(div);
-      });
-
-      const clsBox = document.getElementById("detectedClassesBox");
-      clsBox.innerHTML = "";
-      res.matchedClassIds.forEach(cid => {
-        const cls = DRUG_CLASSES[cid];
-        const card = document.createElement("div");
-        card.className = "class-card";
-        card.innerHTML = `
-          <h4>${cls.name}</h4>
-          <p><strong>매칭 처방약:</strong> ${res.classHits[cid].join(", ")}</p>
-          <p style="color:#334155;"><strong>약리 기전:</strong> ${cls.mechanism}</p>
-        `;
-        clsBox.appendChild(card);
-      });
-
-      const disBox = document.getElementById("diseaseBurdenBox");
-      disBox.innerHTML = "";
-      res.sortedDiseases.forEach(d => {
-        let badgeCls = "badge-low", badgeTxt = "일반 관찰", barColor = "#0284c7";
-        if (d.prob >= 50) { badgeCls = "badge-high"; badgeTxt = "고부담·집중주의"; barColor = "#dc2626"; }
-        else if (d.prob >= 28) { badgeCls = "badge-mid"; badgeTxt = "중등도 부담"; barColor = "#d97706"; }
-
-        const item = document.createElement("div");
-        item.className = "risk-item";
-        item.innerHTML = `
-          <div class="risk-top">
-            <span class="risk-name">${d.name}</span>
-            <span class="badge ${badgeCls}">${badgeTxt} · ${d.prob}%</span>
-          </div>
-          <div class="gauge-bg"><div class="gauge-fill" style="width:${d.prob}%; background:${barColor};"></div></div>
-          <p style="margin:0 0 4px 0; font-size:12.5px;"><strong>예방·관찰 포인트:</strong> ${d.advice}</p>
-          <p class="meta-text">산출 근거: ${d.reasons.join(" | ")}</p>
-        `;
-        disBox.appendChild(item);
-      });
-
-      const contraBox = document.getElementById("contraBox");
-      contraBox.innerHTML = "";
-      res.contraList.forEach(c => {
-        const card = document.createElement("div");
-        card.className = "contra-card" + (c.inactive ? " inactive" : "");
-        const badge = c.inactive
-          ? `<span class="badge badge-inactive">현재 비활성 · ${c.prob}%</span>`
-          : `<span class="badge ${c.prob >= 55 ? "badge-high" : "badge-mid"}">충돌 확률 ${c.prob}%</span>`;
-
-        card.innerHTML = `
-          <div class="risk-top">
-            <span class="risk-name">${c.title}</span>
-            ${badge}
-          </div>
-          <div class="drug-highlight">피해야 할 금지·주의 약물: ${c.drugs}</div>
-          <p style="margin:0 0 4px 0; font-size:12.5px;">${c.note}</p>
-          <p class="meta-text">${c.detail}</p>
-        `;
-        contraBox.appendChild(card);
-      });
-
-      window._lastReport = res;
-      state.selectedSymptom = null;
-      buildTimeSchedule(res);
-      renderSymptomTracker();
-      document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function copySummary() {
-      if (!window._lastReport) return;
-      const r = window._lastReport;
-      const lines = [
-        "[사전 복약 상담용 요약]",
-        `- 대상 질환: ${r.curDis ? r.curDis.name : "미지정"}`,
-        `- 입력 처방약: ${state.selectedDrugs.join(", ")}`,
-        `- 판별 약리 계열: ${r.matchedClassIds.map(id => DRUG_CLASSES[id].name).join(", ")}`,
-        `- 주요 추가 주의 질병: ${r.sortedDiseases.slice(0, 3).map(d => `${d.name}(${d.prob}%)`).join(", ")}`,
-        `- 핵심 금지·주의 약물: ${r.contraList.filter(c => !c.inactive).slice(0, 3).map(c => `${c.title}(${c.prob}%)`).join(", ") || "특이 활성 금기 없음"}`
-      ];
-      const text = lines.join("\n");
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("상담용 요약이 클립보드에 복사되었습니다.");
-      } catch (e) {
-        showToast("복사에 실패했습니다. 화면 내용을 참고해 주세요.");
-      }
-      document.body.removeChild(ta);
-    }
-
-    // =========================================================================
-    // 6. 이벤트 바인딩 및 초기 실행
-    // =========================================================================
-    document.getElementById("drugInput").addEventListener("input", syncTextareaToState);
-
-    document.getElementById("showAllDrugsToggle").addEventListener("change", e => {
-      state.showAllDrugs = e.target.checked;
-      renderDrugPool();
-    });
-
-    document.getElementById("clearDrugsBtn").addEventListener("click", () => {
-      state.selectedDrugs = [];
-      syncStateToTextarea();
-      showToast("입력된 약물 목록을 비웠습니다.");
-    });
-
-    document.getElementById("analyzeBtn").addEventListener("click", analyzeDrugs);
-    document.getElementById("copySummaryBtn").addEventListener("click", copySummary);
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      state.deptId = "all";
-      state.diseaseIdx = 0;
-      state.selectedDrugs = [];
-      state.activeIndex = "ALL";
-      state.showAllDrugs = false;
-      state.selectedCtx.clear();
-      state.selectedLab.clear();
-      state.selectedPhys.clear();
-      state.selectedSymptom = null;
-
-      document.getElementById("deptSelect").value = "all";
-      document.getElementById("showAllDrugsToggle").checked = false;
-      state.existingDrugs = [];
-      state.existingIndex = "ALL";
-      document.getElementById("drugInput").value = "";
-      if (document.getElementById("existingDrugInput")) document.getElementById("existingDrugInput").value = "";
-      document.getElementById("resultArea").style.display = "none";
-
-      renderDiseaseOptions();
-      renderIndexBar();
-      renderSelectedChips();
-      renderDrugPool();
-      renderExistingIndexBar();
-      renderSelectedExistingChips();
-      renderExistingDrugPool();
-      renderContextUI();
-      updateCtxCounter();
-      showToast("모든 입력 항목이 초기화되었습니다.");
-    });
-
-    document.getElementById("cleanNamesBtn").addEventListener("click", () => {
-      syncTextareaToState();
-      if (state.selectedDrugs.length === 0) {
-        showToast("정리할 약물명을 먼저 입력해 주세요.");
-        return;
-      }
-      const cleaned = Array.from(new Set(state.selectedDrugs.map(cleanSingleDrugName).filter(Boolean)));
-      state.selectedDrugs = cleaned;
-      syncStateToTextarea();
-      showToast("용량·제형을 정리해 핵심 약물명으로 변환했습니다.");
-    });
-
-    document.getElementById("shareResultBtn").addEventListener("click", async () => {
-      if (!window._lastReport) {
-        showToast("먼저 위험도 분석을 실행해 주세요.");
-        return;
-      }
-      const r = window._lastReport;
-      const shareText = [
-        "[처방약 주의 질병·금지약 확인 결과]",
-        `• 입력 처방약: ${state.selectedDrugs.join(", ")}`,
-        `• 판별 계열: ${r.matchedClassIds.map(id => DRUG_CLASSES[id].name).join(", ")}`,
-        `• 주요 주의 질병: ${r.sortedDiseases.slice(0, 3).map(d => `${d.name}(${d.prob}%)`).join(", ")}`,
-        `• 핵심 주의 약물: ${r.contraList.filter(c => !c.inactive).slice(0, 2).map(c => c.title).join(", ") || "특이 활성 금기 없음"}`,
-        "",
-        "※ 참고용 정보이며 반드시 의사·약사와 상의하세요."
-      ].join("\n");
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "처방약 역추적 및 위험도 산출 결과",
-            text: shareText,
-            url: window.location.href
-          });
-          return;
-        } catch (err) {}
-      }
-      copySummary();
-    });
-
-    document.getElementById("copySiteLinkBtn").addEventListener("click", () => {
-      const url = window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          showToast("사이트 주소가 복사되었습니다. 카카오톡 등에 붙여넣어 공유하세요!");
-        }).catch(() => copySummary());
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("사이트 주소가 복사되었습니다!");
-      }
-    });
-
-    function attachDynamicManifest() {
-      try {
-        const manifest = {
-          name: "처방약 역추적 및 금지약 위험도 산출기",
-          short_name: "처방약체크",
-          start_url: ".",
-          display: "standalone",
-          background_color: "#f4f7fb",
-          theme_color: "#1e3a8a",
-          description: "처방약 역추적 및 추가 주의 질병·금지약 위험도 산출기"
+    function renderDeptsAndMeds() {
+      const dBox = document.getElementById("deptPills");
+      dBox.innerHTML = "";
+      DEPTS.forEach(d => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (state.depts.has(d.id) ? " active" : "");
+        b.textContent = d.name;
+        b.onclick = () => {
+          state.depts.has(d.id) ? state.depts.delete(d.id) : state.depts.add(d.id);
+          renderDeptsAndMeds();
         };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
-    }
+        dBox.appendChild(b);
+      });
 
-    function bootApp() {
-      if (window._appBooted) return;
-      window._appBooted = true;
-      attachDynamicManifest();
-      initSelectors();
-      renderIndexBar();
-      renderDrugPool();
-      renderExistingIndexBar();
-      renderExistingDrugPool();
-      renderContextUI();
-      updateCtxCounter();
-      const exInput = document.getElementById("existingDrugInput");
-      if (exInput) exInput.addEventListener("input", syncExistingInputToState);
-      const clearExBtn = document.getElementById("clearExistingDrugsBtn");
-      if (clearExBtn) clearExBtn.addEventListener("click", () => {
-        state.existingDrugs = [];
-        syncExistingStateToInput();
-        showToast("기존 복용약 목록을 비웠습니다.");
+      const area = document.getElementById("deptDrugAreas");
+      area.innerHTML = "";
+      DEPTS.filter(d => state.depts.has(d.id)).forEach(d => {
+        const g = document.createElement("div");
+        g.className = "dept-group";
+        g.innerHTML = `<div class="dept-group-title">${d.name} 대표 처방약</div>`;
+        const w = document.createElement("div");
+        w.className = "pill-wrap";
+        d.meds.forEach(m => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pill-btn" + (state.baseSelected.has(m) ? " active" : "");
+          b.textContent = (state.baseSelected.has(m) ? "✓ " : "+ ") + m;
+          b.onclick = () => {
+            state.baseSelected.has(m) ? state.baseSelected.delete(m) : state.baseSelected.add(m);
+            renderDeptsAndMeds();
+          };
+          w.appendChild(b);
+        });
+        g.appendChild(w);
+        area.appendChild(g);
       });
     }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootApp);
-    } else {
-      bootApp();
+
+    function renderStaticPills() {
+      const cBox = document.getElementById("condPills");
+      cBox.innerHTML = "";
+      CONDS.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (state.conds.has(c.id) ? " active" : "");
+        b.textContent = c.label;
+        b.onclick = () => {
+          state.conds.has(c.id) ? state.conds.delete(c.id) : state.conds.add(c.id);
+          renderStaticPills();
+        };
+        cBox.appendChild(b);
+      });
+
+      const aBox = document.getElementById("addQuickPills");
+      aBox.innerHTML = "";
+      ADD_QUICK.forEach(m => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (state.addSelected.has(m) ? " add-active" : "");
+        b.textContent = (state.addSelected.has(m) ? "✓ " : "+ ") + m;
+        b.onclick = () => {
+          state.addSelected.has(m) ? state.addSelected.delete(m) : state.addSelected.add(m);
+          renderStaticPills();
+        };
+        aBox.appendChild(b);
+      });
+
+      const sBox = document.getElementById("symptomPills");
+      sBox.innerHTML = "";
+      SYMPTOMS.forEach(s => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (state.syms.has(s.id) ? " add-active" : "");
+        b.textContent = s.label;
+        b.onclick = () => {
+          state.syms.has(s.id) ? state.syms.delete(s.id) : state.syms.add(s.id);
+          renderStaticPills();
+        };
+        sBox.appendChild(b);
+      });
     }
-    window.addEventListener("load", bootApp);
+
+    function runBaseCheck() {
+      const meds = getBaseMeds();
+      const summary = document.getElementById("baseMedSummary");
+      const body = document.getElementById("baseResultBody");
+      const out = document.getElementById("baseOutput");
+
+      summary.innerHTML = meds.length
+        ? meds.map(m => `<span class="chip">${m}</span>`).join("")
+        : `<span class="chip">선택된 기존 약 없음</span>`;
+
+      if (meds.length === 0) {
+        body.innerHTML = `<div class="box box-info">1단계에서 진료과별 처방약을 선택하거나 직접 입력한 뒤 눌러주세요.</div>`;
+        out.style.display = "block";
+        return;
+      }
+
+      const clsMap = {};
+      meds.forEach(m => {
+        getClassesOfMed(m).forEach(cid => {
+          if (!clsMap[cid]) clsMap[cid] = [];
+          clsMap[cid].push(m);
+        });
+      });
+
+      const cids = Object.keys(clsMap);
+      const condBonus = state.conds.size * 6;
+      let html = "";
+
+      // 동일 계열 중복 체크
+      cids.forEach(cid => {
+        if (clsMap[cid].length >= 2) {
+          html += `<div class="box box-danger"><strong>동일 계열 중복 주의 · ${CLASSES[cid].name}</strong><br/>선택된 약: ${clsMap[cid].join(", ")} — 같은 계열이 겹쳐 부작용이 커질 수 있습니다.</div>`;
+        }
+      });
+
+      // 상호작용 규칙 체크
+      let hitCount = 0;
+      INTERACTION_RULES.forEach(r => {
+        if (cids.includes(r.a) && cids.includes(r.b)) {
+          hitCount++;
+          const score = Math.min(95, r.score + condBonus);
+          const boxCls = r.level === "danger" ? "box-danger" : "box-warn";
+          const fillCls = r.level === "danger" ? "danger" : "warn";
+          html += `
+            <div class="box ${boxCls}">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span>${r.title}</span>
+                <span>주의도 참고치 ${score}%</span>
+              </div>
+              <div class="meter-bg"><div class="meter-fill ${fillCls}" style="width:${score}%;"></div></div>
+              <div style="font-size:12.5px;"><strong>관련 약물:</strong> ${clsMap[r.a].join(", ")} + ${clsMap[r.b].join(", ")}</div>
+              <div style="font-size:12.5px; margin-top:2px;">${r.desc}</div>
+            </div>`;
+        }
+      });
+
+      if (hitCount === 0) {
+        html += `<div class="box box-info">현재 입력된 기존 처방약(${meds.join(", ")}) 간에는 주요 규칙상 뚜렷한 상호작용 충돌이 감지되지 않았습니다. 이제 아래 <strong>2단계에서 새로 추가할 약</strong>을 점검해 보세요.</div>`;
+      } else {
+        html += `<div class="box box-blue">기존 약 점검이 완료되었습니다. 아래 <strong>2단계</strong>에 새로 추가할 약을 입력하면 기존 약 전체와의 충돌 위험을 이어서 확인합니다.</div>`;
+      }
+
+      body.innerHTML = html;
+      out.style.display = "block";
+    }
+
+    function runAddCheck() {
+      // 1단계가 안 눌려 있어도 기존 약 기준이 먼저 반영되도록 실행
+      runBaseCheck();
+
+      const baseMeds = getBaseMeds();
+      const addMeds = getAddMeds();
+      const body = document.getElementById("addResultBody");
+      const out = document.getElementById("addOutput");
+
+      if (addMeds.length === 0) {
+        body.innerHTML = `<div class="box box-info">2단계에서 새로 추가할 약을 입력하거나 빠른 선택 버튼을 눌러주세요.</div>`;
+        out.style.display = "block";
+        return;
+      }
+
+      const baseCls = {};
+      baseMeds.forEach(m => {
+        getClassesOfMed(m).forEach(cid => {
+          if (!baseCls[cid]) baseCls[cid] = [];
+          baseCls[cid].push(m);
+        });
+      });
+
+      const addCls = {};
+      addMeds.forEach(m => {
+        getClassesOfMed(m).forEach(cid => {
+          if (!addCls[cid]) addCls[cid] = [];
+          addCls[cid].push(m);
+        });
+      });
+
+      const condBonus = state.conds.size * 7;
+      let html = `<div class="box box-blue"><strong>검토 조합:</strong> 기존(${baseMeds.join(", ") || "없음"}) + <strong>추가(${addMeds.join(", ")})</strong></div>`;
+      let conflictFound = 0;
+
+      // 추가 약이 기존 약과 같은 계열인지 확인
+      Object.keys(addCls).forEach(cid => {
+        if (baseCls[cid]) {
+          conflictFound++;
+          html += `<div class="box box-danger"><strong>추가 시 동일 계열 중복 · ${CLASSES[cid].name}</strong><br/>기존(${baseCls[cid].join(", ")}) + 추가(${addCls[cid].join(", ")}) — 같은 작용의 약이 겹치므로 의사·약사와 중복 여부를 확인하세요.</div>`;
+        }
+      });
+
+      // 기존 약 ↔ 추가 약 교차 충돌 확인
+      INTERACTION_RULES.forEach(r => {
+        const hit1 = baseCls[r.a] && addCls[r.b];
+        const hit2 = baseCls[r.b] && addCls[r.a];
+        if (hit1 || hit2) {
+          conflictFound++;
+          const score = Math.min(95, r.score + condBonus);
+          const boxCls = r.level === "danger" ? "box-danger" : "box-warn";
+          const fillCls = r.level === "danger" ? "danger" : "warn";
+          html += `
+            <div class="box ${boxCls}">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span>[추가 충돌] ${r.title}</span>
+                <span>위험도 참고치 ${score}%</span>
+              </div>
+              <div class="meter-bg"><div class="meter-fill ${fillCls}" style="width:${score}%;"></div></div>
+              <div style="font-size:12.5px;"><strong>충돌 조합:</strong> ${hit1 ? `${baseCls[r.a].join(", ")}(기존) + ${addCls[r.b].join(", ")}(추가)` : `${baseCls[r.b].join(", ")}(기존) + ${addCls[r.a].join(", ")}(추가)`}</div>
+              <div style="font-size:12.5px; margin-top:2px;">${r.desc}</div>
+            </div>`;
+        }
+      });
+
+      // 선택된 증상 기반 부작용 판단
+      const allClsSet = new Set([...Object.keys(baseCls), ...Object.keys(addCls)]);
+      const chosenSyms = SYMPTOMS.filter(s => state.syms.has(s.id));
+      chosenSyms.forEach(s => {
+        const matchedAdd = Object.keys(addCls).some(cid => s.cls.includes(cid));
+        const matchedAny = Array.from(allClsSet).some(cid => s.cls.includes(cid));
+        const score = Math.min(92, (matchedAdd ? 72 : matchedAny ? 54 : 32) + condBonus);
+        html += `
+          <div class="box ${s.urgent ? "box-danger" : "box-warn"}">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>[증상 점검] ${s.label}</span>
+              <span>연관 가능성 참고치 ${score}%</span>
+            </div>
+            <div class="meter-bg"><div class="meter-fill ${s.urgent ? "danger" : "warn"}" style="width:${score}%;"></div></div>
+            <div style="font-size:12.5px;"><strong>원인 비중:</strong> ${matchedAdd ? "새로 추가할 약과 직접 연관 가능성 높음" : matchedAny ? "기존 처방약과 연관 가능성 있음" : "일반 증상 또는 다른 원인 확인 필요"}</div>
+            <div style="font-size:12.5px; margin-top:2px;">${s.guide}</div>
+          </div>`;
+      });
+
+      if (conflictFound === 0 && chosenSyms.length === 0) {
+        html += `<div class="box box-info">현재 입력된 기존 약과 추가 약 사이에서 주요 규칙상 뚜렷한 충돌은 감지되지 않았습니다. 다만 개인의 신장·간 수치와 복용 용량에 따라 달라질 수 있으므로 최종 복용 전 약사와 확인하세요.</div>`;
+      }
+
+      body.innerHTML = html;
+      out.style.display = "block";
+      out.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("checkBaseBtn").onclick = runBaseCheck;
+    document.getElementById("checkAddBtn").onclick = runAddCheck;
+
+    document.getElementById("clearAddBtn").onclick = () => {
+      document.getElementById("addMedInput").value = "";
+      state.addSelected.clear();
+      state.syms.clear();
+      document.getElementById("addOutput").style.display = "none";
+      renderStaticPills();
+    };
+
+    document.getElementById("clearAllBtn").onclick = () => {
+      state.depts = new Set(["cardio", "ortho"]);
+      state.baseSelected.clear();
+      state.addSelected.clear();
+      state.conds.clear();
+      state.syms.clear();
+      document.getElementById("baseMedInput").value = "";
+      document.getElementById("addMedInput").value = "";
+      document.getElementById("baseOutput").style.display = "none";
+      document.getElementById("addOutput").style.display = "none";
+      renderDeptsAndMeds();
+      renderStaticPills();
+    };
+
+    renderDeptsAndMeds();
+    renderStaticPills();
   </script>
 </body>
 </html>
